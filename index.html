@@ -136,7 +136,6 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .mt{margin-top:16px}.mb{margin-bottom:16px}.small-note{font-size:12.5px;color:var(--mut);line-height:1.6}
 .empty{border:1.5px dashed #c9d2e8;border-radius:14px;padding:22px;text-align:center;color:var(--mut);font-size:14px;line-height:1.6;background:#fbfcff}
 
-.admin-badge{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:5px 12px;background:linear-gradient(90deg,#f59e0b,#e8507a);color:#fff;align-self:center}
 .checklist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
 .checklist li{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fff;font-size:14px}
 .checklist .tick{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;background:#eef1f7;color:var(--mut)}
@@ -307,14 +306,14 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   <section class="tab" id="tab-plans">
     <div class="row between mb"><p style="margin:0;color:var(--mut);font-size:14px">Start free. Upgrade when your following takes off.</p>
       <div class="seg"><button class="on" id="billMonthly" onclick="setBilling('monthly')">Monthly</button><button id="billYearly" onclick="setBilling('yearly')">Yearly · save ~17%</button></div></div>
-    <div id="planAdminNote"></div><div class="grid g3" id="planGrid"></div>
+    <div class="grid g3" id="planGrid"></div>
     <div class="card mt"><h3>7-day free trial</h3><p class="hint">Creator and Agency start with a 7-day free trial. You won't be charged during the trial, and you can cancel any time before it ends to avoid payment. After the trial, the plan renews at the price shown until cancelled. This public demo takes no payments — checkout connects in the full version via Stripe and app-store billing (RevenueCat).</p></div>
   </section>
 
   <!-- SETTINGS -->
   <section class="tab" id="tab-settings">
     <div class="card mb" id="accountCard"><h3>Create new account</h3>
-      <p class="hint mb">Set up your own workspace for a test run from scratch. Choose <b>Admin / Owner</b> for unlimited everything — no caps on niches, channels, posts, AI or media.</p>
+      <p class="hint mb">Set up your own workspace for a test run from scratch. Choose a customer role and a plan — Free, Creator or Agency. Your plan limits apply to niches, channels, posts, AI generations and media picks.</p>
       <div class="grid g2">
         <div class="field"><label class="f" for="acctName">Your name</label><input type="text" id="acctName" placeholder="e.g. Alex Creator" autocomplete="name"></div>
         <div class="field"><label class="f" for="acctEmail">Email</label><input type="email" id="acctEmail" placeholder="you@example.com" autocomplete="email"></div>
@@ -324,7 +323,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
         <div class="field"><label class="f" for="acctNiche">Niche</label><input type="text" id="acctNiche" list="nicheOptions" placeholder="Pick or type your own niche"><datalist id="nicheOptions"></datalist></div>
         <div class="grid g2">
           <div class="field"><label class="f" for="acctPlan">Plan</label><select id="acctPlan"><option>Free</option><option selected>Creator</option><option>Agency</option></select></div>
-          <div class="field"><label class="f" for="acctRole">Role</label><select id="acctRole"><option value="Admin">Admin / Owner — unlimited</option><option value="Editor">Editor</option><option value="Viewer">Viewer</option></select></div>
+          <div class="field"><label class="f" for="acctRole">Role</label><select id="acctRole"><option value="Creator" selected>Creator</option><option value="Editor">Editor</option><option value="Viewer">Viewer</option></select></div>
         </div>
       </div>
       <button class="btn primary" onclick="createAccount()">Create account</button>
@@ -335,7 +334,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     </div>
 
     <div class="card mb"><h3>Start fresh — test run from scratch</h3>
-      <p class="hint mb">Clear the sample content and create your own. Your accounts are always kept, so an Admin/Owner account stays unlimited.</p>
+      <p class="hint mb">Clear the sample content and create your own. Your accounts are always kept, with their role and plan limits.</p>
       <div class="row">
         <button class="btn" onclick="confirmStartFresh('demo')">Clear demo data</button>
         <button class="btn danger" onclick="confirmStartFresh('empty')">Clear everything — empty workspace</button>
@@ -387,19 +386,6 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     <div class="card"><h3>Your data in this demo</h3><p class="hint">Accounts, posts and settings are kept in this browser only (localStorage) and never sent anywhere. Use <b>Start fresh</b> above to clear demo data, empty the workspace, or reload the sample content.</p></div>
   </section>
 
-  <!-- ADMIN -->
-  <section class="tab" id="tab-admin">
-    <div class="row mb"><span class="tag amber">Admin back office · demo data</span></div>
-    <div class="grid g4 mb" id="adminStats"></div>
-    <div class="card mb"><h3>Users &amp; workspaces <span class="tag grey">demo</span></h3>
-      <div class="mt" style="overflow:hidden"><table><thead><tr><th>Workspace</th><th>Plan</th><th>Channels</th><th>Posts / mo</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
-    </div>
-    <div class="grid g2">
-      <div class="card"><h3>Feature flags</h3><div class="list mt" id="flagList"></div></div>
-      <div class="card"><h3>Platform oversight</h3><div class="list mt" id="adminLog"></div>
-        <button class="btn mt" onclick="toast('Demo: audit log export prepared (CSV) — downloads in the full version.')">Export audit log</button></div>
-    </div>
-  </section>
 </main>
 </div>
 
@@ -443,7 +429,6 @@ var ICONS={
  inbox:'<path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h6l2 3h2l2-3h6"/>',
  plans:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
- admin:'<path d="M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
  more:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>'
 };
 var TABS=[
@@ -460,8 +445,7 @@ var TABS=[
  ["media","Media","Free-to-use media for every post."],
  ["inbox","Inbox","Messages and replies in one place."],
  ["plans","Plans","Free, Creator and Agency — 7-day free trial."],
- ["settings","Settings","Posting, accounts, AI providers and payments."],
- ["admin","Admin Back Office","Owner view: revenue, users and platform controls."]
+ ["settings","Settings","Posting, accounts, AI providers and payments."]
 ];
 function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[id]||ICONS.more)+'</svg>';}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -532,9 +516,9 @@ function seed(){
   settings:{perDay:3,perWeek:15,perMonth:60,quietStart:"22:00",quietEnd:"07:00",tz:"Europe/Warsaw",weekends:true,
     times:{fb:"09:00, 17:00",ig:"09:00, 13:00, 19:00",x:"08:00, 12:00, 18:00",tt:"12:00, 19:00, 21:00",yt:"13:00, 18:00"}},
   plans:[
-   {name:"Free",monthly:0,yearly:0,trial:0,features:["1 channel","10 posts / month","Viral topics (limited)","Basic analytics"]},
-   {name:"Creator",monthly:14.99,yearly:149,trial:7,features:["All 5 channels","Unlimited scheduling","Autopilot + approvals","AI captions & hashtags","Full analytics"]},
-   {name:"Agency",monthly:39.99,yearly:399,trial:7,features:["Everything in Creator","10 workspaces / clients","Team roles & approvals","White-label reports","Priority support"]}
+   {name:"Free",monthly:0,yearly:0,trial:0,features:["1 niche · 1 channel","10 posts / month · 1 / day","Viral topics (limited)","Basic analytics"]},
+   {name:"Creator",monthly:14.99,yearly:149,trial:7,features:["5 niches · all 5 channels","150 posts / month · 5 / day","Autopilot + approvals","AI captions & hashtags","Full analytics"]},
+   {name:"Agency",monthly:39.99,yearly:399,trial:7,features:["20 niches · 10 workspaces / clients","400 posts / month · 10 / day","Everything in Creator","Team roles & approvals","White-label reports","Priority support"]}
   ],
   currentPlan:"Creator (trial)",
   inbox:[
@@ -542,21 +526,10 @@ function seed(){
    {from:"Local café owner",channel:"fb",msg:"Hi! Can you help us grow our page before summer?",read:false},
    {from:"New subscriber",channel:"yt",msg:"Just subscribed — your 30-day challenge inspired me.",read:true}
   ],
-  sent:[],
-  flags:[
-   {name:"Autopilot v2 (trend riding)",on:true},{name:"AI video captions",on:true},
-   {name:"Team workspaces",on:false},{name:"White-label reports",on:false},{name:"Public API",on:false}
-  ],
-  users:[
-   {ws:"@yourbrand (you)",plan:"Creator",channels:5,posts:42,status:"Trial"},
-   {ws:"Demo Bakery Co.",plan:"Creator",channels:3,posts:28,status:"Active"},
-   {ws:"Demo Fitness Studio",plan:"Agency",channels:5,posts:96,status:"Active"},
-   {ws:"Demo Travel Blog",plan:"Free",channels:1,posts:8,status:"Active"},
-   {ws:"Demo Agency North",plan:"Agency",channels:5,posts:140,status:"Past due"}
-  ]
+  sent:[]
  };
 }
-var S;
+var S, migratedAccount=false;
 try{var saved=localStorage.getItem("runit-demo-v1");S=saved?JSON.parse(saved):seed();if(!S||!S.posts)S=seed();}
 catch(e){S=seed();}
 (function normalize(){
@@ -573,6 +546,20 @@ catch(e){S=seed();}
  if(!S.plans)S.plans=d.plans;
  if(!S.rules)S.rules=d.rules;
  if(!S.connected)S.connected=d.connected;
+ /* Public/sale version: customer roles and plans only. Any account saved by an
+    earlier demo with a non-customer role is downgraded to the Creator role on
+    the Creator plan, so plan caps apply and no privileged account remains. */
+ delete S.users;delete S.flags;
+ S.accounts.forEach(function(a){
+  if(["Creator","Editor","Viewer"].indexOf(a.role)===-1){a.role="Creator";a.plan="Creator";migratedAccount=true;}
+  if(["Free","Creator","Agency"].indexOf(a.plan)===-1){a.plan="Creator";migratedAccount=true;}
+ });
+ if(Array.isArray(S.plans))S.plans.forEach(function(pl){
+  if(Array.isArray(pl.features))pl.features=pl.features.map(function(f){
+   return /unlimited/i.test(f)?"150 posts / month · 5 / day":f;});
+ });
+ var act=null;S.accounts.forEach(function(a){if(a.id===S.activeAccountId)act=a;});
+ if(act)S.currentPlan=act.plan+(act.plan==="Free"?"":" (trial)");
 })();
 function persist(){try{localStorage.setItem("runit-demo-v1",JSON.stringify(S));}catch(e){}}
 var currentTab="dashboard", billing="monthly", range=7, replyIndex=-1, selectedMedia=0;
@@ -591,21 +578,26 @@ function activeAccount(){
  for(var i=0;i<S.accounts.length;i++)if(S.accounts[i].id===S.activeAccountId)return S.accounts[i];
  return null;
 }
-function isAdmin(){var a=activeAccount();return !!a&&a.role==="Admin";}
 function capFor(kind){
  var a=activeAccount();
- if(!a||a.role==="Admin")return Infinity; /* demo browsing + Admin/Owner: no caps */
- var caps=PLAN_CAPS[a.plan]||PLAN_CAPS.Free;
+ /* No account yet: browsing the demo on the Creator trial limits.
+    With an account: that account's Free/Creator/Agency plan caps. No bypass. */
+ var caps=PLAN_CAPS[a?a.plan:"Creator"]||PLAN_CAPS.Creator;
  return caps[kind];
 }
-function capLabel(kind){
- var c=capFor(kind);return c===Infinity?"Unlimited":String(c);
+function capLabel(kind){return String(capFor(kind));}
+function clampPosting(){
+ if(!S.settings)return;
+ S.settings.perDay=Math.min(S.settings.perDay,capFor("perDay"));
+ S.settings.perWeek=Math.min(S.settings.perWeek,capFor("perWeek"));
+ S.settings.perMonth=Math.min(S.settings.perMonth,capFor("perMonth"));
 }
+clampPosting();
 function checkCap(kind,current,adding,label){
  var cap=capFor(kind);
  if(current+adding<=cap)return true;
  var a=activeAccount();
- toast((a?a.plan+" plan":"Plan")+" cap reached: "+label+" (limit "+cap+"). Upgrade in Plans — or switch to an Admin / Owner account for unlimited.");
+ toast((a?a.plan+" plan":"Creator trial")+" limit reached: "+label+" (limit "+cap+"). Upgrade in Plans to raise this limit.");
  return false;
 }
 function hashPass(pw){
@@ -638,23 +630,26 @@ function createAccount(){
   workspace:ws||(name+"'s workspace"),niche:niche,plan:plan,role:role};
  S.accounts.push(acct);S.activeAccountId=acct.id;
  S.currentPlan=plan+(plan==="Free"?"":" (trial)");
+ var nicheNote="";
  if(niche){
-  if(!S.niches.some(function(n){return n.name===niche;}))
+  if(S.niches.some(function(n){return n.name===niche;})){S.niche=niche;S.nichePicked=true;}
+  else if(S.niches.length<capFor("niches")){
    S.niches.push({name:niche,desc:"Your niche — goal: grow followers.",audience:"Custom audience"});
-  S.niche=niche;S.nichePicked=true;
+   S.niche=niche;S.nichePicked=true;
+  }else nicheNote=" Your "+plan+" plan niche limit ("+capFor("niches")+") is already used by the demo niches — use Start fresh to empty the workspace, or upgrade in Plans.";
  }
+ clampPosting();
  ["acctName","acctEmail","acctPass","acctWorkspace","acctNiche"].forEach(function(id){document.getElementById(id).value="";});
  persist();renderAll();
- toast(role==="Admin"
-  ?("Welcome, "+name+"! Admin — Unlimited: no caps on niches, channels, posts, AI or media. Clear demo data in Start fresh, then create your own content.")
-  :("Welcome, "+name+"! "+plan+" account created for "+acct.workspace+"."));
+ toast("Welcome, "+name+"! "+role+" account on the "+plan+" plan created for "+acct.workspace+"."+nicheNote);
  go("dashboard");
 }
 function switchAccount(id){
  S.activeAccountId=id;var a=activeAccount();
  if(a){S.currentPlan=a.plan+(a.plan==="Free"?"":" (trial)");if(a.niche){S.niche=a.niche;S.nichePicked=true;}}
+ clampPosting();
  persist();renderAll();
- toast(a?("Now active: "+a.name+" · "+a.workspace+(a.role==="Admin"?" · Admin — Unlimited":" · "+a.plan+" plan")):"Switched account.");
+ toast(a?("Now active: "+a.name+" · "+a.workspace+" · "+a.role+" · "+a.plan+" plan"):"Switched account.");
 }
 function signOut(){
  var a=activeAccount();S.activeAccountId=null;persist();renderAll();
@@ -682,7 +677,7 @@ function deleteAccount(id){
 }
 function checklistItems(){
  return [
-  {done:S.accounts.length>0,label:"Create your account",sub:isAdmin()?"Admin — Unlimited active":"Admin / Owner = no caps",btn:"Sign up",act:"openSignup()"},
+  {done:S.accounts.length>0,label:"Create your account",sub:"Creator, Editor or Viewer role on a Free, Creator or Agency plan",btn:"Sign up",act:"openSignup()"},
   {done:!!S.nichePicked,label:"Pick your niche",sub:S.niche?("Current: "+S.niche):"Add a custom niche if yours isn't listed",btn:"Niches",act:"go('niches')"},
   {done:!!S.checklist.posting,label:"Set posting settings",sub:"Daily, weekly and monthly counts, exact times, quiet hours",btn:"Settings",act:"go('settings')"},
   {done:!!S.checklist.post,label:"Create your first post",sub:"Custom topic, AI draft, or write your own caption",btn:"Create",act:"go('create')"},
@@ -697,61 +692,57 @@ function checklistHTML(){
 }
 function capsHTML(){
  var a=activeAccount();
- if(!a)return '<p class="small-note mt">No account yet — you are browsing the public demo. Create an account above: <b>Admin / Owner removes every cap</b>; Free/Creator/Agency keep their plan limits.</p>';
+ if(!a)return '<p class="small-note mt">No account yet — you are browsing the public demo on Creator trial limits. Create an account above and choose Free, Creator or Agency; your plan limits then apply.</p>';
  var rows=[["Niches","niches"],["Channels","channels"],["Posts / day","perDay"],["Posts / week","perWeek"],["Posts / month","perMonth"],["AI generations","ai"],["Media picks","media"]];
  return '<div class="caps-grid">'+rows.map(function(r){
   return '<div class="cap-box"><b>'+capLabel(r[1])+'</b><span>'+r[0]+'</span></div>';
- }).join("")+'</div>'+(isAdmin()?'<p class="small-note mt"><b>Admin — Unlimited:</b> no blocking upgrade prompts anywhere in the studio.</p>':"");
+ }).join("")+'</div><p class="small-note mt">Limits for your '+(a?a.plan+" plan":"Creator trial")+'. Upgrade in Plans to raise them.</p>';
 }
 function renderAccountUI(){
  var a=activeAccount();
  var badge=document.getElementById("accountBadge");
- if(a&&a.role==="Admin"){badge.className="admin-badge";badge.textContent="Admin — Unlimited";}
- else if(a){badge.className="tag teal";badge.style.alignSelf="center";badge.textContent=a.plan+" · "+a.role;}
+ if(a){badge.className="tag teal";badge.style.alignSelf="center";badge.textContent=a.plan+" · "+a.role;}
  else{badge.className="tag grey";badge.style.alignSelf="center";badge.textContent="Demo workspace";}
  document.getElementById("signupBtn").textContent=S.accounts.length?"+ New account":"Sign up";
  document.getElementById("sideFoot").innerHTML=a
-  ?("<b>"+esc(a.workspace)+"</b><br>"+esc(a.name)+" · "+esc(a.plan)+" plan · "+esc(a.role)+(a.role==="Admin"?"<br><b>Admin — Unlimited</b> — no caps.":"")+"<br>Demo only — no payment is taken here.")
+  ?("<b>"+esc(a.workspace)+"</b><br>"+esc(a.name)+" · "+esc(a.plan)+" plan · "+esc(a.role)+"<br>Demo only — no payment is taken here.")
   :"<b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. Demo only — no payment is taken here.";
  var done=checklistItems().filter(function(i){return i.done;}).length;
  document.getElementById("dashAccount").innerHTML=
   '<div class="card mb"><div class="row between"><div><h3>'+(a?("Welcome, "+esc(a.name)):"Test run from scratch")+'</h3>'+
-  '<p class="hint">'+(a?(esc(a.workspace)+" · "+esc(a.email)+" · "+esc(a.plan)+" plan · "+esc(a.role)+(a.role==="Admin"?' · <b>Admin — Unlimited, no caps</b>':""))
-    :"Create your own account (Admin / Owner = no caps), clear the demo data, and create your own content from an empty workspace.")+'</p></div>'+
-  (a&&a.role==="Admin"?'<span class="admin-badge">Admin — Unlimited</span>':'<button class="btn primary" onclick="openSignup()">Sign up — create account</button>')+
+  '<p class="hint">'+(a?(esc(a.workspace)+" · "+esc(a.email)+" · "+esc(a.plan)+" plan · "+esc(a.role))
+    :"Create your own account, clear the demo data, and create your own content from an empty workspace — within your plan limits.")+'</p></div>'+
+  '<button class="btn primary" onclick="openSignup()">'+(a?"+ New account":"Sign up — create account")+'</button>'+
   '</div><p class="small-note mt" style="margin-bottom:0"><b>First-run checklist</b> · '+done+' of 6 done</p>'+checklistHTML()+'</div>';
  document.getElementById("settingsChecklist").innerHTML=checklistHTML();
  document.getElementById("capsNote").innerHTML=capsHTML();
  document.getElementById("nicheOptions").innerHTML=S.niches.map(function(n){return '<option value="'+esc(n.name)+'">';}).join("");
  document.getElementById("accountList").innerHTML=S.accounts.length?S.accounts.map(function(x){
   var active=x.id===S.activeAccountId;
-  return '<div class="item"><div class="row between"><div><b>'+esc(x.name)+'</b> '+(x.role==="Admin"?'<span class="admin-badge">Admin — Unlimited</span>':'<span class="tag grey">'+esc(x.role)+'</span>')+(active?' <span class="tag teal">Active</span>':"")+
+  return '<div class="item"><div class="row between"><div><b>'+esc(x.name)+'</b> <span class="tag grey">'+esc(x.role)+'</span>'+(active?' <span class="tag teal">Active</span>':"")+
    '<p>'+esc(x.email)+' · '+esc(x.workspace)+' · '+esc(x.plan)+' plan'+(x.niche?" · "+esc(x.niche):"")+'</p></div>'+
    '<div class="row">'+(active?'<button class="btn small" onclick="signOut()">Sign out</button>':'<button class="btn small primary" onclick="switchAccount('+x.id+')">Switch to this account</button>')+
    '<button class="btn small danger" onclick="deleteAccount('+x.id+')">Delete</button></div></div></div>';
- }).join(""):'<div class="empty">No accounts yet. Create your first account above — pick <b>Admin / Owner</b> for a cap-free test run.</div>';
- document.getElementById("planAdminNote").innerHTML=isAdmin()
-  ?'<div class="card mb"><span class="admin-badge">Admin — Unlimited</span> <span class="small-note">Plan caps do not apply to your Admin / Owner account — niches, channels, posts, AI and media are all unlimited, with no upgrade prompts blocking you.</span></div>'
-  :"";
+ }).join(""):'<div class="empty">No accounts yet. Create your first account above — pick a role and a Free, Creator or Agency plan for your test run.</div>';
 }
 function clearComposer(){
  document.getElementById("cap").value="";document.getElementById("tags").value="";renderPreviews();
 }
 function confirmStartFresh(kind){
  var a=activeAccount();
- var keep=a?(" Your "+(a.role==="Admin"?"Admin — Unlimited ":"")+"account ("+a.name+") is kept."):" Accounts are kept.";
+ var keep=a?(" Your account ("+a.name+", "+a.role+" on the "+a.plan+" plan) is kept."):" Accounts are kept.";
  if(kind==="demo")openConfirm("Clear demo data?",
-  "Remove the sample posts, inbox messages and demo users, and disconnect the demo channels? Your account, niches, posting settings and plans stay, ready for your own content."+keep,
+  "Remove the sample posts and inbox messages, and disconnect the demo channels? Your account, niches, posting settings and plans stay, ready for your own content."+keep,
   "Clear demo data",function(){doClearDemo();});
  else if(kind==="empty")openConfirm("Clear everything?",
   "Empty the whole workspace: posts, niches, custom topics, inbox and connected channels are removed and posting settings reset to defaults. You then create everything yourself from scratch."+keep,
   "Clear everything",function(){doClearEverything();});
  else openConfirm("Reload demo data?",
-  "Bring back the original sample posts, niches, inbox and demo users? Your own posts in this browser will be replaced."+keep,
+  "Bring back the original sample posts, niches and inbox? Your own posts in this browser will be replaced."+keep,
   "Reload demo",function(){doReloadDemo();});
 }
 function doClearDemo(){
- S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.users=[];S.demoData=false;
+ S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.demoData=false;
  S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
  S.checklist.post=false;S.checklist.fill=false;S.checklist.autopilot=false;
  replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
@@ -759,10 +750,10 @@ function doClearDemo(){
 }
 function doClearEverything(){
  var d=seed();
- S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.users=[];S.demoData=false;
+ S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.demoData=false;
  S.niches=[];S.customTopics=[];S.niche="";S.nichePicked=false;
  S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
- S.settings=d.settings;S.rules=d.rules;S.flags=d.flags;S.autopilot=true;
+ S.settings=d.settings;S.rules=d.rules;S.autopilot=true;clampPosting();
  S.aiUsed=0;S.mediaUsed=0;S.topicOffset=0;
  S.checklist={posting:false,post:false,fill:false,autopilot:false};
  replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
@@ -963,9 +954,9 @@ function fillWeek(){
  var s=S.settings,added=0,topicIdx=0;
  var existing=S.posts.filter(function(p){return p.status==="scheduled";}).length;
  var effPerDay=Math.min(s.perDay,capFor("perDay"));
- var target=Math.min(s.perWeek,capFor("perWeek"),capFor("perMonth")===Infinity?Infinity:Math.max(existing,capFor("perMonth")-(S.posts.length-existing)),effPerDay*7);
- if(!isAdmin()&&activeAccount()&&(s.perDay>capFor("perDay")||s.perWeek>capFor("perWeek")))
-  toast("Your plan caps posting at "+capFor("perDay")+"/day and "+capFor("perWeek")+"/week — filling to your cap. Admin / Owner is unlimited.");
+ var target=Math.min(s.perWeek,capFor("perWeek"),Math.max(existing,capFor("perMonth")-(S.posts.length-existing)),effPerDay*7);
+ if(s.perDay>capFor("perDay")||s.perWeek>capFor("perWeek"))
+  toast("Your plan limits posting to "+capFor("perDay")+"/day and "+capFor("perWeek")+"/week — filling to your limit. Upgrade in Plans for more.");
  var chanIds=CHANNELS.map(function(c){return c.id;});
  for(var day=0;day<7&&existing+added<target;day++){
   if(!s.weekends&&day>=5)continue;
@@ -1227,39 +1218,16 @@ function savePosting(){
  s.weekends=document.getElementById("setWeekends").checked;
  CHANNELS.forEach(function(c){s.times[c.id]=document.getElementById("time-"+c.id).value||s.times[c.id];});
  persist();renderAll();
- toast(capped?("Saved at your plan cap: "+postingSummary()+". Admin / Owner accounts have no cap.")
-             :("Posting settings saved: "+postingSummary()+(isAdmin()?" · Admin — Unlimited":"")));
+ toast(capped?("Saved at your plan limit: "+postingSummary()+". Upgrade in Plans to post more often.")
+             :("Posting settings saved: "+postingSummary()));
 }
 function resetDemo(){confirmStartFresh("reload");}
-
-/* ---------- admin ---------- */
-function renderAdmin(){
- var stats=S.demoData
-  ?[["MRR (demo)","€4,286","▲ 9.4%"],["ARR (demo)","€51,432","▲ 9.4%"],["Subscribers (demo)","312","▲ 24 this month"],["Trials running (demo)","47","38% convert"]]
-  :[["Your accounts",String(S.accounts.length),"in this browser"],["Posts created",String(S.posts.length),"your content"],["Scheduled",String(S.posts.filter(function(p){return p.status==="scheduled";}).length),"in calendar"],["Awaiting approval",String(S.posts.filter(function(p){return p.status==="approval";}).length),"needs review"]];
- document.getElementById("adminStats").innerHTML=stats.map(function(s){
-  return '<div class="card stat"><div class="lbl">'+s[0]+'</div><div class="num" style="font-size:25px">'+s[1]+'</div><span class="delta up">'+s[2]+'</span></div>';
- }).join("");
- var acctRows=S.accounts.map(function(a){
-  var conn=CHANNELS.filter(function(c){return S.connected[c.id];}).length;
-  return '<tr><td data-l="Workspace"><b>'+esc(a.workspace)+'</b><br><span class="small-note">'+esc(a.name)+' · '+esc(a.email)+'</span></td><td data-l="Plan">'+esc(a.plan)+'</td><td data-l="Channels">'+conn+'</td><td data-l="Posts/mo">'+S.posts.length+'</td><td data-l="Status">'+(a.role==="Admin"?'<span class="admin-badge">Admin — Unlimited</span>':'<span class="tag teal">'+esc(a.role)+'</span>')+'</td><td><button class="btn small" onclick="switchAccount('+a.id+')">Switch</button></td></tr>';
- }).join("");
- document.getElementById("userRows").innerHTML=(acctRows+S.users.map(function(u,i){
-  return '<tr><td data-l="Workspace"><b>'+esc(u.ws)+'</b></td><td data-l="Plan">'+esc(u.plan)+'</td><td data-l="Channels">'+u.channels+'</td><td data-l="Posts/mo">'+u.posts+'</td><td data-l="Status"><span class="tag '+(u.status==="Active"?"green":u.status==="Trial"?"teal":"pink")+'">'+u.status+'</span></td><td><button class="btn small" onclick="toast(\'Demo: opened workspace '+esc(u.ws)+' (admin view).\')">View</button></td></tr>';
- }).join(""))||'<tr><td colspan="6">No workspaces yet — create an account in Settings.</td></tr>';
- document.getElementById("flagList").innerHTML=S.flags.map(function(f,i){
-  return '<div class="item"><div class="row between"><b style="font-size:14px">'+esc(f.name)+'</b><label class="switch"><input type="checkbox" '+(f.on?"checked":"")+' onchange="toggleFlag('+i+',this)"><i></i></label></div></div>';
- }).join("");
- var logs=["Platform APIs: Facebook, Instagram, TikTok connected (demo).","Autopilot jobs today: 128 drafted, 96 approved, 0 failed.","Stripe/RevenueCat: demo mode — live keys connect in full version.","Support: 2 open demo tickets, median first reply 1h 12m."];
- document.getElementById("adminLog").innerHTML=logs.map(function(l){return '<div class="item"><p style="margin:0;color:var(--ink)">'+l+'</p></div>';}).join("");
-}
-function toggleFlag(i,el){S.flags[i].on=el.checked;persist();toast("Feature flag "+(el.checked?"enabled":"disabled")+": "+S.flags[i].name+" (demo).");}
 
 /* ---------- init ---------- */
 function renderAll(){
  buildNav();renderAccountUI();renderDashboard();renderNiches();renderTopics();renderCalendar();renderBoard();
  renderApprovals();renderAutomation();renderChannels();renderAnalytics();renderMedia();
- renderInbox();renderPlans();renderSettings();renderAdmin();
+ renderInbox();renderPlans();renderSettings();
 }
 renderComposer();
 if(S.demoData){
@@ -1269,6 +1237,7 @@ if(S.demoData){
 renderPreviews();
 renderAll();
 go("dashboard");
+if(migratedAccount){persist();toast("An account from an earlier demo version was moved to the Creator role on the Creator plan, so plan limits now apply. Use Start fresh in Settings if you would rather reset the workspace.");}
 </script>
 </body>
 </html>
