@@ -69,7 +69,7 @@ section.tab{display:none}section.tab.on{display:block;animation:fade .18s ease}
 .item{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff}
 .item b{font-size:14.5px}.item p{margin:4px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
 label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
-input[type=text],input[type=number],input[type=password],input[type=time],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink);font-size:14px;min-height:40px}
+input[type=text],input[type=email],input[type=number],input[type=password],input[type=time],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink);font-size:14px;min-height:40px}
 textarea{min-height:96px;resize:vertical;line-height:1.55}
 input:focus,select:focus,textarea:focus{outline:2px solid #b9b0f5;border-color:var(--brand)}
 .field{margin-bottom:14px}
@@ -135,6 +135,23 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 }
 .mt{margin-top:16px}.mb{margin-bottom:16px}.small-note{font-size:12.5px;color:var(--mut);line-height:1.6}
 .empty{border:1.5px dashed #c9d2e8;border-radius:14px;padding:22px;text-align:center;color:var(--mut);font-size:14px;line-height:1.6;background:#fbfcff}
+
+.admin-badge{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:5px 12px;background:linear-gradient(90deg,#f59e0b,#e8507a);color:#fff;align-self:center}
+.checklist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.checklist li{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fff;font-size:14px}
+.checklist .tick{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;background:#eef1f7;color:var(--mut)}
+.checklist li.done .tick{background:var(--green);color:#fff}
+.checklist li.done .cl-label{color:var(--mut)}
+.checklist .cl-label{flex:1;font-weight:600}
+.checklist .cl-label small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:1px}
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(20,27,52,.55);z-index:70;padding:18px}
+.modal-wrap.open{display:grid;place-items:center}
+.modal{background:#fff;border-radius:18px;padding:22px;max-width:480px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 8px;font-size:18px}.modal p{color:var(--mut);font-size:14px;line-height:1.6;margin:0 0 18px}
+.caps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:640px){.caps-grid{grid-template-columns:repeat(2,1fr)}}
+.cap-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.cap-box b{display:block;font-size:17px}.cap-box span{font-size:12px;color:var(--mut);font-weight:600}
 </style>
 </head>
 <body>
@@ -143,12 +160,14 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <aside class="side">
   <div class="logo"><div class="logo-mark">R</div><div><h1>Run-It Content Studio</h1><p>by Okosonic Enterprises · Demo</p></div></div>
   <nav class="nav" id="sideNav" aria-label="Studio sections"></nav>
-  <div class="side-foot"><b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. Demo only — no payment is taken here.</div>
+  <div class="side-foot" id="sideFoot"><b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. Demo only — no payment is taken here.</div>
 </aside>
 <main class="main">
   <div class="topbar">
     <div><h2 id="pageTitle">Dashboard</h2><p class="sub" id="pageSub"></p></div>
     <div class="actions">
+      <span id="accountBadge" class="tag grey" style="align-self:center">Demo workspace</span>
+      <button class="btn" id="signupBtn" onclick="openSignup()">Sign up</button>
       <button class="btn" onclick="runAutopilot()">Run autopilot</button>
       <button class="btn primary" onclick="go('create')">+ Create post</button>
     </div>
@@ -156,12 +175,13 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 
   <!-- DASHBOARD -->
   <section class="tab" id="tab-dashboard">
+    <div id="dashAccount"></div>
     <div class="card mb"><h3>How Run-It grows your following</h3>
       <div class="flow mt"><span class="step">1 · Pick a niche</span><span class="arr">→</span><span class="step">2 · Viral topics</span><span class="arr">→</span><span class="step">3 · AI post + free media</span><span class="arr">→</span><span class="step">4 · Auto-schedule</span><span class="arr">→</span><span class="step">5 · Publish</span><span class="arr">→</span><span class="step">6 · Grow</span></div>
     </div>
     <div class="grid g4" id="dashStats"></div>
     <div class="grid g2 mt">
-      <div class="card"><h3>Your channels</h3><p class="hint mb">Demo follower counts for @yourbrand.</p><div class="list" id="dashChannels"></div></div>
+      <div class="card"><h3>Your channels</h3><p class="hint mb">Follower counts for @yourbrand.</p><div class="list" id="dashChannels"></div></div>
       <div>
         <div class="card mb"><h3>Posting plan</h3><p class="hint" id="dashPlan"></p>
           <div class="row mt"><button class="btn small primary" onclick="fillWeek()">Fill my week</button><button class="btn small" onclick="go('settings')">Posting settings</button><button class="btn small" onclick="go('calendar')">Open calendar</button></div>
@@ -186,6 +206,11 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     <div class="row between mb"><p class="hint" style="margin:0;color:var(--mut);font-size:14px">Trending angles for <b id="topicNiche"></b>, scored for viral potential.</p>
     <button class="btn" onclick="refreshTopics()">Refresh topics</button></div>
     <div class="grid g3" id="topicGrid"></div>
+    <div class="card mt"><h3>Add your own topic</h3><p class="hint mb">Your idea, your words — turn it straight into a post, even from an empty workspace.</p>
+      <div class="row"><input type="text" id="customTopic" placeholder="e.g. How I grew my bakery page to 10K followers" style="flex:1;min-width:220px">
+      <button class="btn" onclick="addCustomTopic(false)">Add topic</button>
+      <button class="btn primary" onclick="addCustomTopic(true)">Create post from it</button></div>
+    </div>
   </section>
 
   <!-- CREATE -->
@@ -218,7 +243,8 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   <!-- CAMPAIGNS -->
   <section class="tab" id="tab-campaigns">
     <div class="row between mb"><p style="margin:0;color:var(--mut);font-size:14px">Your content pipeline. Move cards forward as posts progress.</p>
-    <button class="btn primary" onclick="newCampaign()">+ New campaign</button></div>
+    <div class="row"><input type="text" id="campaignName" placeholder="Campaign name (optional)" style="width:230px">
+    <button class="btn primary" onclick="newCampaign()">+ New campaign</button></div></div>
     <div class="board" id="board"></div>
   </section>
 
@@ -281,17 +307,49 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   <section class="tab" id="tab-plans">
     <div class="row between mb"><p style="margin:0;color:var(--mut);font-size:14px">Start free. Upgrade when your following takes off.</p>
       <div class="seg"><button class="on" id="billMonthly" onclick="setBilling('monthly')">Monthly</button><button id="billYearly" onclick="setBilling('yearly')">Yearly · save ~17%</button></div></div>
-    <div class="grid g3" id="planGrid"></div>
+    <div id="planAdminNote"></div><div class="grid g3" id="planGrid"></div>
     <div class="card mt"><h3>7-day free trial</h3><p class="hint">Creator and Agency start with a 7-day free trial. You won't be charged during the trial, and you can cancel any time before it ends to avoid payment. After the trial, the plan renews at the price shown until cancelled. This public demo takes no payments — checkout connects in the full version via Stripe and app-store billing (RevenueCat).</p></div>
   </section>
 
   <!-- SETTINGS -->
   <section class="tab" id="tab-settings">
+    <div class="card mb" id="accountCard"><h3>Create new account</h3>
+      <p class="hint mb">Set up your own workspace for a test run from scratch. Choose <b>Admin / Owner</b> for unlimited everything — no caps on niches, channels, posts, AI or media.</p>
+      <div class="grid g2">
+        <div class="field"><label class="f" for="acctName">Your name</label><input type="text" id="acctName" placeholder="e.g. Alex Creator" autocomplete="name"></div>
+        <div class="field"><label class="f" for="acctEmail">Email</label><input type="email" id="acctEmail" placeholder="you@example.com" autocomplete="email"></div>
+        <div class="field"><label class="f" for="acctPass">Password</label><input type="password" id="acctPass" placeholder="Choose a demo password" autocomplete="new-password">
+          <p class="small-note" style="margin:6px 0 0">Demo only: your password is hashed and stored <b>only in this browser</b> (localStorage) — it is never sent anywhere. Don't reuse a real password here.</p></div>
+        <div class="field"><label class="f" for="acctWorkspace">Workspace name</label><input type="text" id="acctWorkspace" placeholder="e.g. My Brand Studio"></div>
+        <div class="field"><label class="f" for="acctNiche">Niche</label><input type="text" id="acctNiche" list="nicheOptions" placeholder="Pick or type your own niche"><datalist id="nicheOptions"></datalist></div>
+        <div class="grid g2">
+          <div class="field"><label class="f" for="acctPlan">Plan</label><select id="acctPlan"><option>Free</option><option selected>Creator</option><option>Agency</option></select></div>
+          <div class="field"><label class="f" for="acctRole">Role</label><select id="acctRole"><option value="Admin">Admin / Owner — unlimited</option><option value="Editor">Editor</option><option value="Viewer">Viewer</option></select></div>
+        </div>
+      </div>
+      <button class="btn primary" onclick="createAccount()">Create account</button>
+      <div id="capsNote"></div>
+      <h3 class="mt">Your accounts</h3>
+      <p class="hint mb">Switch the active account, sign out, or delete an account. Demo switching needs no password check.</p>
+      <div class="list" id="accountList"></div>
+    </div>
+
+    <div class="card mb"><h3>Start fresh — test run from scratch</h3>
+      <p class="hint mb">Clear the sample content and create your own. Your accounts are always kept, so an Admin/Owner account stays unlimited.</p>
+      <div class="row">
+        <button class="btn" onclick="confirmStartFresh('demo')">Clear demo data</button>
+        <button class="btn danger" onclick="confirmStartFresh('empty')">Clear everything — empty workspace</button>
+        <button class="btn" onclick="confirmStartFresh('reload')">Reload demo data</button>
+      </div>
+      <p class="small-note mt"><b>Clear demo data</b> removes sample posts, inbox and demo users; keeps your account, niches, settings and plans. <b>Clear everything</b> also empties niches, topics and connected channels and resets posting settings. <b>Reload demo</b> brings the sample content back.</p>
+    </div>
+
+    <div class="card mb"><h3>First-run checklist</h3><div id="settingsChecklist"></div></div>
     <div class="card mb"><h3>Posting schedule</h3><p class="hint mb">How often Run-It posts, and exactly when. These settings drive Fill-my-week and autopilot.</p>
       <div class="grid g3">
-        <div class="field"><label class="f" for="setPerDay">Posts per day</label><input type="number" id="setPerDay" min="1" max="20"></div>
-        <div class="field"><label class="f" for="setPerWeek">Posts per week</label><input type="number" id="setPerWeek" min="1" max="100"></div>
-        <div class="field"><label class="f" for="setPerMonth">Posts per month</label><input type="number" id="setPerMonth" min="1" max="400"></div>
+        <div class="field"><label class="f" for="setPerDay">Posts per day</label><input type="number" id="setPerDay" min="1" max="999"></div>
+        <div class="field"><label class="f" for="setPerWeek">Posts per week</label><input type="number" id="setPerWeek" min="1" max="9999"></div>
+        <div class="field"><label class="f" for="setPerMonth">Posts per month</label><input type="number" id="setPerMonth" min="1" max="99999"></div>
       </div>
       <div id="timeFields"></div>
       <div class="grid g3">
@@ -326,8 +384,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
       <button class="btn primary" onclick="savePlans()">Save plans</button>
     </div>
 
-    <div class="card"><h3>Demo data</h3><p class="hint mb">Your demo changes are kept in this browser only (localStorage). Reset any time to start fresh.</p>
-      <button class="btn danger" onclick="resetDemo()">Reset demo data</button></div>
+    <div class="card"><h3>Your data in this demo</h3><p class="hint">Accounts, posts and settings are kept in this browser only (localStorage) and never sent anywhere. Use <b>Start fresh</b> above to clear demo data, empty the workspace, or reload the sample content.</p></div>
   </section>
 
   <!-- ADMIN -->
@@ -349,6 +406,15 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <nav class="bottomnav" id="bottomNav" aria-label="Primary"></nav>
 <div class="more-sheet" id="moreSheet" onclick="if(event.target===this)closeMore()">
   <div class="more-panel"><h3 style="margin:0 0 12px">All sections</h3><div class="more-grid" id="moreGrid"></div></div>
+</div>
+<div class="modal-wrap" id="modalWrap" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3><p id="modalBody"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn primary" id="modalConfirm" onclick="runPending()">Confirm</button>
+    </div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -425,6 +491,9 @@ var MEDIA=[
 ];
 function seed(){
  return {
+  accounts:[],activeAccountId:null,nextAccountId:1,demoData:true,customTopics:[],
+  aiUsed:0,mediaUsed:0,nichePicked:false,
+  checklist:{posting:false,post:false,fill:false,autopilot:false},
   niche:"Small business marketing",
   niches:[
    {name:"Small business marketing",desc:"Owners who want customers from social media without an agency.",audience:"1.2M creators"},
@@ -490,11 +559,236 @@ function seed(){
 var S;
 try{var saved=localStorage.getItem("runit-demo-v1");S=saved?JSON.parse(saved):seed();if(!S||!S.posts)S=seed();}
 catch(e){S=seed();}
+(function normalize(){
+ var d=seed();
+ ["accounts","customTopics"].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[];});
+ if(S.activeAccountId===undefined)S.activeAccountId=null;
+ if(!S.nextAccountId)S.nextAccountId=S.accounts.length+1;
+ if(S.demoData===undefined)S.demoData=true;
+ if(S.aiUsed===undefined)S.aiUsed=0;
+ if(S.mediaUsed===undefined)S.mediaUsed=0;
+ if(S.nichePicked===undefined)S.nichePicked=false;
+ if(!S.checklist)S.checklist=d.checklist;
+ if(!S.settings)S.settings=d.settings;
+ if(!S.plans)S.plans=d.plans;
+ if(!S.rules)S.rules=d.rules;
+ if(!S.connected)S.connected=d.connected;
+})();
 function persist(){try{localStorage.setItem("runit-demo-v1",JSON.stringify(S));}catch(e){}}
 var currentTab="dashboard", billing="monthly", range=7, replyIndex=-1, selectedMedia=0;
 
 var toastTimer;
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3400);}
+
+
+/* ---------- accounts, caps, checklist, start fresh ---------- */
+var PLAN_CAPS={
+ Free:{niches:1,channels:1,perDay:1,perWeek:5,perMonth:10,ai:10,media:5},
+ Creator:{niches:5,channels:5,perDay:5,perWeek:35,perMonth:150,ai:200,media:100},
+ Agency:{niches:20,channels:5,perDay:10,perWeek:70,perMonth:400,ai:1000,media:500}
+};
+function activeAccount(){
+ for(var i=0;i<S.accounts.length;i++)if(S.accounts[i].id===S.activeAccountId)return S.accounts[i];
+ return null;
+}
+function isAdmin(){var a=activeAccount();return !!a&&a.role==="Admin";}
+function capFor(kind){
+ var a=activeAccount();
+ if(!a||a.role==="Admin")return Infinity; /* demo browsing + Admin/Owner: no caps */
+ var caps=PLAN_CAPS[a.plan]||PLAN_CAPS.Free;
+ return caps[kind];
+}
+function capLabel(kind){
+ var c=capFor(kind);return c===Infinity?"Unlimited":String(c);
+}
+function checkCap(kind,current,adding,label){
+ var cap=capFor(kind);
+ if(current+adding<=cap)return true;
+ var a=activeAccount();
+ toast((a?a.plan+" plan":"Plan")+" cap reached: "+label+" (limit "+cap+"). Upgrade in Plans — or switch to an Admin / Owner account for unlimited.");
+ return false;
+}
+function hashPass(pw){
+ var h=5381;for(var i=0;i<pw.length;i++){h=((h<<5)+h+pw.charCodeAt(i))>>>0;}
+ return "demo-hash-"+h.toString(16);
+}
+function openSignup(){
+ go("settings");
+ setTimeout(function(){
+  var card=document.getElementById("accountCard");
+  if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  var n=document.getElementById("acctName");if(n)n.focus({preventScroll:true});
+ },60);
+}
+function createAccount(){
+ var name=document.getElementById("acctName").value.trim();
+ var email=document.getElementById("acctEmail").value.trim();
+ var pw=document.getElementById("acctPass").value;
+ var ws=document.getElementById("acctWorkspace").value.trim();
+ var niche=document.getElementById("acctNiche").value.trim();
+ var plan=document.getElementById("acctPlan").value;
+ var role=document.getElementById("acctRole").value;
+ if(!name){toast("Add your name to create the account.");return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a valid email address.");return;}
+ if(pw.length<4){toast("Choose a demo password of at least 4 characters.");return;}
+ if(S.accounts.some(function(a){return a.email.toLowerCase()===email.toLowerCase();})){
+  toast("An account with that email already exists below — switch to it instead.");return;
+ }
+ var acct={id:S.nextAccountId++,name:name,email:email,passHash:hashPass(pw),
+  workspace:ws||(name+"'s workspace"),niche:niche,plan:plan,role:role};
+ S.accounts.push(acct);S.activeAccountId=acct.id;
+ S.currentPlan=plan+(plan==="Free"?"":" (trial)");
+ if(niche){
+  if(!S.niches.some(function(n){return n.name===niche;}))
+   S.niches.push({name:niche,desc:"Your niche — goal: grow followers.",audience:"Custom audience"});
+  S.niche=niche;S.nichePicked=true;
+ }
+ ["acctName","acctEmail","acctPass","acctWorkspace","acctNiche"].forEach(function(id){document.getElementById(id).value="";});
+ persist();renderAll();
+ toast(role==="Admin"
+  ?("Welcome, "+name+"! Admin — Unlimited: no caps on niches, channels, posts, AI or media. Clear demo data in Start fresh, then create your own content.")
+  :("Welcome, "+name+"! "+plan+" account created for "+acct.workspace+"."));
+ go("dashboard");
+}
+function switchAccount(id){
+ S.activeAccountId=id;var a=activeAccount();
+ if(a){S.currentPlan=a.plan+(a.plan==="Free"?"":" (trial)");if(a.niche){S.niche=a.niche;S.nichePicked=true;}}
+ persist();renderAll();
+ toast(a?("Now active: "+a.name+" · "+a.workspace+(a.role==="Admin"?" · Admin — Unlimited":" · "+a.plan+" plan")):"Switched account.");
+}
+function signOut(){
+ var a=activeAccount();S.activeAccountId=null;persist();renderAll();
+ toast(a?("Signed out of "+a.name+". Your account and content stay saved in this browser — switch back any time below."):"Signed out.");
+}
+var pendingAction=null;
+function openConfirm(title,body,label,fn){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalBody").textContent=body;
+ document.getElementById("modalConfirm").textContent=label;
+ pendingAction=fn;
+ document.getElementById("modalWrap").classList.add("open");
+}
+function closeModal(){document.getElementById("modalWrap").classList.remove("open");pendingAction=null;}
+function runPending(){var fn=pendingAction;closeModal();if(fn)fn();}
+function deleteAccount(id){
+ var a=null;S.accounts.forEach(function(x){if(x.id===id)a=x;});if(!a)return;
+ openConfirm("Delete this account?",
+  "Delete "+a.name+" ("+a.email+") · "+a.workspace+"? The account is removed from this browser. Posts and settings stay unless you also clear them in Start fresh.",
+  "Delete account",function(){
+   S.accounts=S.accounts.filter(function(x){return x.id!==id;});
+   if(S.activeAccountId===id)S.activeAccountId=null;
+   persist();renderAll();toast("Account deleted: "+a.name+".");
+  });
+}
+function checklistItems(){
+ return [
+  {done:S.accounts.length>0,label:"Create your account",sub:isAdmin()?"Admin — Unlimited active":"Admin / Owner = no caps",btn:"Sign up",act:"openSignup()"},
+  {done:!!S.nichePicked,label:"Pick your niche",sub:S.niche?("Current: "+S.niche):"Add a custom niche if yours isn't listed",btn:"Niches",act:"go('niches')"},
+  {done:!!S.checklist.posting,label:"Set posting settings",sub:"Daily, weekly and monthly counts, exact times, quiet hours",btn:"Settings",act:"go('settings')"},
+  {done:!!S.checklist.post,label:"Create your first post",sub:"Custom topic, AI draft, or write your own caption",btn:"Create",act:"go('create')"},
+  {done:!!S.checklist.fill,label:"Fill your calendar",sub:"Drafts viral-topic posts into every slot",btn:"Fill week",act:"fillWeek()"},
+  {done:!!S.checklist.autopilot,label:"Run autopilot",sub:"Hands-free drafts to Approvals or calendar",btn:"Run it",act:"runAutopilot()"}
+ ];
+}
+function checklistHTML(){
+ return '<ul class="checklist">'+checklistItems().map(function(it){
+  return '<li class="'+(it.done?"done":"")+'"><span class="tick">'+(it.done?"✓":"○")+'</span><span class="cl-label">'+it.label+'<small>'+esc(it.sub)+'</small></span><button class="btn small" onclick="'+it.act+'">'+it.btn+'</button></li>';
+ }).join("")+'</ul>';
+}
+function capsHTML(){
+ var a=activeAccount();
+ if(!a)return '<p class="small-note mt">No account yet — you are browsing the public demo. Create an account above: <b>Admin / Owner removes every cap</b>; Free/Creator/Agency keep their plan limits.</p>';
+ var rows=[["Niches","niches"],["Channels","channels"],["Posts / day","perDay"],["Posts / week","perWeek"],["Posts / month","perMonth"],["AI generations","ai"],["Media picks","media"]];
+ return '<div class="caps-grid">'+rows.map(function(r){
+  return '<div class="cap-box"><b>'+capLabel(r[1])+'</b><span>'+r[0]+'</span></div>';
+ }).join("")+'</div>'+(isAdmin()?'<p class="small-note mt"><b>Admin — Unlimited:</b> no blocking upgrade prompts anywhere in the studio.</p>':"");
+}
+function renderAccountUI(){
+ var a=activeAccount();
+ var badge=document.getElementById("accountBadge");
+ if(a&&a.role==="Admin"){badge.className="admin-badge";badge.textContent="Admin — Unlimited";}
+ else if(a){badge.className="tag teal";badge.style.alignSelf="center";badge.textContent=a.plan+" · "+a.role;}
+ else{badge.className="tag grey";badge.style.alignSelf="center";badge.textContent="Demo workspace";}
+ document.getElementById("signupBtn").textContent=S.accounts.length?"+ New account":"Sign up";
+ document.getElementById("sideFoot").innerHTML=a
+  ?("<b>"+esc(a.workspace)+"</b><br>"+esc(a.name)+" · "+esc(a.plan)+" plan · "+esc(a.role)+(a.role==="Admin"?"<br><b>Admin — Unlimited</b> — no caps.":"")+"<br>Demo only — no payment is taken here.")
+  :"<b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. Demo only — no payment is taken here.";
+ var done=checklistItems().filter(function(i){return i.done;}).length;
+ document.getElementById("dashAccount").innerHTML=
+  '<div class="card mb"><div class="row between"><div><h3>'+(a?("Welcome, "+esc(a.name)):"Test run from scratch")+'</h3>'+
+  '<p class="hint">'+(a?(esc(a.workspace)+" · "+esc(a.email)+" · "+esc(a.plan)+" plan · "+esc(a.role)+(a.role==="Admin"?' · <b>Admin — Unlimited, no caps</b>':""))
+    :"Create your own account (Admin / Owner = no caps), clear the demo data, and create your own content from an empty workspace.")+'</p></div>'+
+  (a&&a.role==="Admin"?'<span class="admin-badge">Admin — Unlimited</span>':'<button class="btn primary" onclick="openSignup()">Sign up — create account</button>')+
+  '</div><p class="small-note mt" style="margin-bottom:0"><b>First-run checklist</b> · '+done+' of 6 done</p>'+checklistHTML()+'</div>';
+ document.getElementById("settingsChecklist").innerHTML=checklistHTML();
+ document.getElementById("capsNote").innerHTML=capsHTML();
+ document.getElementById("nicheOptions").innerHTML=S.niches.map(function(n){return '<option value="'+esc(n.name)+'">';}).join("");
+ document.getElementById("accountList").innerHTML=S.accounts.length?S.accounts.map(function(x){
+  var active=x.id===S.activeAccountId;
+  return '<div class="item"><div class="row between"><div><b>'+esc(x.name)+'</b> '+(x.role==="Admin"?'<span class="admin-badge">Admin — Unlimited</span>':'<span class="tag grey">'+esc(x.role)+'</span>')+(active?' <span class="tag teal">Active</span>':"")+
+   '<p>'+esc(x.email)+' · '+esc(x.workspace)+' · '+esc(x.plan)+' plan'+(x.niche?" · "+esc(x.niche):"")+'</p></div>'+
+   '<div class="row">'+(active?'<button class="btn small" onclick="signOut()">Sign out</button>':'<button class="btn small primary" onclick="switchAccount('+x.id+')">Switch to this account</button>')+
+   '<button class="btn small danger" onclick="deleteAccount('+x.id+')">Delete</button></div></div></div>';
+ }).join(""):'<div class="empty">No accounts yet. Create your first account above — pick <b>Admin / Owner</b> for a cap-free test run.</div>';
+ document.getElementById("planAdminNote").innerHTML=isAdmin()
+  ?'<div class="card mb"><span class="admin-badge">Admin — Unlimited</span> <span class="small-note">Plan caps do not apply to your Admin / Owner account — niches, channels, posts, AI and media are all unlimited, with no upgrade prompts blocking you.</span></div>'
+  :"";
+}
+function clearComposer(){
+ document.getElementById("cap").value="";document.getElementById("tags").value="";renderPreviews();
+}
+function confirmStartFresh(kind){
+ var a=activeAccount();
+ var keep=a?(" Your "+(a.role==="Admin"?"Admin — Unlimited ":"")+"account ("+a.name+") is kept."):" Accounts are kept.";
+ if(kind==="demo")openConfirm("Clear demo data?",
+  "Remove the sample posts, inbox messages and demo users, and disconnect the demo channels? Your account, niches, posting settings and plans stay, ready for your own content."+keep,
+  "Clear demo data",function(){doClearDemo();});
+ else if(kind==="empty")openConfirm("Clear everything?",
+  "Empty the whole workspace: posts, niches, custom topics, inbox and connected channels are removed and posting settings reset to defaults. You then create everything yourself from scratch."+keep,
+  "Clear everything",function(){doClearEverything();});
+ else openConfirm("Reload demo data?",
+  "Bring back the original sample posts, niches, inbox and demo users? Your own posts in this browser will be replaced."+keep,
+  "Reload demo",function(){doReloadDemo();});
+}
+function doClearDemo(){
+ S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.users=[];S.demoData=false;
+ S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
+ S.checklist.post=false;S.checklist.fill=false;S.checklist.autopilot=false;
+ replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
+ toast("Demo data cleared. Now create your own content — custom niche, topic, post, Fill week or autopilot all work from empty.");
+}
+function doClearEverything(){
+ var d=seed();
+ S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.users=[];S.demoData=false;
+ S.niches=[];S.customTopics=[];S.niche="";S.nichePicked=false;
+ S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
+ S.settings=d.settings;S.rules=d.rules;S.flags=d.flags;S.autopilot=true;
+ S.aiUsed=0;S.mediaUsed=0;S.topicOffset=0;
+ S.checklist={posting:false,post:false,fill:false,autopilot:false};
+ replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
+ toast("Empty workspace ready. Start with the checklist: pick or add a niche, set posting settings, create your first post.");
+}
+function doReloadDemo(){
+ var accounts=S.accounts,activeId=S.activeAccountId,nextAcct=S.nextAccountId;
+ S=seed();S.accounts=accounts;S.activeAccountId=activeId;S.nextAccountId=nextAcct;
+ var a=activeAccount();if(a&&a.niche){S.niche=a.niche;S.nichePicked=true;}
+ document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
+ document.getElementById("tags").value="#marketing #growth #smallbusiness";
+ selectedMedia=0;replyIndex=-1;renderComposer();renderPreviews();persist();renderAll();go("dashboard");
+ toast("Demo data reloaded — sample content is back, your accounts were kept.");
+}
+function addCustomTopic(toPost){
+ var input=document.getElementById("customTopic");
+ var title=input.value.trim();
+ if(!title){toast("Type your topic first.");input.focus();return;}
+ S.customTopics.unshift(title);input.value="";persist();renderTopics();
+ if(toPost){
+  document.getElementById("cap").value=title+"\n\nHere is exactly how to do it, step by step 👇";
+  document.getElementById("tags").value="#growth #creator #tips";
+  renderPreviews();go("create");toast("Your topic is in the composer — pick channels and schedule it.");
+ }else toast("Custom topic added at the top of Viral Topics.");
+}
+function followerCount(c){return S.demoData?c.followers:0;}
 
 /* ---------- navigation ---------- */
 function buildNav(){
@@ -527,12 +821,12 @@ function postingSummary(){
  return s.perDay+" posts/day · "+s.perWeek+"/week · "+s.perMonth+"/month · Instagram "+s.times.ig+" · quiet hours "+s.quietStart+"–"+s.quietEnd+" ("+s.tz+")";
 }
 function renderDashboard(){
- var total=CHANNELS.reduce(function(a,c){return a+c.followers;},0);
+ var total=CHANNELS.reduce(function(a,c){return a+followerCount(c);},0);
  var scheduled=S.posts.filter(function(p){return p.status==="scheduled";}).length;
  var approvals=S.posts.filter(function(p){return p.status==="approval";}).length;
  var stats=[
   ["Total followers",fmt(total),'<span class="delta up">▲ 11.8% this month</span>'],
-  ["New followers (7d)","+3,284",'<span class="delta up">▲ 18% vs last week</span>'],
+  ["New followers (7d)",S.demoData?"+3,284":"+0",S.demoData?'<span class="delta up">▲ 18% vs last week</span>':'<span class="delta">Connect channels to start growing</span>'],
   ["Posts scheduled",scheduled,'<span class="delta">'+S.settings.perWeek+' planned this week</span>'],
   ["Awaiting approval",approvals,approvals?'<span class="delta" style="color:var(--amber)">Needs your review</span>':'<span class="delta up">All clear</span>']
  ];
@@ -540,8 +834,8 @@ function renderDashboard(){
   return '<div class="card stat"><div class="lbl">'+s[0]+'</div><div class="num">'+s[1]+'</div>'+s[2]+'</div>';
  }).join("");
  document.getElementById("dashChannels").innerHTML=CHANNELS.map(function(c){
-  var pct=Math.round(c.followers/450);
-  return '<div class="item"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+c.handle+' · '+fmt(c.followers)+' followers</span></div><span class="delta up">'+c.growth+'</span></div><div class="bar"><i style="width:'+Math.min(pct,100)+'%"></i></div></div>';
+  var pct=Math.round(followerCount(c)/450);
+  return '<div class="item"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+c.handle+' · '+fmt(followerCount(c))+' followers'+(S.connected[c.id]?"":" · not connected")+'</span></div><span class="delta up">'+(S.demoData?c.growth:"—")+'</span></div><div class="bar"><i style="width:'+Math.min(pct,100)+'%"></i></div></div>';
  }).join("");
  document.getElementById("dashPlan").textContent=postingSummary();
  var up=S.posts.filter(function(p){return p.status==="scheduled";}).slice(0,4);
@@ -552,34 +846,42 @@ function renderDashboard(){
 
 /* ---------- niches & topics ---------- */
 function renderNiches(){
- document.getElementById("nicheGrid").innerHTML=S.niches.map(function(n){
+ document.getElementById("nicheGrid").innerHTML=S.niches.length?S.niches.map(function(n){
   var on=n.name===S.niche;
   return '<div class="card"><div class="row between"><h3>'+esc(n.name)+'</h3>'+(on?'<span class="tag teal">Active</span>':'')+'</div><p class="hint">'+esc(n.desc)+'</p><p class="small-note mt">'+esc(n.audience)+'</p><button class="btn small '+(on?"":"primary")+' mt" onclick="pickNiche(\''+esc(n.name).replace(/'/g,"\\'")+'\')">'+(on?"Selected":"Use this niche")+'</button></div>';
- }).join("");
+ }).join(""):'<div class="empty" style="grid-column:1/-1">No niches yet — this is your empty workspace.<br>Add your own niche below, then create topics and posts for it.</div>';
 }
-function pickNiche(name){S.niche=name;persist();renderNiches();renderTopics();toast("Niche set to “"+name+"”. Viral topics updated.");go("topics");}
+function pickNiche(name){S.niche=name;S.nichePicked=true;persist();renderNiches();renderTopics();toast("Niche set to “"+name+"”. Viral topics updated.");go("topics");}
 function addNiche(){
  var name=document.getElementById("customNiche").value.trim();
  if(!name){toast("Give your niche a name first.");return;}
+ if(!checkCap("niches",S.niches.length,1,"niches"))return;
  var goal=document.getElementById("customNicheGoal").value;
  S.niches.push({name:name,desc:"Custom niche — goal: "+goal.toLowerCase()+".",audience:"Custom audience"});
- document.getElementById("customNiche").value="";persist();renderNiches();
- toast("Niche “"+name+"” added. Tap “Use this niche” to activate it.");
+ document.getElementById("customNiche").value="";
+ if(!S.niche){S.niche=name;S.nichePicked=true;}
+ persist();renderAll();
+ toast(S.niche===name?("Niche “"+name+"” added and active. Viral topics are ready."):"Niche “"+name+"” added. Tap “Use this niche” to activate it.");
 }
 function currentTopics(){
- var out=[];for(var i=0;i<6;i++){out.push(TOPIC_POOL[(S.topicOffset+i)%TOPIC_POOL.length]);}return out;
+ var out=S.customTopics.map(function(t){return [t,null,"Your custom topic"];});
+ for(var i=0;i<6;i++){out.push(TOPIC_POOL[(S.topicOffset+i)%TOPIC_POOL.length]);}return out;
 }
 function renderTopics(){
- document.getElementById("topicNiche").textContent=S.niche;
+ document.getElementById("topicNiche").textContent=S.niche||"your niche — pick or add one in Niches";
  document.getElementById("topicGrid").innerHTML=currentTopics().map(function(t,i){
-  return '<div class="card"><div class="row between"><span class="tag">'+esc(t[2])+'</span><div style="text-align:right"><div class="score">'+t[1]+'</div><div class="small-note">viral score</div></div></div><h3 class="mt">'+esc(t[0])+'</h3><div class="bar"><i style="width:'+t[1]+'%"></i></div><button class="btn small primary mt" onclick="topicToPost('+i+')">Create post</button></div>';
+  return '<div class="card"><div class="row between"><span class="tag">'+esc(t[2])+'</span><div style="text-align:right"><div class="score">'+(t[1]===null?"—":t[1])+'</div><div class="small-note">'+(t[1]===null?"your idea":"viral score")+'</div></div></div><h3 class="mt">'+esc(t[0])+'</h3><div class="bar"><i style="width:'+(t[1]===null?100:t[1])+'%"></i></div><button class="btn small primary mt" onclick="topicToPost('+i+')">Create post</button></div>';
  }).join("");
 }
-function refreshTopics(){S.topicOffset=(S.topicOffset+6)%TOPIC_POOL.length;persist();renderTopics();toast("Fresh viral topics loaded for "+S.niche+".");}
+function refreshTopics(){
+ if(!checkCap("ai",S.aiUsed,1,"AI generations"))return;
+ S.aiUsed++;S.topicOffset=(S.topicOffset+6)%TOPIC_POOL.length;persist();renderTopics();
+ toast("Fresh viral topics loaded for "+(S.niche||"your niche")+".");
+}
 function topicToPost(i){
  var t=currentTopics()[i];
  document.getElementById("cap").value=t[0]+"\n\nHere is exactly how to do it, step by step 👇";
- document.getElementById("tags").value="#"+S.niche.split(" ")[0].toLowerCase()+" #growth #creator #tips";
+ document.getElementById("tags").value="#"+((S.niche||"creator").split(" ")[0].toLowerCase())+" #growth #creator #tips";
  renderPreviews();go("create");toast("Topic loaded into the composer. Pick channels and schedule it.");
 }
 
@@ -593,7 +895,11 @@ function renderComposer(){
  }).join("");
  document.getElementById("schedDay").innerHTML=DAYS.map(function(d,i){return '<option value="'+i+'">'+d+'</option>';}).join("");
 }
-function pickMedia(i){selectedMedia=i;renderComposer();renderPreviews();toast("Media attached: "+MEDIA[i][0]+" (free licence).");}
+function pickMedia(i){
+ if(!checkCap("media",S.mediaUsed,1,"media picks"))return;
+ S.mediaUsed++;selectedMedia=i;persist();renderComposer();renderPreviews();
+ toast("Media attached: "+MEDIA[i][0]+" (free licence).");
+}
 function selectedChannels(){
  return Array.prototype.slice.call(document.querySelectorAll(".chanCheck:checked")).map(function(el){return el.value;});
 }
@@ -607,6 +913,8 @@ function renderPreviews(){
  }).join(""):'<div class="empty">Select at least one channel to see previews.</div>';
 }
 function aiWrite(){
+ if(!checkCap("ai",S.aiUsed,1,"AI generations"))return;
+ S.aiUsed++;persist();
  var t=currentTopics()[0];
  document.getElementById("cap").value="Stop scrolling. "+t[0]+".\n\nI tested this for 30 days so you don't have to — here are the 3 steps that actually moved the needle 👇\n\nSave this for later and follow @yourbrand for daily growth tips.";
  document.getElementById("tags").value="#growth #creator #socialmediatips #viral";
@@ -619,6 +927,14 @@ function savePost(status){
  if(!chans.length){toast("Select at least one channel.");return;}
  var day=parseInt(document.getElementById("schedDay").value,10);
  var time=document.getElementById("schedTime").value||"09:00";
+ if(!checkCap("perMonth",S.posts.length,chans.length,"posts per month"))return;
+ if(status==="scheduled"){
+  var thatDay=S.posts.filter(function(p){return p.day===day&&p.status==="scheduled";}).length;
+  if(!checkCap("perDay",thatDay,chans.length,"posts per day"))return;
+  var thatWeek=S.posts.filter(function(p){return p.status==="scheduled";}).length;
+  if(!checkCap("perWeek",thatWeek,chans.length,"posts per week"))return;
+ }
+ S.checklist.post=true;
  chans.forEach(function(id){
   S.posts.push({id:S.nextId++,title:cap.split("\n")[0].slice(0,60),caption:cap,tags:document.getElementById("tags").value,channel:id,day:day,time:time,status:status,media:selectedMedia});
  });
@@ -646,13 +962,16 @@ function renderCalendar(){
 function fillWeek(){
  var s=S.settings,added=0,topicIdx=0;
  var existing=S.posts.filter(function(p){return p.status==="scheduled";}).length;
- var target=Math.min(s.perWeek,s.perDay*7);
+ var effPerDay=Math.min(s.perDay,capFor("perDay"));
+ var target=Math.min(s.perWeek,capFor("perWeek"),capFor("perMonth")===Infinity?Infinity:Math.max(existing,capFor("perMonth")-(S.posts.length-existing)),effPerDay*7);
+ if(!isAdmin()&&activeAccount()&&(s.perDay>capFor("perDay")||s.perWeek>capFor("perWeek")))
+  toast("Your plan caps posting at "+capFor("perDay")+"/day and "+capFor("perWeek")+"/week — filling to your cap. Admin / Owner is unlimited.");
  var chanIds=CHANNELS.map(function(c){return c.id;});
  for(var day=0;day<7&&existing+added<target;day++){
   if(!s.weekends&&day>=5)continue;
   var perDayCount=S.posts.filter(function(p){return p.day===day&&p.status==="scheduled";}).length;
-  for(var slot=perDayCount;slot<s.perDay&&existing+added<target;slot++){
-   var ch=chanIds[(day*s.perDay+slot)%chanIds.length];
+  for(var slot=perDayCount;slot<effPerDay&&existing+added<target;slot++){
+   var ch=chanIds[(day*effPerDay+slot)%chanIds.length];
    var times=s.times[ch].split(",").map(function(x){return x.trim();}).filter(Boolean);
    var time=times[slot%times.length]||"09:00";
    if(inQuiet(time))continue;
@@ -661,7 +980,7 @@ function fillWeek(){
    added++;
   }
  }
- persist();renderAll();
+ S.checklist.fill=true;persist();renderAll();
  toast(added?("Filled your week: "+added+" post(s) scheduled from viral topics, respecting quiet hours "+s.quietStart+"–"+s.quietEnd+"."):"Your week already matches your posting settings — nothing to add.");
  go("calendar");
 }
@@ -688,9 +1007,14 @@ function movePost(id){
  persist();renderAll();toast("“"+p.title+"” moved to "+p.status+".");
 }
 function newCampaign(){
- var t=currentTopics()[Math.floor(Math.random()*6)];
- S.posts.push({id:S.nextId++,title:t[0],caption:t[0],tags:"#campaign",channel:"ig",day:0,time:"09:00",status:"idea",media:0});
- persist();renderAll();toast("New campaign idea added from viral topics.");
+ if(!checkCap("perMonth",S.posts.length,1,"posts per month"))return;
+ var nameEl=document.getElementById("campaignName");
+ var name=nameEl?nameEl.value.trim():"";
+ var t=currentTopics()[Math.floor(Math.random()*currentTopics().length)];
+ var title=name||t[0];
+ S.posts.push({id:S.nextId++,title:title,caption:title,tags:"#campaign",channel:"ig",day:0,time:"09:00",status:"idea",media:0});
+ if(nameEl)nameEl.value="";
+ persist();renderAll();toast(name?("Campaign “"+name+"” added to Ideas — move it forward as it progresses."):"New campaign idea added from viral topics.");
 }
 
 /* ---------- approvals ---------- */
@@ -720,6 +1044,9 @@ function renderAutomation(){
 function toggleAutopilot(el){S.autopilot=el.checked;persist();renderAutomation();toast(S.autopilot?"Autopilot on — Run-It will draft and schedule posts for you.":"Autopilot off — you are in manual mode.");}
 function toggleRule(i,el){S.rules[i].on=el.checked;persist();toast("Rule "+(el.checked?"enabled":"disabled")+": "+S.rules[i].name);}
 function runAutopilot(){
+ if(!checkCap("ai",S.aiUsed,1,"AI generations"))return;
+ if(!checkCap("perMonth",S.posts.length,3,"posts per month"))return;
+ S.aiUsed++;S.checklist.autopilot=true;
  var needApproval=S.rules[1]&&S.rules[1].on;
  var made=[];
  for(var i=0;i<3;i++){
@@ -738,11 +1065,15 @@ function runAutopilot(){
 function renderChannels(){
  document.getElementById("channelGrid").innerHTML=CHANNELS.map(function(c){
   var on=S.connected[c.id];
-  return '<div class="card"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+c.handle+' · '+fmt(c.followers)+' followers</span></div>'+(on?'<span class="tag green">Connected</span>':'<span class="tag grey">Not connected</span>')+'</div><p class="hint mt">'+(on?"Auto-posting ready (demo). Posts publish at your configured times: "+S.settings.times[c.id]+".":"Connect with official "+c.name+" OAuth to enable direct auto-posting in the full version.")+'</p><button class="btn small '+(on?"":"primary")+' mt" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect with "+c.name)+'</button></div>';
+  return '<div class="card"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+c.handle+' · '+fmt(followerCount(c))+' followers</span></div>'+(on?'<span class="tag green">Connected</span>':'<span class="tag grey">Not connected</span>')+'</div><p class="hint mt">'+(on?"Auto-posting ready (demo). Posts publish at your configured times: "+S.settings.times[c.id]+".":"Connect with official "+c.name+" OAuth to enable direct auto-posting in the full version.")+'</p><button class="btn small '+(on?"":"primary")+' mt" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect with "+c.name)+'</button></div>';
  }).join("");
 }
 function toggleChannel(id){
- S.connected[id]=!S.connected[id];persist();renderChannels();renderSocialSettings();
+ if(!S.connected[id]){
+  var connectedCount=CHANNELS.filter(function(c){return S.connected[c.id];}).length;
+  if(!checkCap("channels",connectedCount,1,"connected channels"))return;
+ }
+ S.connected[id]=!S.connected[id];persist();renderAll();
  toast(S.connected[id]?("Demo: "+chan(id).name+" connected as "+chan(id).handle+" via simulated OAuth."):chan(id).name+" disconnected (demo).");
 }
 
@@ -755,19 +1086,19 @@ function setRange(r,el){
  toast("Showing last "+r+" days (demo data).");
 }
 function renderAnalytics(){
- var mult=range===7?1:(range===30?4.1:11.5);
- var stats=[["New followers","+"+fmt(Math.round(3284*mult))],["Reach",fmt(Math.round(184000*mult))],["Engagement","6.8%"],["Best channel","TikTok"]];
+ var mult=S.demoData?(range===7?1:(range===30?4.1:11.5)):0;
+ var stats=[["New followers","+"+fmt(Math.round(3284*mult))],["Reach",fmt(Math.round(184000*mult))],["Engagement",S.demoData?"6.8%":"—"],["Best channel",S.demoData?"TikTok":"—"]];
  document.getElementById("anaStats").innerHTML=stats.map(function(s){
   return '<div class="card stat"><div class="lbl">'+s[0]+'</div><div class="num" style="font-size:24px">'+s[1]+'</div><span class="delta up">▲ vs previous period</span></div>';
  }).join("");
- var data=ANA[range],max=Math.max.apply(null,data),labels=range===7?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["W1","W2","W3","W4","W5","W6","W7"];
+ var data=S.demoData?ANA[range]:[0,0,0,0,0,0,0],max=Math.max.apply(null,data)||1,labels=range===7?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["W1","W2","W3","W4","W5","W6","W7"];
  document.getElementById("chart").innerHTML=data.map(function(v,i){
   return '<div class="cb"><span style="font-weight:700;color:var(--ink)">'+fmt(v*(range===7?1:range===30?4:12))+'</span><i style="height:'+Math.round(v/max*68)+'%"></i><span>'+labels[i]+'</span></div>';
  }).join("");
  var top=[["30-day posting challenge results","TikTok · 48.2K views · 3,910 likes"],["5 mistakes killing your reach","Instagram · 31.7K reach · 2,204 saves"],["The 10-second hook formula","YouTube · 19.4K views · 812 new subs"]];
- document.getElementById("topPosts").innerHTML=top.map(function(t){
+ document.getElementById("topPosts").innerHTML=S.demoData?top.map(function(t){
   return '<div class="item"><b>'+t[0]+'</b><p>'+t[1]+'</p><button class="btn small mt" onclick="toast(\'Demo: winner queued to recycle in 30 days with a fresh caption.\')">Recycle this winner</button></div>';
- }).join("");
+ }).join(""):'<div class="empty">No published posts yet. Create and schedule your first post, and your winners will appear here.</div>';
 }
 
 /* ---------- media ---------- */
@@ -776,14 +1107,18 @@ function renderMedia(){
   return '<div class="card" style="padding:12px"><div class="media-thumb" style="background:'+m[1]+'">'+esc(m[0])+'</div><div class="row between mt"><div><b style="font-size:14px">'+esc(m[0])+'</b><div class="small-note">Free licence · demo tile</div></div><button class="btn small primary" onclick="useMedia('+i+')">Use in post</button></div></div>';
  }).join("");
 }
-function useMedia(i){selectedMedia=i;renderComposer();renderPreviews();go("create");toast("“"+MEDIA[i][0]+"” attached in the composer.");}
+function useMedia(i){
+ if(!checkCap("media",S.mediaUsed,1,"media picks"))return;
+ S.mediaUsed++;selectedMedia=i;persist();renderComposer();renderPreviews();go("create");
+ toast("“"+MEDIA[i][0]+"” attached in the composer.");
+}
 
 /* ---------- inbox ---------- */
 var TEMPLATES=["Thanks so much for reaching out! 🙏","Great question — here is the short answer:","Yes! Send me a DM and I will share the details.","Appreciate the support — new post drops tomorrow!"];
 function renderInbox(){
- document.getElementById("inboxList").innerHTML=S.inbox.map(function(m,i){
+ document.getElementById("inboxList").innerHTML=S.inbox.length?S.inbox.map(function(m,i){
   return '<div class="item"><div class="row between"><b>'+esc(m.from)+'</b><span class="tag '+(m.read?"grey":"pink")+'">'+chan(m.channel).name+(m.read?"":" · new")+'</span></div><p>'+esc(m.msg)+'</p><button class="btn small mt" onclick="pickMessage('+i+')">Reply</button></div>';
- }).join("");
+ }).join(""):'<div class="empty">Inbox empty. Messages from your connected channels will land here.</div>';
  document.getElementById("templates").innerHTML=TEMPLATES.map(function(t,i){
   return '<button class="btn small" onclick="useTemplate('+i+')">'+esc(t.slice(0,34))+'…</button>';
  }).join("");
@@ -817,7 +1152,9 @@ function setBilling(b){
  renderPlans();
 }
 function choosePlan(i){
- var p=S.plans[i];S.currentPlan=p.name+(p.trial?" (trial)":"");persist();renderPlans();
+ var p=S.plans[i];S.currentPlan=p.name+(p.trial?" (trial)":"");
+ var a=activeAccount();if(a)a.plan=p.name;
+ persist();renderAll();
  toast(p.monthly===0?"You are on the Free plan (demo).":("Demo checkout: "+p.name+" "+p.trial+"-day free trial started — no card charged. Live checkout connects via Stripe/RevenueCat in the full version."));
 }
 
@@ -878,29 +1215,38 @@ function savePosting(){
  s.perDay=Math.max(1,parseInt(document.getElementById("setPerDay").value,10)||3);
  s.perWeek=Math.max(1,parseInt(document.getElementById("setPerWeek").value,10)||15);
  s.perMonth=Math.max(1,parseInt(document.getElementById("setPerMonth").value,10)||60);
+ var capped=false;
+ [["perDay","perDay"],["perWeek","perWeek"],["perMonth","perMonth"]].forEach(function(pair){
+  var cap=capFor(pair[1]);
+  if(s[pair[0]]>cap){s[pair[0]]=cap;capped=true;}
+ });
+ S.checklist.posting=true;
  s.quietStart=document.getElementById("quietStart").value||"22:00";
  s.quietEnd=document.getElementById("quietEnd").value||"07:00";
  s.tz=document.getElementById("setTz").value;
  s.weekends=document.getElementById("setWeekends").checked;
  CHANNELS.forEach(function(c){s.times[c.id]=document.getElementById("time-"+c.id).value||s.times[c.id];});
  persist();renderAll();
- toast("Posting settings saved: "+postingSummary());
+ toast(capped?("Saved at your plan cap: "+postingSummary()+". Admin / Owner accounts have no cap.")
+             :("Posting settings saved: "+postingSummary()+(isAdmin()?" · Admin — Unlimited":"")));
 }
-function resetDemo(){
- try{localStorage.removeItem("runit-demo-v1");}catch(e){}
- S=seed();selectedMedia=0;replyIndex=-1;renderAll();go("dashboard");
- toast("Demo reset to the original sample data.");
-}
+function resetDemo(){confirmStartFresh("reload");}
 
 /* ---------- admin ---------- */
 function renderAdmin(){
- var stats=[["MRR (demo)","€4,286","▲ 9.4%"],["ARR (demo)","€51,432","▲ 9.4%"],["Subscribers (demo)","312","▲ 24 this month"],["Trials running (demo)","47","38% convert"]];
+ var stats=S.demoData
+  ?[["MRR (demo)","€4,286","▲ 9.4%"],["ARR (demo)","€51,432","▲ 9.4%"],["Subscribers (demo)","312","▲ 24 this month"],["Trials running (demo)","47","38% convert"]]
+  :[["Your accounts",String(S.accounts.length),"in this browser"],["Posts created",String(S.posts.length),"your content"],["Scheduled",String(S.posts.filter(function(p){return p.status==="scheduled";}).length),"in calendar"],["Awaiting approval",String(S.posts.filter(function(p){return p.status==="approval";}).length),"needs review"]];
  document.getElementById("adminStats").innerHTML=stats.map(function(s){
   return '<div class="card stat"><div class="lbl">'+s[0]+'</div><div class="num" style="font-size:25px">'+s[1]+'</div><span class="delta up">'+s[2]+'</span></div>';
  }).join("");
- document.getElementById("userRows").innerHTML=S.users.map(function(u,i){
-  return '<tr><td data-l="Workspace"><b>'+esc(u.ws)+'</b></td><td data-l="Plan">'+esc(u.plan)+'</td><td data-l="Channels">'+u.channels+'</td><td data-l="Posts/mo">'+u.posts+'</td><td data-l="Status"><span class="tag '+(u.status==="Active"?"green":u.status==="Trial"?"teal":"pink")+'">'+u.status+'</span></td><td><button class="btn small" onclick="toast(\'Demo: opened workspace '+esc(u.ws)+' (admin view).\')">View</button></td></tr>';
+ var acctRows=S.accounts.map(function(a){
+  var conn=CHANNELS.filter(function(c){return S.connected[c.id];}).length;
+  return '<tr><td data-l="Workspace"><b>'+esc(a.workspace)+'</b><br><span class="small-note">'+esc(a.name)+' · '+esc(a.email)+'</span></td><td data-l="Plan">'+esc(a.plan)+'</td><td data-l="Channels">'+conn+'</td><td data-l="Posts/mo">'+S.posts.length+'</td><td data-l="Status">'+(a.role==="Admin"?'<span class="admin-badge">Admin — Unlimited</span>':'<span class="tag teal">'+esc(a.role)+'</span>')+'</td><td><button class="btn small" onclick="switchAccount('+a.id+')">Switch</button></td></tr>';
  }).join("");
+ document.getElementById("userRows").innerHTML=(acctRows+S.users.map(function(u,i){
+  return '<tr><td data-l="Workspace"><b>'+esc(u.ws)+'</b></td><td data-l="Plan">'+esc(u.plan)+'</td><td data-l="Channels">'+u.channels+'</td><td data-l="Posts/mo">'+u.posts+'</td><td data-l="Status"><span class="tag '+(u.status==="Active"?"green":u.status==="Trial"?"teal":"pink")+'">'+u.status+'</span></td><td><button class="btn small" onclick="toast(\'Demo: opened workspace '+esc(u.ws)+' (admin view).\')">View</button></td></tr>';
+ }).join(""))||'<tr><td colspan="6">No workspaces yet — create an account in Settings.</td></tr>';
  document.getElementById("flagList").innerHTML=S.flags.map(function(f,i){
   return '<div class="item"><div class="row between"><b style="font-size:14px">'+esc(f.name)+'</b><label class="switch"><input type="checkbox" '+(f.on?"checked":"")+' onchange="toggleFlag('+i+',this)"><i></i></label></div></div>';
  }).join("");
@@ -911,13 +1257,15 @@ function toggleFlag(i,el){S.flags[i].on=el.checked;persist();toast("Feature flag
 
 /* ---------- init ---------- */
 function renderAll(){
- buildNav();renderDashboard();renderNiches();renderTopics();renderCalendar();renderBoard();
+ buildNav();renderAccountUI();renderDashboard();renderNiches();renderTopics();renderCalendar();renderBoard();
  renderApprovals();renderAutomation();renderChannels();renderAnalytics();renderMedia();
  renderInbox();renderPlans();renderSettings();renderAdmin();
 }
 renderComposer();
-document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
-document.getElementById("tags").value="#marketing #growth #smallbusiness";
+if(S.demoData){
+ document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
+ document.getElementById("tags").value="#marketing #growth #smallbusiness";
+}
 renderPreviews();
 renderAll();
 go("dashboard");
