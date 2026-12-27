@@ -69,7 +69,7 @@ section.tab{display:none}section.tab.on{display:block;animation:fade .18s ease}
 .item{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff}
 .item b{font-size:14.5px}.item p{margin:4px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
 label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
-input[type=text],input[type=email],input[type=number],input[type=password],input[type=time],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink);font-size:14px;min-height:40px}
+input[type=text],input[type=url],input[type=email],input[type=number],input[type=password],input[type=time],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink);font-size:14px;min-height:40px}
 textarea{min-height:96px;resize:vertical;line-height:1.55}
 input:focus,select:focus,textarea:focus{outline:2px solid #b9b0f5;border-color:var(--brand)}
 .field{margin-bottom:14px}
@@ -147,6 +147,9 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .modal-wrap.open{display:grid;place-items:center}
 .modal{background:#fff;border-radius:18px;padding:22px;max-width:480px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .modal h3{margin:0 0 8px;font-size:18px}.modal p{color:var(--mut);font-size:14px;line-height:1.6;margin:0 0 18px}
+.identity-link{word-break:break-all;font-weight:600}
+.chan span{word-break:break-word}
+input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 .caps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(max-width:640px){.caps-grid{grid-template-columns:repeat(2,1fr)}}
 .cap-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
@@ -180,7 +183,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     </div>
     <div class="grid g4" id="dashStats"></div>
     <div class="grid g2 mt">
-      <div class="card"><h3>Your channels</h3><p class="hint mb">Follower counts for @yourbrand.</p><div class="list" id="dashChannels"></div></div>
+      <div class="card"><h3>Your channels</h3><p class="hint mb">Follower counts across your channels. Facebook is linked by its Page URL; the others use handles.</p><div class="list" id="dashChannels"></div></div>
       <div>
         <div class="card mb"><h3>Posting plan</h3><p class="hint" id="dashPlan"></p>
           <div class="row mt"><button class="btn small primary" onclick="fillWeek()">Fill my week</button><button class="btn small" onclick="go('settings')">Posting settings</button><button class="btn small" onclick="go('calendar')">Open calendar</button></div>
@@ -268,7 +271,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 
   <!-- CHANNELS -->
   <section class="tab" id="tab-channels">
-    <p style="color:var(--mut);font-size:14px;margin-top:0">Connect each account with the platform's official OAuth sign-in. This demo simulates the connection — no real sign-in happens here.</p>
+    <p style="color:var(--mut);font-size:14px;margin-top:0">Connect each account with the platform's official OAuth sign-in. Facebook asks for your <b>Facebook Page URL</b> (the full page link, not a @handle); Instagram, X and TikTok use handles, and YouTube takes a channel URL or handle. This demo simulates the connection — no real sign-in happens here.</p>
     <div class="grid g2" id="channelGrid"></div>
   </section>
 
@@ -361,7 +364,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
       <p class="small-note mt" id="postingSummary"></p>
     </div>
 
-    <div class="card mb"><h3>Social accounts</h3><p class="hint mb">Handles and connection mode per channel. OAuth connect is simulated in this demo.</p><div class="list" id="socialSettings"></div></div>
+    <div class="card mb"><h3>Social accounts</h3><p class="hint mb">Facebook Page URL for Facebook, handles for Instagram, X and TikTok, and a channel URL or handle for YouTube — plus connection mode per channel. OAuth connect is simulated in this demo.</p><div class="list" id="socialSettings"></div></div>
 
     <div class="card mb"><h3>AI providers</h3><p class="hint mb">Bring your own API key, or use the built-in Muse. Keys are masked and, in the full version, stored server-side — never in the public page. Free and paid models per provider.</p>
       <div class="list" id="aiSettings"></div>
@@ -408,11 +411,11 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 "use strict";
 var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 var CHANNELS=[
- {id:"fb",name:"Facebook",short:"f",color:"#1877f2",handle:"@yourbrand",followers:12480,growth:"+8.2%"},
- {id:"ig",name:"Instagram",short:"IG",color:"#e8507a",handle:"@yourbrand",followers:28930,growth:"+12.6%"},
- {id:"x",name:"X",short:"X",color:"#14171a",handle:"@yourbrand",followers:6420,growth:"+5.1%"},
- {id:"tt",name:"TikTok",short:"TT",color:"#0ea5a4",handle:"@yourbrand",followers:41750,growth:"+21.4%"},
- {id:"yt",name:"YouTube",short:"YT",color:"#e02b2b",handle:"@yourbrand",followers:9180,growth:"+9.7%"}
+ {id:"fb",name:"Facebook",short:"f",color:"#1877f2",kind:"pageUrl",identityLabel:"Facebook Page URL",placeholder:"https://www.facebook.com/yourpage",defaultIdentity:"https://www.facebook.com/yourpage",help:"Paste the full link to your Facebook Page — Facebook uses a Page URL here, not a @handle.",followers:12480,growth:"+8.2%"},
+ {id:"ig",name:"Instagram",short:"IG",color:"#e8507a",kind:"handle",identityLabel:"Instagram handle",placeholder:"@yourbrand",defaultIdentity:"@yourbrand",followers:28930,growth:"+12.6%"},
+ {id:"x",name:"X",short:"X",color:"#14171a",kind:"handle",identityLabel:"X handle",placeholder:"@yourbrand",defaultIdentity:"@yourbrand",followers:6420,growth:"+5.1%"},
+ {id:"tt",name:"TikTok",short:"TT",color:"#0ea5a4",kind:"handle",identityLabel:"TikTok handle",placeholder:"@yourbrand",defaultIdentity:"@yourbrand",followers:41750,growth:"+21.4%"},
+ {id:"yt",name:"YouTube",short:"YT",color:"#e02b2b",kind:"channel",identityLabel:"YouTube channel URL or handle",placeholder:"https://www.youtube.com/@yourbrand",defaultIdentity:"@yourbrand",help:"Paste your channel URL or your @handle.",followers:9180,growth:"+9.7%"}
 ];
 var ICONS={
  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
@@ -451,6 +454,109 @@ function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[i
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function fmt(n){return Number(n).toLocaleString("en-GB");}
 function chan(id){for(var i=0;i<CHANNELS.length;i++)if(CHANNELS[i].id===id)return CHANNELS[i];return CHANNELS[0];}
+
+/* ---------- channel identity: Facebook Page URL, handles elsewhere ---------- */
+function defaultIdentities(blank){
+ var out={};
+ CHANNELS.forEach(function(c){out[c.id]=blank?"":c.defaultIdentity;});
+ return out;
+}
+function normalizeFacebookUrl(raw){
+ var v=String(raw==null?"":raw).trim();
+ if(!v||v.charAt(0)==="@")return null; /* a handle is never a Facebook Page URL */
+ if(!/^https?:\/\//i.test(v)){
+  if(/^(www\.|m\.|web\.)?facebook\.com(\/|$)/i.test(v))v="https://"+v;
+  else return null;
+ }
+ var u;
+ try{u=new URL(v);}catch(e){return null;}
+ var host=u.hostname.toLowerCase();
+ if(["facebook.com","www.facebook.com","m.facebook.com","web.facebook.com"].indexOf(host)===-1)return null;
+ var segs=u.pathname.split("/").filter(Boolean);
+ if(!segs.length)return null;
+ var reserved=["login","watch","groups","events","marketplace","gaming","help","settings","sharer","dialog","plugins","l.php","recover","checkpoint"];
+ if(reserved.indexOf(segs[0].toLowerCase())!==-1)return null;
+ if(segs[0].toLowerCase()==="profile.php"){
+  var pid=u.searchParams.get("id");
+  if(!pid)return null;
+  return "https://www.facebook.com/profile.php?id="+encodeURIComponent(pid);
+ }
+ return "https://www.facebook.com/"+segs.map(function(seg){return encodeURIComponent(seg).replace(/%40/g,"@");}).join("/");
+}
+function normalizeYouTube(raw){
+ var v=String(raw==null?"":raw).trim();
+ if(!v)return null;
+ if(v.charAt(0)==="@")return /^@[A-Za-z0-9._-]{3,}$/.test(v)?v:null;
+ if(!/^https?:\/\//i.test(v)){
+  if(/^(www\.|m\.)?youtube\.com(\/|$)/i.test(v))v="https://"+v;
+  else return null;
+ }
+ var u;
+ try{u=new URL(v);}catch(e){return null;}
+ var host=u.hostname.toLowerCase();
+ if(["youtube.com","www.youtube.com","m.youtube.com"].indexOf(host)===-1)return null;
+ var segs=u.pathname.split("/").filter(Boolean);
+ if(!segs.length)return null;
+ return "https://www.youtube.com/"+segs.map(function(seg){return encodeURIComponent(seg).replace(/%40/g,"@");}).join("/");
+}
+function normalizeHandle(raw){
+ var v=String(raw==null?"":raw).trim().replace(/\s+/g,"");
+ if(!v)return null;
+ if(v.indexOf("/")!==-1)v=v.split("/").filter(Boolean).pop()||"";
+ v=v.replace(/^@+/,"");
+ if(!/^[A-Za-z0-9._]{1,30}$/.test(v))return null;
+ return "@"+v;
+}
+function normalizeIdentity(c,raw){
+ if(c.kind==="pageUrl")return normalizeFacebookUrl(raw);
+ if(c.kind==="channel")return normalizeYouTube(raw);
+ return normalizeHandle(raw);
+}
+function identityOf(c){
+ if(S.identities&&typeof S.identities[c.id]==="string")return S.identities[c.id];
+ return c.defaultIdentity;
+}
+function identityIsValid(c){return normalizeIdentity(c,identityOf(c))!==null;}
+function identityText(c){
+ var v=identityOf(c),n=normalizeIdentity(c,v);
+ if(!n)return c.identityLabel+" not set";
+ if(c.kind==="pageUrl"||/^https?:\/\//i.test(n))return n.replace(/^https:\/\/(www\.)?/i,"");
+ return n;
+}
+function identityHTML(c){
+ var n=normalizeIdentity(c,identityOf(c));
+ if(n&&(c.kind==="pageUrl"||/^https?:\/\//i.test(n)))
+  return '<a class="identity-link" href="'+esc(n)+'" target="_blank" rel="noopener noreferrer">'+esc(identityText(c))+'</a>';
+ return esc(identityText(c));
+}
+function identityFieldHTML(c,prefix){
+ var inputId=prefix+"-"+c.id,helpId=inputId+"-help";
+ return '<label class="f" for="'+inputId+'">'+c.identityLabel+'</label>'+
+  '<input type="'+(c.kind==="pageUrl"?"url":"text")+'" id="'+inputId+'" value="'+esc(identityOf(c))+'" placeholder="'+esc(c.placeholder)+'"'+
+  (c.kind==="pageUrl"?' inputmode="url" autocomplete="url"':'')+
+  (c.help?' aria-describedby="'+helpId+'"':"")+
+  ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();saveChannelIdentity(\''+c.id+'\',\''+inputId+'\');}">'+
+  (c.help?'<p class="small-note" id="'+helpId+'" style="margin:6px 0 0">'+esc(c.help)+'</p>':"");
+}
+function saveChannelIdentity(id,inputId){
+ var c=chan(id),el=document.getElementById(inputId);
+ if(!el)return false;
+ var n=normalizeIdentity(c,el.value);
+ if(!n){
+  el.setAttribute("aria-invalid","true");el.focus();el.select();
+  toast(c.kind==="pageUrl"
+   ?"Enter a valid Facebook Page URL, like https://www.facebook.com/yourpage — a @handle won't work for Facebook."
+   :c.kind==="channel"
+    ?"Enter a valid YouTube channel URL (https://www.youtube.com/@yourbrand) or @handle."
+    :"Enter a valid "+c.name+" handle, like @yourbrand.");
+  return false;
+ }
+ if(!S.identities)S.identities=defaultIdentities(true);
+ S.identities[id]=n;
+ persist();renderAll();
+ toast(c.name+" saved: "+identityText(c)+(c.kind==="pageUrl"?" — linked as your Facebook Page.":""));
+ return true;
+}
 
 var TOPIC_POOL=[
  ["5 mistakes killing your reach (fix #3 today)",94,"Listicle · myth-busting"],
@@ -500,6 +606,7 @@ function seed(){
   ],
   nextId:9,
   connected:{fb:true,ig:true,x:false,tt:true,yt:false},
+  identities:defaultIdentities(false),
   autopilot:true,
   rules:[
    {name:"Draft 3 viral-topic posts every morning",on:true},
@@ -546,6 +653,18 @@ catch(e){S=seed();}
  if(!S.plans)S.plans=d.plans;
  if(!S.rules)S.rules=d.rules;
  if(!S.connected)S.connected=d.connected;
+ /* Channel identity: Facebook is a Page URL, never a handle. Migrate any
+    handle-like Facebook value saved by an older version into a Page URL. */
+ if(!S.identities||typeof S.identities!=="object")S.identities=defaultIdentities(!S.demoData);
+ CHANNELS.forEach(function(c){
+  if(typeof S.identities[c.id]!=="string")S.identities[c.id]=S.demoData?c.defaultIdentity:"";
+  var v=S.identities[c.id].trim();
+  if(c.kind==="pageUrl"&&/^@?[A-Za-z0-9.]+$/.test(v)&&v)
+   v="https://www.facebook.com/"+v.replace(/^@+/,"");
+  var n=v?normalizeIdentity(c,v):null;
+  S.identities[c.id]=n||(S.demoData?c.defaultIdentity:"");
+  if(S.connected[c.id]&&!identityIsValid(c))S.connected[c.id]=false;
+ });
  /* Public/sale version: customer roles and plans only. Any account saved by an
     earlier demo with a non-customer role is downgraded to the Creator role on
     the Creator plan, so plan caps apply and no privileged account remains. */
@@ -679,6 +798,7 @@ function checklistItems(){
  return [
   {done:S.accounts.length>0,label:"Create your account",sub:"Creator, Editor or Viewer role on a Free, Creator or Agency plan",btn:"Sign up",act:"openSignup()"},
   {done:!!S.nichePicked,label:"Pick your niche",sub:S.niche?("Current: "+S.niche):"Add a custom niche if yours isn't listed",btn:"Niches",act:"go('niches')"},
+  {done:identityIsValid(chan("fb")),label:"Add your Facebook Page URL",sub:identityIsValid(chan("fb"))?identityText(chan("fb")):"Facebook uses a Page link — https://www.facebook.com/yourpage — not a @handle",btn:"Channels",act:"go('channels')"},
   {done:!!S.checklist.posting,label:"Set posting settings",sub:"Daily, weekly and monthly counts, exact times, quiet hours",btn:"Settings",act:"go('settings')"},
   {done:!!S.checklist.post,label:"Create your first post",sub:"Custom topic, AI draft, or write your own caption",btn:"Create",act:"go('create')"},
   {done:!!S.checklist.fill,label:"Fill your calendar",sub:"Drafts viral-topic posts into every slot",btn:"Fill week",act:"fillWeek()"},
@@ -713,7 +833,7 @@ function renderAccountUI(){
   '<p class="hint">'+(a?(esc(a.workspace)+" · "+esc(a.email)+" · "+esc(a.plan)+" plan · "+esc(a.role))
     :"Create your own account, clear the demo data, and create your own content from an empty workspace — within your plan limits.")+'</p></div>'+
   '<button class="btn primary" onclick="openSignup()">'+(a?"+ New account":"Sign up — create account")+'</button>'+
-  '</div><p class="small-note mt" style="margin-bottom:0"><b>First-run checklist</b> · '+done+' of 6 done</p>'+checklistHTML()+'</div>';
+  '</div><p class="small-note mt" style="margin-bottom:0"><b>First-run checklist</b> · '+done+' of '+checklistItems().length+' done</p>'+checklistHTML()+'</div>';
  document.getElementById("settingsChecklist").innerHTML=checklistHTML();
  document.getElementById("capsNote").innerHTML=capsHTML();
  document.getElementById("nicheOptions").innerHTML=S.niches.map(function(n){return '<option value="'+esc(n.name)+'">';}).join("");
@@ -744,6 +864,7 @@ function confirmStartFresh(kind){
 function doClearDemo(){
  S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.demoData=false;
  S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
+ S.identities=defaultIdentities(true);
  S.checklist.post=false;S.checklist.fill=false;S.checklist.autopilot=false;
  replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
  toast("Demo data cleared. Now create your own content — custom niche, topic, post, Fill week or autopilot all work from empty.");
@@ -753,6 +874,7 @@ function doClearEverything(){
  S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.demoData=false;
  S.niches=[];S.customTopics=[];S.niche="";S.nichePicked=false;
  S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
+ S.identities=defaultIdentities(true);
  S.settings=d.settings;S.rules=d.rules;S.autopilot=true;clampPosting();
  S.aiUsed=0;S.mediaUsed=0;S.topicOffset=0;
  S.checklist={posting:false,post:false,fill:false,autopilot:false};
@@ -826,7 +948,7 @@ function renderDashboard(){
  }).join("");
  document.getElementById("dashChannels").innerHTML=CHANNELS.map(function(c){
   var pct=Math.round(followerCount(c)/450);
-  return '<div class="item"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+c.handle+' · '+fmt(followerCount(c))+' followers'+(S.connected[c.id]?"":" · not connected")+'</span></div><span class="delta up">'+(S.demoData?c.growth:"—")+'</span></div><div class="bar"><i style="width:'+Math.min(pct,100)+'%"></i></div></div>';
+  return '<div class="item"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+fmt(followerCount(c))+' followers'+(S.connected[c.id]?"":" · not connected")+'</span></div><span class="delta up">'+(S.demoData?c.growth:"—")+'</span></div><div class="bar"><i style="width:'+Math.min(pct,100)+'%"></i></div></div>';
  }).join("");
  document.getElementById("dashPlan").textContent=postingSummary();
  var up=S.posts.filter(function(p){return p.status==="scheduled";}).slice(0,4);
@@ -879,7 +1001,7 @@ function topicToPost(i){
 /* ---------- create ---------- */
 function renderComposer(){
  document.getElementById("chanChecks").innerHTML=CHANNELS.map(function(c){
-  return '<label class="check"><input type="checkbox" class="chanCheck" value="'+c.id+'" '+(c.id==="ig"||c.id==="tt"?"checked":"")+' onchange="renderPreviews()"> '+c.name+'</label>';
+  return '<label class="check"><input type="checkbox" class="chanCheck" value="'+c.id+'" '+(c.id==="ig"||c.id==="tt"?"checked":"")+' onchange="renderPreviews()"> '+(c.kind==="pageUrl"?c.name+" Page":c.name)+'</label>';
  }).join("");
  document.getElementById("mediaPick").innerHTML=MEDIA.slice(0,5).map(function(m,i){
   return '<button class="btn small" style="'+(i===selectedMedia?"border-color:var(--brand);color:var(--brand);font-weight:700":"")+'" onclick="pickMedia('+i+')">'+esc(m[0])+'</button>';
@@ -900,7 +1022,7 @@ function renderPreviews(){
  var chans=selectedChannels();
  document.getElementById("previews").innerHTML=chans.length?chans.map(function(id){
   var c=chan(id);
-  return '<div class="preview"><div class="ph"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div><b style="font-size:14px">'+c.handle+'</b><div class="small-note">'+c.name+' preview</div></div></div><div class="media-thumb mb" style="background:'+MEDIA[selectedMedia][1]+';height:90px">'+esc(MEDIA[selectedMedia][0])+'</div><p>'+esc(cap)+(tags?'\n<span class="tags">'+esc(tags)+'</span>':"")+'</p></div>';
+  return '<div class="preview"><div class="ph"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="min-width:0"><b style="font-size:14px">'+identityHTML(c)+'</b><div class="small-note">'+(c.kind==="pageUrl"?"Facebook Page preview":c.name+' preview')+'</div></div></div><div class="media-thumb mb" style="background:'+MEDIA[selectedMedia][1]+';height:90px">'+esc(MEDIA[selectedMedia][0])+'</div><p>'+esc(cap)+(tags?'\n<span class="tags">'+esc(tags)+'</span>':"")+'</p></div>';
  }).join(""):'<div class="empty">Select at least one channel to see previews.</div>';
 }
 function aiWrite(){
@@ -1056,16 +1178,31 @@ function runAutopilot(){
 function renderChannels(){
  document.getElementById("channelGrid").innerHTML=CHANNELS.map(function(c){
   var on=S.connected[c.id];
-  return '<div class="card"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+c.handle+' · '+fmt(followerCount(c))+' followers</span></div>'+(on?'<span class="tag green">Connected</span>':'<span class="tag grey">Not connected</span>')+'</div><p class="hint mt">'+(on?"Auto-posting ready (demo). Posts publish at your configured times: "+S.settings.times[c.id]+".":"Connect with official "+c.name+" OAuth to enable direct auto-posting in the full version.")+'</p><button class="btn small '+(on?"":"primary")+' mt" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect with "+c.name)+'</button></div>';
+  return '<div class="card"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1;min-width:0"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+fmt(followerCount(c))+' followers</span></div>'+(on?'<span class="tag green">Connected</span>':'<span class="tag grey">Not connected</span>')+'</div><div class="field mt" style="margin-bottom:0">'+identityFieldHTML(c,"chan-id")+'</div><p class="hint mt">'+(on?"Auto-posting ready (demo). Posts publish at your configured times: "+S.settings.times[c.id]+".":"Connect with official "+c.name+" OAuth to enable direct auto-posting in the full version.")+'</p><div class="row mt"><button class="btn small" onclick="saveChannelIdentity(\''+c.id+'\',\'chan-id-'+c.id+'\')">Save '+(c.kind==="pageUrl"?"Page URL":c.kind==="channel"?"channel":"handle")+'</button><button class="btn small '+(on?"":"primary")+'" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect with "+c.name)+'</button></div></div>';
  }).join("");
 }
 function toggleChannel(id){
+ var c=chan(id);
  if(!S.connected[id]){
-  var connectedCount=CHANNELS.filter(function(c){return S.connected[c.id];}).length;
+  /* Unsaved edits in the identity field count: save/validate them first. */
+  var prefix=currentTab==="settings"?"set-id":"chan-id";
+  var el=document.getElementById(prefix+"-"+id);
+  if(el&&el.value.trim()!==identityOf(c)){
+   if(!saveChannelIdentity(id,prefix+"-"+id))return;
+  }
+  if(!identityIsValid(c)){
+   toast(c.kind==="pageUrl"
+    ?"Add your Facebook Page URL first — https://www.facebook.com/yourpage — then connect. Facebook doesn't use a @handle here."
+    :"Add your "+c.identityLabel+" first, then connect.");
+   var target=document.getElementById(prefix+"-"+id);
+   if(target){target.setAttribute("aria-invalid","true");target.focus();}
+   return;
+  }
+  var connectedCount=CHANNELS.filter(function(x){return S.connected[x.id];}).length;
   if(!checkCap("channels",connectedCount,1,"connected channels"))return;
  }
  S.connected[id]=!S.connected[id];persist();renderAll();
- toast(S.connected[id]?("Demo: "+chan(id).name+" connected as "+chan(id).handle+" via simulated OAuth."):chan(id).name+" disconnected (demo).");
+ toast(S.connected[id]?("Demo: "+c.name+" connected as "+identityText(c)+" via simulated OAuth."):c.name+" disconnected (demo).");
 }
 
 /* ---------- analytics ---------- */
@@ -1176,7 +1313,7 @@ function renderSettings(){
 function renderSocialSettings(){
  document.getElementById("socialSettings").innerHTML=CHANNELS.map(function(c){
   var on=S.connected[c.id];
-  return '<div class="item"><div class="row between"><div class="chan"><div class="avatar" style="background:'+c.color+';width:38px;height:38px">'+c.short+'</div><div><b>'+c.name+'</b><span>'+(on?"Connected":"Not connected")+' · times '+S.settings.times[c.id]+'</span></div></div><button class="btn small '+(on?"":"primary")+'" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect (OAuth)")+'</button></div><div class="grid g2 mt"><div class="field" style="margin:0"><label class="f">Handle</label><input type="text" value="'+c.handle+'"></div><div class="field" style="margin:0"><label class="f">Mode</label><select><option>Auto-post via official API</option><option>Reminder to post manually</option><option>Draft only</option></select></div></div></div>';
+  return '<div class="item"><div class="row between"><div class="chan"><div class="avatar" style="background:'+c.color+';width:38px;height:38px">'+c.short+'</div><div style="min-width:0"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+(on?"Connected":"Not connected")+' · times '+S.settings.times[c.id]+'</span></div></div><button class="btn small '+(on?"":"primary")+'" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect (OAuth)")+'</button></div><div class="grid g2 mt"><div class="field" style="margin:0">'+identityFieldHTML(c,"set-id")+'</div><div class="field" style="margin:0"><label class="f" for="set-mode-'+c.id+'">Mode</label><select id="set-mode-'+c.id+'"><option>Auto-post via official API</option><option>Reminder to post manually</option><option>Draft only</option></select></div></div><button class="btn small mt" onclick="saveChannelIdentity(\''+c.id+'\',\'set-id-'+c.id+'\')">Save '+(c.kind==="pageUrl"?"Page URL":c.kind==="channel"?"channel":"handle")+'</button></div>';
  }).join("");
 }
 function renderAI(){
@@ -1227,7 +1364,7 @@ function resetDemo(){confirmStartFresh("reload");}
 function renderAll(){
  buildNav();renderAccountUI();renderDashboard();renderNiches();renderTopics();renderCalendar();renderBoard();
  renderApprovals();renderAutomation();renderChannels();renderAnalytics();renderMedia();
- renderInbox();renderPlans();renderSettings();
+ renderInbox();renderPlans();renderSettings();renderPreviews();
 }
 renderComposer();
 if(S.demoData){
