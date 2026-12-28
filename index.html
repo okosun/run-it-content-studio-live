@@ -154,6 +154,43 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 @media(max-width:640px){.caps-grid{grid-template-columns:repeat(2,1fr)}}
 .cap-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
 .cap-box b{display:block;font-size:17px}.cap-box span{font-size:12px;color:var(--mut);font-weight:600}
+/* Post preview step */
+.preview-wrap{display:none;position:fixed;inset:0;background:rgba(20,27,52,.62);z-index:80;padding:16px}
+.preview-wrap.open{display:block}
+.preview-modal{background:var(--bg);border-radius:20px;max-width:1080px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:0 auto;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.preview-head{background:#fff;border-bottom:1px solid var(--line);padding:18px 20px 14px}
+.preview-head h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.preview-head p{margin:5px 0 0;color:var(--mut);font-size:13.5px;line-height:1.55}
+.preview-body{overflow:auto;padding:16px 20px 20px;-webkit-overflow-scrolling:touch}
+.preview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.preview-wrap{padding:8px}.preview-modal{max-height:calc(100dvh - 16px)}.preview-grid{grid-template-columns:1fr}.preview-body{padding:12px}.preview-head{padding:15px 14px 12px}}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);min-width:0}
+.pcard .ph{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.pcard .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none;border:2px dashed rgba(255,255,255,.65);outline:2px solid var(--line)}
+.pcard .who{min-width:0;flex:1}.pcard .who b{display:block;font-size:14.5px;word-break:break-word}
+.pcard .who span{display:block;color:var(--mut);font-size:12.5px;line-height:1.45;word-break:break-all}
+.pcard .caption{margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.pcard .tags{color:var(--brand);font-weight:600}
+.pcard .media-thumb{height:130px;margin:11px 0;position:relative}
+.pcard .media-thumb .play{font-size:26px;display:block;line-height:1.2}
+.pcard .no-media{border:1.5px dashed #c9d2e8;border-radius:13px;padding:16px;text-align:center;color:var(--mut);font-size:13px;margin:11px 0;background:#fbfcff}
+.pmeta{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;font-size:12.5px;line-height:1.45}
+@media(max-width:480px){.pmeta{grid-template-columns:1fr}}
+.pmeta div{min-width:0;word-break:break-word}.pmeta span{display:block;color:var(--mut);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.warn{border-radius:11px;padding:9px 11px;font-size:13px;line-height:1.5;margin-top:10px}
+.warn.err{background:#fdecec;color:#991b1b;border:1px solid #f3c2c2}
+.warn.amber{background:#fef6e0;color:#854d0e;border:1px solid #f3dfae}
+.warn.ready{background:#e8f0fe;color:#1e40af;border:1px solid #c3d4f7}
+.warn.ok{background:#e9f8ee;color:#166534;border:1px solid #bbe5c6}
+.preview-summary{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:14px;font-size:13.5px;line-height:1.6}
+.preview-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.preview-controls .field{margin:0;min-width:150px;flex:1}
+.preview-foot{background:#fff;border-top:1px solid var(--line);padding:13px 16px calc(13px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.preview-foot .spacer{flex:1;min-width:0}
+.confirm-bar{display:none;background:#fff7e8;border-top:1px solid #f3dfae;padding:12px 16px;font-size:14px;line-height:1.55}
+.confirm-bar.open{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.confirm-bar .spacer{flex:1;min-width:180px}
+.slot button{margin-top:7px}
 </style>
 </head>
 <body>
@@ -221,14 +258,20 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
       <div class="card"><h3>Composer</h3><p class="hint mb">Write once — Run-It adapts it for every channel.</p>
         <div class="field"><label class="f" for="cap">Caption</label><textarea id="cap" oninput="renderPreviews()" placeholder="Hook your audience in the first line…"></textarea></div>
         <div class="field"><label class="f" for="tags">Hashtags</label><input type="text" id="tags" oninput="renderPreviews()" placeholder="#growth #creator #tips"></div>
+        <div class="field"><label class="f" for="firstComment">First comment (optional)</label><input type="text" id="firstComment" oninput="renderPreviews()" placeholder="e.g. Full breakdown + link in the comments 👇"></div>
+        <div class="grid g2"><div class="field"><label class="f" for="postLink">Link (optional)</label><input type="url" id="postLink" oninput="renderPreviews()" placeholder="https://your-site.com/offer"></div>
+        <div class="field"><label class="f" for="campaign">Campaign (optional)</label><input type="text" id="campaign" oninput="renderPreviews()" placeholder="e.g. Summer launch"></div></div>
         <div class="field"><label class="f">Channels</label><div class="row" id="chanChecks"></div></div>
         <div class="field"><label class="f">Media (free library)</label><div class="row" id="mediaPick"></div></div>
-        <div class="grid g2"><div class="field"><label class="f" for="schedDay">Day</label><select id="schedDay"></select></div>
-        <div class="field"><label class="f" for="schedTime">Time</label><input type="time" id="schedTime" value="09:00"></div></div>
+        <div class="grid g3"><div class="field"><label class="f" for="mediaType">Media type</label><select id="mediaType" onchange="renderPreviews()"><option value="picture">Picture</option><option value="video">Video</option></select></div>
+        <div class="field"><label class="f" for="schedDay">Day</label><select id="schedDay" onchange="renderPreviews()"></select></div>
+        <div class="field"><label class="f" for="schedTime">Time</label><input type="time" id="schedTime" value="09:00" onchange="renderPreviews()"></div></div>
         <div class="row"><button class="btn teal" onclick="aiWrite()">AI write for me</button>
         <button class="btn" onclick="savePost('draft')">Save draft</button>
-        <button class="btn primary" onclick="savePost('scheduled')">Schedule post</button></div>
-        <p class="small-note mt">In the full version, scheduled posts publish automatically through each platform's official API once your account is connected.</p>
+        <button class="btn" onclick="savePost('preview')">Preview post</button>
+        <button class="btn primary" onclick="savePost('scheduled')">Schedule post</button>
+        <button class="btn" onclick="savePost('published')">Post now</button></div>
+        <p class="small-note mt"><b>Preview before it goes out:</b> Schedule and Post now always open a full per-channel preview first — nothing is scheduled or posted until you confirm there. In the full version, scheduled posts then publish automatically through each platform's official API once your account is connected; channels that aren't connected are saved as ready-to-post.</p>
       </div>
       <div><h3 style="margin:2px 0 12px">Live previews</h3><div class="list" id="previews"></div></div>
     </div>
@@ -239,12 +282,12 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
     <div class="row between mb"><p style="margin:0;color:var(--mut);font-size:14px" id="calSummary"></p>
     <div class="row"><button class="btn" onclick="clearWeek()">Clear week</button><button class="btn primary" onclick="fillWeek()">Fill my week</button></div></div>
     <div class="week" id="weekGrid"></div>
-    <p class="small-note mt">Fill-my-week uses your posting settings — posts per day/week/month, exact times per channel and quiet hours — and drafts viral-topic posts into every slot.</p>
+    <p class="small-note mt">Fill-my-week uses your posting settings — posts per day/week/month, exact times per channel and quiet hours — then shows a full preview of every queued post before anything is scheduled. Tap Preview on any slot to check it again before it goes out.</p>
   </section>
 
   <!-- CAMPAIGNS -->
   <section class="tab" id="tab-campaigns">
-    <div class="row between mb"><p style="margin:0;color:var(--mut);font-size:14px">Your content pipeline. Move cards forward as posts progress.</p>
+    <div class="row between mb"><p style="margin:0;color:var(--mut);font-size:14px">Your content pipeline. Preview any card, and moving a card to Scheduled or Published always opens the full preview first.</p>
     <div class="row"><input type="text" id="campaignName" placeholder="Campaign name (optional)" style="width:230px">
     <button class="btn primary" onclick="newCampaign()">+ New campaign</button></div></div>
     <div class="board" id="board"></div>
@@ -252,7 +295,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 
   <!-- APPROVALS -->
   <section class="tab" id="tab-approvals">
-    <p style="color:var(--mut);font-size:14px;margin-top:0">Autopilot drafts wait here until you approve them. Nothing publishes without your say-so.</p>
+    <p style="color:var(--mut);font-size:14px;margin-top:0">Autopilot drafts wait here until you approve them. Approving always opens the full post preview first — nothing publishes or schedules without your confirmation there.</p>
     <div class="list" id="approvalList"></div>
   </section>
 
@@ -402,6 +445,33 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
     <div class="row" style="justify-content:flex-end">
       <button class="btn" onclick="closeModal()">Cancel</button>
       <button class="btn primary" id="modalConfirm" onclick="runPending()">Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="preview-wrap" id="previewWrap" onclick="if(event.target===this)closePreview()">
+  <div class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-head">
+      <div class="row between"><h3 id="previewTitle">Preview before it goes out</h3>
+      <button class="btn small" onclick="closePreview()" aria-label="Close preview">✕ Close</button></div>
+      <p id="previewSub"></p>
+      <div class="preview-controls">
+        <div class="field"><label class="f" for="pvDay">Scheduled day</label><select id="pvDay" onchange="previewTimingChanged()"></select></div>
+        <div class="field"><label class="f" for="pvTime">Scheduled time</label><input type="time" id="pvTime" onchange="previewTimingChanged()"></div>
+        <div class="field"><label class="f">Timezone</label><div class="small-note" id="pvTz" style="padding:10px 0"></div></div>
+      </div>
+    </div>
+    <div class="preview-body" id="previewBody"></div>
+    <div class="confirm-bar" id="postNowConfirm">
+      <span class="spacer" id="postNowConfirmText"></span>
+      <button class="btn" onclick="cancelPostNow()">Cancel</button>
+      <button class="btn primary" id="confirmPostNowBtn" onclick="commitPreview('published')">Confirm — post now</button>
+    </div>
+    <div class="preview-foot">
+      <span class="small-note spacer" id="previewFootNote"></span>
+      <button class="btn" id="pvBackBtn" onclick="previewBackToEdit()">← Back to edit</button>
+      <button class="btn" id="pvDraftBtn" onclick="commitPreview('draft')">Save draft</button>
+      <button class="btn primary" id="pvScheduleBtn" onclick="commitPreview('scheduled')">Schedule</button>
+      <button class="btn teal" id="pvPostBtn" onclick="askPostNow()">Post now</button>
     </div>
   </div>
 </div>
@@ -595,10 +665,10 @@ function seed(){
   ],
   topicOffset:0,
   posts:[
-   {id:1,title:"5 mistakes killing your reach",caption:"5 mistakes killing your reach (fix #3 today) 👇",tags:"#marketing #growth #smallbusiness",channel:"ig",day:0,time:"09:00",status:"scheduled",media:0},
+   {id:1,title:"5 mistakes killing your reach",caption:"5 mistakes killing your reach (fix #3 today) 👇",tags:"#marketing #growth #smallbusiness",firstComment:"Save this for your next post 👇 Which mistake were you making?",link:"",campaign:"Reach basics",channel:"ig",day:0,time:"09:00",status:"scheduled",media:0,mediaType:"picture"},
    {id:2,title:"30-day posting challenge results",caption:"I posted every day for 30 days. Here is what actually happened…",tags:"#challenge #creator #consistency",channel:"tt",day:0,time:"19:00",status:"scheduled",media:1},
    {id:3,title:"The 10-second hook formula",caption:"The 10-second hook formula top creators swear by:",tags:"#hooks #contenttips",channel:"yt",day:1,time:"13:00",status:"scheduled",media:2},
-   {id:4,title:"Stop doing this. Do this instead.",caption:"Stop posting and praying. Do this instead 👉",tags:"#socialmediatips #growth",channel:"fb",day:2,time:"09:00",status:"approval",media:3},
+   {id:4,title:"Stop doing this. Do this instead.",caption:"Stop posting and praying. Do this instead 👉",tags:"#socialmediatips #growth",firstComment:"Full checklist on the blog 👇",link:"https://example.com/checklist",campaign:"Reach basics",channel:"fb",day:2,time:"09:00",status:"approval",media:3,mediaType:"picture"},
    {id:5,title:"3 free tools that replaced my paid stack",caption:"3 free tools that replaced my entire paid stack:",tags:"#freetools #creator",channel:"x",day:3,time:"13:00",status:"approval",media:8},
    {id:6,title:"Behind the scenes: content day",caption:"A day in the life of a one-person content studio 🎬",tags:"#bts #dayinthelife",channel:"ig",day:4,time:"19:00",status:"draft",media:4},
    {id:7,title:"Your questions, answered in 60 seconds",caption:"You asked, I answered — in 60 seconds ⏱️",tags:"#qanda #askmeanything",channel:"tt",day:5,time:"11:00",status:"idea",media:5},
@@ -680,11 +750,21 @@ catch(e){S=seed();}
   if(Array.isArray(pl.features))pl.features=pl.features.map(function(f){
    return /unlimited/i.test(f)?"150 posts / month · 5 / day":f;});
  });
+ if(!Array.isArray(S.posts))S.posts=[];
+ S.posts.forEach(function(p){
+  if(typeof p.firstComment!=="string")p.firstComment="";
+  if(typeof p.link!=="string")p.link="";
+  if(typeof p.campaign!=="string")p.campaign="";
+  if(typeof p.niche!=="string")p.niche=S.niche||"";
+  if(p.mediaType!=="video"&&p.mediaType!=="picture")p.mediaType=(p.channel==="tt"||p.channel==="yt")?"video":"picture";
+  if(typeof p.media!=="number")p.media=0;
+  if(p.delivery!=="ready"&&p.delivery!=="auto")p.delivery=S.connected[p.channel]?"auto":"ready";
+ });
  var act=null;S.accounts.forEach(function(a){if(a.id===S.activeAccountId)act=a;});
  if(act)S.currentPlan=act.plan+(act.plan==="Free"?"":" (trial)");
 })();
 function persist(){try{localStorage.setItem("runit-content-studio-v1",JSON.stringify(S));localStorage.removeItem("runit-demo-v1");}catch(e){}}
-var currentTab="dashboard", billing="monthly", range=7, replyIndex=-1, selectedMedia=0;
+var currentTab="dashboard", billing="monthly", range=7, replyIndex=-1, selectedMedia=0, editingIds=null;
 
 var toastTimer;
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3400);}
@@ -849,7 +929,8 @@ function renderAccountUI(){
  }).join(""):'<div class="empty">No accounts yet. Create your first account above — pick a role and a Free, Creator or Agency plan for your test run.</div>';
 }
 function clearComposer(){
- document.getElementById("cap").value="";document.getElementById("tags").value="";renderPreviews();
+ ["cap","tags","firstComment","postLink","campaign"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});
+ editingIds=null;renderPreviews();
 }
 function confirmStartFresh(kind){
  var a=activeAccount();
@@ -890,7 +971,8 @@ function doReloadSample(){
  var a=activeAccount();if(a&&a.niche){S.niche=a.niche;S.nichePicked=true;}
  document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
  document.getElementById("tags").value="#marketing #growth #smallbusiness";
- selectedMedia=0;replyIndex=-1;renderComposer();renderPreviews();persist();renderAll();go("dashboard");
+ ["firstComment","postLink","campaign"].forEach(function(id){document.getElementById(id).value="";});
+ selectedMedia=0;editingIds=null;replyIndex=-1;renderComposer();renderPreviews();persist();renderAll();go("dashboard");
  toast("Sample data reloaded — starter content is back, your accounts were kept.");
 }
 function addCustomTopic(toPost){
@@ -901,7 +983,9 @@ function addCustomTopic(toPost){
  if(toPost){
   document.getElementById("cap").value=title+"\n\nHere is exactly how to do it, step by step 👇";
   document.getElementById("tags").value="#growth #creator #tips";
-  renderPreviews();go("create");toast("Your topic is in the composer — pick channels and schedule it.");
+  ["firstComment","postLink","campaign"].forEach(function(id){document.getElementById(id).value="";});
+  editingIds=null;
+  renderPreviews();go("create");toast("Your topic is in the composer — Schedule or Post now opens the full preview first.");
  }else toast("Custom topic added at the top of Viral Topics.");
 }
 function followerCount(c){return S.sampleData?c.followers:0;}
@@ -938,7 +1022,7 @@ function postingSummary(){
 }
 function renderDashboard(){
  var total=CHANNELS.reduce(function(a,c){return a+followerCount(c);},0);
- var scheduled=S.posts.filter(function(p){return p.status==="scheduled";}).length;
+ var scheduled=S.posts.filter(function(p){return p.status==="scheduled"||p.status==="ready";}).length;
  var approvals=S.posts.filter(function(p){return p.status==="approval";}).length;
  var stats=[
   ["Total followers",fmt(total),'<span class="delta up">▲ 11.8% this month</span>'],
@@ -954,9 +1038,9 @@ function renderDashboard(){
   return '<div class="item"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+fmt(followerCount(c))+' followers'+(S.connected[c.id]?"":" · not connected")+'</span></div><span class="delta up">'+(S.sampleData?c.growth:"—")+'</span></div><div class="bar"><i style="width:'+Math.min(pct,100)+'%"></i></div></div>';
  }).join("");
  document.getElementById("dashPlan").textContent=postingSummary();
- var up=S.posts.filter(function(p){return p.status==="scheduled";}).slice(0,4);
+ var up=S.posts.filter(function(p){return p.status==="scheduled"||p.status==="ready";}).slice(0,4);
  document.getElementById("dashUpcoming").innerHTML=up.length?up.map(function(p){
-  return '<div class="item"><b>'+esc(p.title)+'</b><p>'+DAYS[p.day]+' '+p.time+' · '+chan(p.channel).name+'</p></div>';
+  return '<div class="item"><b>'+esc(p.title)+'</b><p>'+DAYS[p.day]+' '+p.time+' · '+chan(p.channel).name+(p.status==="ready"||p.delivery==="ready"?" · ready-to-post":"")+'</p><button class="btn small mt" onclick="openPostPreview('+p.id+',\'preview\',\'dashboard\')">Preview</button></div>';
  }).join(""):'<div class="empty">Nothing scheduled yet.<br><button class="btn small primary mt" onclick="fillWeek()">Fill my week</button></div>';
 }
 
@@ -986,7 +1070,7 @@ function currentTopics(){
 function renderTopics(){
  document.getElementById("topicNiche").textContent=S.niche||"your niche — pick or add one in Niches";
  document.getElementById("topicGrid").innerHTML=currentTopics().map(function(t,i){
-  return '<div class="card"><div class="row between"><span class="tag">'+esc(t[2])+'</span><div style="text-align:right"><div class="score">'+(t[1]===null?"—":t[1])+'</div><div class="small-note">'+(t[1]===null?"your idea":"viral score")+'</div></div></div><h3 class="mt">'+esc(t[0])+'</h3><div class="bar"><i style="width:'+(t[1]===null?100:t[1])+'%"></i></div><button class="btn small primary mt" onclick="topicToPost('+i+')">Create post</button></div>';
+  return '<div class="card"><div class="row between"><span class="tag">'+esc(t[2])+'</span><div style="text-align:right"><div class="score">'+(t[1]===null?"—":t[1])+'</div><div class="small-note">'+(t[1]===null?"your idea":"viral score")+'</div></div></div><h3 class="mt">'+esc(t[0])+'</h3><div class="bar"><i style="width:'+(t[1]===null?100:t[1])+'%"></i></div><div class="row mt"><button class="btn small primary" onclick="topicToPost('+i+')">Create post</button><button class="btn small" onclick="topicPreview('+i+')">Preview post</button></div></div>';
  }).join("");
 }
 function refreshTopics(){
@@ -994,12 +1078,358 @@ function refreshTopics(){
  S.aiUsed++;S.topicOffset=(S.topicOffset+6)%TOPIC_POOL.length;persist();renderTopics();
  toast("Fresh viral topics loaded for "+(S.niche||"your niche")+".");
 }
-function topicToPost(i){
+function topicCaption(i){
  var t=currentTopics()[i];
- document.getElementById("cap").value=t[0]+"\n\nHere is exactly how to do it, step by step 👇";
- document.getElementById("tags").value="#"+((S.niche||"creator").split(" ")[0].toLowerCase())+" #growth #creator #tips";
- renderPreviews();go("create");toast("Topic loaded into the composer. Pick channels and schedule it.");
+ return {caption:t[0]+"\n\nHere is exactly how to do it, step by step 👇",
+  tags:"#"+((S.niche||"creator").split(" ")[0].toLowerCase())+" #growth #creator #tips"};
 }
+function topicToPost(i){
+ var tc=topicCaption(i);
+ document.getElementById("cap").value=tc.caption;
+ document.getElementById("tags").value=tc.tags;
+ ["firstComment","postLink","campaign"].forEach(function(id){document.getElementById(id).value="";});
+ editingIds=null;
+ renderPreviews();go("create");toast("Topic loaded into the composer. Schedule or Post now opens the full preview before anything goes out.");
+}
+function topicPreview(i){
+ var tc=topicCaption(i);
+ var chans=selectedChannels();if(!chans.length)chans=["ig","tt"];
+ var dayEl=document.getElementById("schedDay"),timeEl=document.getElementById("schedTime");
+ var drafts=chans.map(function(id){
+  return {title:tc.caption.split("\n")[0].slice(0,60),caption:tc.caption,tags:tc.tags,firstComment:"",
+   link:"",campaign:"",niche:S.niche||"",channel:id,day:parseInt(dayEl.value,10)||0,
+   time:timeEl.value||"09:00",media:selectedMedia,mediaType:document.getElementById("mediaType").value};
+ });
+ openPreview(drafts,{source:"topics",intent:"preview",
+  title:"Preview — viral topic post",
+  sub:"Preview this topic post exactly as it would go out on each channel. Back to edit loads it into the composer; nothing is scheduled or posted until you confirm here."});
+}
+
+/* ---------- post preview step: nothing schedules/posts without it ---------- */
+var CHANNEL_LIMITS={fb:63206,ig:2200,x:280,tt:2200,yt:5000};
+var previewState=null;
+function facebookPageName(){
+ var n=normalizeIdentity(chan("fb"),identityOf(chan("fb")));
+ if(!n)return "Your Facebook Page";
+ var seg=n.replace(/^https:\/\/www\.facebook\.com\//,"").split("/")[0];
+ if(!seg||seg==="profile.php"){var a=activeAccount();return a?a.workspace:"Your Facebook Page";}
+ return seg.replace(/[._-]+/g," ").replace(/\b\w/g,function(ch){return ch.toUpperCase();});
+}
+function profileName(c){
+ if(c.id==="fb")return facebookPageName();
+ var n=normalizeIdentity(c,identityOf(c));
+ if(n)return identityText(c);
+ return "Your "+c.name+(c.id==="yt"?" channel":" profile");
+}
+function nextDateFor(day,time){
+ var now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var todayIdx=(now.getDay()+6)%7; /* Monday = 0 */
+ var add=(day-todayIdx+7)%7;
+ var parts=String(time||"09:00").split(":");
+ d.setDate(d.getDate()+add);d.setHours(parseInt(parts[0],10)||9,parseInt(parts[1],10)||0,0,0);
+ if(add===0&&d<=now)d.setDate(d.getDate()+7);
+ return d;
+}
+function scheduledText(draft){
+ var d=nextDateFor(draft.day,draft.time);
+ var date=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+ return date+" · "+draft.time+" ("+S.settings.tz+")";
+}
+function hashtagCount(tags){var m=String(tags||"").match(/#[\p{L}\p{N}_]+/gu);return m?m.length:0;}
+function charCount(draft){
+ var cap=(draft.caption||"").trim(),tags=(draft.tags||"").trim(),link=(draft.link||"").trim();
+ var n=cap.length+(tags?1+tags.length:0);
+ if(link)n+=1+(draft.channel==="x"?23:link.length); /* X shortens links to 23 chars */
+ return n;
+}
+function validLink(link){
+ if(!link)return true;
+ try{var u=new URL(link);return u.protocol==="http:"||u.protocol==="https:";}catch(e){return false;}
+}
+function postChecks(draft){
+ var c=chan(draft.channel),errors=[],warnings=[];
+ var cap=(draft.caption||"").trim(),tags=(draft.tags||"").trim(),link=(draft.link||"").trim();
+ var count=charCount(draft),limit=CHANNEL_LIMITS[c.id],hc=hashtagCount(tags);
+ var ready=!S.connected[c.id];
+ if(!cap)errors.push("Caption is empty — add text before this can go out.");
+ if(count>limit)errors.push("Over the "+c.name+" limit: "+fmt(count)+" / "+fmt(limit)+" characters. Shorten the caption or hashtags.");
+ if(c.id==="yt"){
+  var title=cap.split("\n")[0]||"";
+  if(title.length>100)errors.push("YouTube title (first line) is "+title.length+" / 100 characters. Shorten the first line.");
+ }
+ if(c.id==="ig"&&hc>30)errors.push("Instagram allows at most 30 hashtags — this post has "+hc+".");
+ if(link&&!validLink(link))errors.push("The link doesn't look like a valid URL — use a full https:// address, or remove it.");
+ var hasMedia=typeof draft.media==="number"&&draft.media>=0&&MEDIA[draft.media];
+ if(!hasMedia){
+  if(c.id==="ig"||c.id==="tt"||c.id==="yt")errors.push("Missing media: "+c.name+" posts need "+(c.id==="ig"?"a picture or video":"a video")+" attached.");
+  else warnings.push("No media attached — "+c.name+" posts with a picture or video usually reach further.");
+ }else if((c.id==="tt"||c.id==="yt")&&draft.mediaType!=="video"){
+  warnings.push(c.name+" is a video channel — this is set as a picture. Switch Media type to Video in the composer, or it will be saved ready-to-post for manual upload.");
+ }
+ if(!hc&&(c.id==="ig"||c.id==="tt"))warnings.push("No hashtags — adding 3–5 relevant hashtags helps discovery on "+c.name+".");
+ if(c.id==="x"&&hc>2)warnings.push("X posts perform best with 1–2 hashtags — this has "+hc+".");
+ if(link&&(c.id==="ig"||c.id==="tt"))warnings.push("Links in "+c.name+" captions aren't clickable — consider moving the link to your bio or first comment.");
+ if(!identityIsValid(c)){
+  warnings.push(c.kind==="pageUrl"
+   ?"No Facebook Page URL saved yet — add https://www.facebook.com/yourpage in Channels so this preview shows your real Page."
+   :"No "+c.identityLabel+" saved yet — add it in Channels so this preview shows your real profile.");
+ }
+ if(inQuiet(draft.time))warnings.push("Scheduled inside your quiet hours ("+S.settings.quietStart+"–"+S.settings.quietEnd+"). Change the time above, or keep it if that's deliberate.");
+ var countText=c.id==="yt"
+  ?("Title "+(cap.split("\n")[0]||"").length+" / 100 · Description "+fmt(count)+" / "+fmt(limit))
+  :(fmt(count)+" / "+fmt(limit)+" characters");
+ return {errors:errors,warnings:warnings,ready:ready,count:count,limit:limit,hashtags:hc,countText:countText};
+}
+function previewCardHTML(draft){
+ var c=chan(draft.channel),chk=postChecks(draft);
+ var hasMedia=typeof draft.media==="number"&&draft.media>=0&&MEDIA[draft.media];
+ var identityLine=c.id==="fb"
+  ?identityHTML(c)
+  :esc(identityIsValid(c)?identityText(c):c.identityLabel+" not set");
+ var mediaHTML=hasMedia
+  ?'<div class="media-thumb" style="background:'+MEDIA[draft.media][1]+'"><span>'+(draft.mediaType==="video"?'<span class="play" aria-hidden="true">▶</span>Video · ':'Picture · ')+esc(MEDIA[draft.media][0])+'</span></div>'
+  :'<div class="no-media">No media attached</div>';
+ var warnHTML=chk.errors.map(function(w){return '<div class="warn err" role="alert">⛔ '+esc(w)+'</div>';}).join("")
+  +chk.warnings.map(function(w){return '<div class="warn amber">⚠ '+esc(w)+'</div>';}).join("")
+  +(chk.ready?'<div class="warn ready">Ready-to-post: '+c.name+' is not connected, so confirming saves this as <b>ready-to-post</b> instead of auto-posting. Connect '+c.name+' in Channels to publish automatically.</div>':"")
+  +(!chk.errors.length&&!chk.warnings.length&&!chk.ready?'<div class="warn ok">✓ Looks good — connected and ready to go out exactly as shown.</div>':"");
+ return '<article class="pcard" aria-label="'+c.name+' preview">'
+  +'<div class="ph"><div class="avatar" style="background:'+c.color+'" title="Profile photo placeholder" aria-label="Profile photo placeholder">'+c.short+'</div>'
+  +'<div class="who"><b>'+esc(profileName(c))+'</b><span>'+identityLine+'</span><span>Profile photo placeholder · '+c.name+'</span></div>'
+  +'<span class="tag '+(chk.ready?"amber":"green")+'">'+(chk.ready?"Ready-to-post":"Connected")+'</span></div>'
+  +mediaHTML
+  +'<p class="caption">'+esc((draft.caption||"").trim()||"Your caption will appear here…")
+  +((draft.tags||"").trim()?'\n<span class="tags">'+esc(draft.tags.trim())+'</span>':"")+'</p>'
+  +((draft.link||"").trim()?'<p class="caption" style="margin-top:8px">'+(validLink(draft.link.trim())
+      ?'<a href="'+esc(draft.link.trim())+'" target="_blank" rel="noopener noreferrer">'+esc(draft.link.trim())+'</a>'
+      :esc(draft.link.trim()))+'</p>':"")
+  +((draft.firstComment||"").trim()?'<div class="warn ready" style="background:#f4f6fb;border-color:var(--line);color:var(--ink)"><b>First comment:</b> '+esc(draft.firstComment.trim())+'</div>':"")
+  +'<div class="pmeta">'
+  +'<div><span>Scheduled</span>'+esc(scheduledText(draft))+'</div>'
+  +'<div><span>Characters</span>'+esc(chk.countText)+'</div>'
+  +'<div><span>Niche</span>'+esc(draft.niche||S.niche||"Not set")+'</div>'
+  +'<div><span>Campaign</span>'+esc((draft.campaign||"").trim()||"—")+'</div>'
+  +'<div><span>Hashtags</span>'+chk.hashtags+'</div>'
+  +'<div><span>First comment</span>'+((draft.firstComment||"").trim()?fmt(draft.firstComment.trim().length)+" characters":"—")+'</div>'
+  +'<div><span>Media</span>'+(hasMedia?(draft.mediaType==="video"?"Video":"Picture")+" · "+esc(MEDIA[draft.media][0]):"None")+'</div>'
+  +'<div><span>Link</span>'+esc((draft.link||"").trim()||"—")+'</div>'
+  +'</div>'+warnHTML+'</article>';
+}
+function draftFromPost(p){
+ return {_id:p.id,title:p.title,caption:p.caption,tags:p.tags||"",firstComment:p.firstComment||"",
+  link:p.link||"",campaign:p.campaign||"",niche:p.niche||S.niche||"",channel:p.channel,
+  day:p.day,time:p.time,media:(typeof p.media==="number"?p.media:0),mediaType:p.mediaType||"picture"};
+}
+function composerDrafts(){
+ var cap=document.getElementById("cap").value.trim();
+ var base={title:cap.split("\n")[0].slice(0,60),caption:cap,tags:document.getElementById("tags").value.trim(),
+  firstComment:document.getElementById("firstComment").value.trim(),link:document.getElementById("postLink").value.trim(),
+  campaign:document.getElementById("campaign").value.trim(),niche:S.niche||"",
+  day:parseInt(document.getElementById("schedDay").value,10)||0,time:document.getElementById("schedTime").value||"09:00",
+  media:selectedMedia,mediaType:document.getElementById("mediaType").value};
+ return selectedChannels().map(function(id){
+  var d={};for(var k in base)d[k]=base[k];d.channel=id;return d;
+ });
+}
+function openPreview(drafts,opts){
+ opts=opts||{};
+ previewState={drafts:drafts,source:opts.source||"composer",intent:opts.intent||"preview",
+  existingIds:opts.existingIds||null,surplusIds:opts.surplusIds||[],batch:!!opts.batch,returnTab:currentTab};
+ document.getElementById("previewTitle").textContent=opts.title||"Preview before it goes out";
+ document.getElementById("previewSub").textContent=opts.sub
+  ||"This is exactly how the post will look on each channel. Nothing is scheduled or posted until you confirm below.";
+ var uniform=drafts.every(function(d){return d.day===drafts[0].day&&d.time===drafts[0].time;});
+ var daySel=document.getElementById("pvDay"),timeIn=document.getElementById("pvTime");
+ daySel.innerHTML=DAYS.map(function(d,i){return '<option value="'+i+'">'+d+'</option>';}).join("");
+ daySel.value=String(drafts[0].day);timeIn.value=drafts[0].time;
+ daySel.disabled=!uniform;timeIn.disabled=!uniform;
+ document.getElementById("pvTz").textContent=S.settings.tz+(uniform?"":" · each queued post keeps its own day/time — see its card");
+ cancelPostNow();
+ document.getElementById("previewWrap").classList.add("open");
+ renderPreviewModal();
+ var back=document.getElementById("pvBackBtn");if(back)back.focus();
+}
+function renderPreviewModal(){
+ if(!previewState)return;
+ var drafts=previewState.drafts,errs=0,warns=0,ready=0;
+ drafts.forEach(function(d){var k=postChecks(d);errs+=k.errors.length;warns+=k.warnings.length;if(k.ready)ready++;});
+ var summary='<div class="preview-summary"><b>'+drafts.length+' post'+(drafts.length===1?"":"s")+' to preview</b> · '
+  +drafts.map(function(d){return chan(d.channel).name;}).join(", ")
+  +(errs?' · <span style="color:var(--red);font-weight:700">'+errs+' problem'+(errs===1?"":"s")+' to fix before scheduling/posting</span>':"")
+  +(warns?' · <span style="color:#a16207;font-weight:700">'+warns+' warning'+(warns===1?"":"s")+'</span>':"")
+  +(ready?' · '+ready+' ready-to-post (channel not connected)':"")
+  +'<br><span class="small-note">Back to edit changes nothing. Save draft keeps it unpublished. Schedule and Post now only happen when you confirm here.</span></div>';
+ document.getElementById("previewBody").innerHTML=summary
+  +'<div class="preview-grid">'+drafts.map(previewCardHTML).join("")+'</div>';
+ var sched=document.getElementById("pvScheduleBtn"),post=document.getElementById("pvPostBtn");
+ sched.disabled=errs>0;post.disabled=errs>0;
+ sched.textContent=previewState.source==="approvals"?"Approve & schedule":"Schedule";
+ document.getElementById("previewFootNote").textContent=errs
+  ?"Fix the problems marked ⛔ (Back to edit), or Save draft to keep working on it later."
+  :(previewState.intent==="published"?"You chose Post now — check every card, then confirm."
+   :previewState.intent==="scheduled"?"You chose Schedule — check every card, then confirm.":"Check every card, then choose what happens next.");
+}
+function previewTimingChanged(){
+ if(!previewState)return;
+ var day=parseInt(document.getElementById("pvDay").value,10)||0;
+ var time=document.getElementById("pvTime").value||"09:00";
+ previewState.drafts.forEach(function(d){d.day=day;d.time=time;});
+ cancelPostNow();renderPreviewModal();
+}
+function closePreview(){
+ document.getElementById("previewWrap").classList.remove("open");
+ previewState=null;cancelPostNow();
+}
+function cancelPostNow(){
+ var bar=document.getElementById("postNowConfirm");if(bar)bar.classList.remove("open");
+}
+function askPostNow(){
+ if(!previewState)return;
+ var drafts=previewState.drafts;
+ var ready=drafts.filter(function(d){return !S.connected[d.channel];});
+ document.getElementById("postNowConfirmText").innerHTML="<b>Post now?</b> "
+  +drafts.length+" post"+(drafts.length===1?"":"s")+" ("+drafts.map(function(d){return chan(d.channel).name;}).join(", ")
+  +") will go out immediately, exactly as previewed above."
+  +(ready.length?" "+ready.map(function(d){return chan(d.channel).name;}).join(", ")
+    +" isn't connected, so that one is saved as <b>ready-to-post</b> instead.":"");
+ document.getElementById("postNowConfirm").classList.add("open");
+ document.getElementById("confirmPostNowBtn").focus();
+}
+function loadDraftIntoComposer(drafts,existingIds){
+ var d=drafts[0];if(!d)return;
+ document.getElementById("cap").value=d.caption||"";
+ document.getElementById("tags").value=d.tags||"";
+ document.getElementById("firstComment").value=d.firstComment||"";
+ document.getElementById("postLink").value=d.link||"";
+ document.getElementById("campaign").value=d.campaign||"";
+ selectedMedia=(typeof d.media==="number"?d.media:0);
+ document.getElementById("mediaType").value=d.mediaType||"picture";
+ var chans=drafts.map(function(x){return x.channel;});
+ Array.prototype.forEach.call(document.querySelectorAll(".chanCheck"),function(el){el.checked=chans.indexOf(el.value)!==-1;});
+ document.getElementById("schedDay").value=String(d.day);
+ document.getElementById("schedTime").value=d.time||"09:00";
+ editingIds=existingIds&&existingIds.length?existingIds.slice():null;
+ renderComposer();
+ /* renderComposer rebuilds checkboxes/day options, so re-apply the selection */
+ Array.prototype.forEach.call(document.querySelectorAll(".chanCheck"),function(el){el.checked=chans.indexOf(el.value)!==-1;});
+ document.getElementById("schedDay").value=String(d.day);
+ document.getElementById("schedTime").value=d.time||"09:00";
+ renderPreviews();
+}
+function previewBackToEdit(){
+ if(!previewState)return;
+ var st=previewState;
+ if(st.batch){
+  closePreview();go(st.returnTab||"calendar");
+  toast("Nothing was scheduled or posted. Adjust your posting settings or topics, then preview again before anything goes out.");
+  return;
+ }
+ var drafts=st.drafts,existing=st.existingIds;
+ closePreview();
+ loadDraftIntoComposer(drafts,existing);
+ go("create");
+ toast(existing&&existing.length
+  ?"Back in the composer — edit, then Schedule or Post now to preview again before it goes out."
+  :"Back in the composer — nothing was scheduled or posted yet.");
+}
+function capsAllowCommit(drafts,action,existingIds){
+ var excl=existingIds||[];
+ var isNew=!excl.length;
+ if(isNew&&!checkCap("perMonth",S.posts.length,drafts.length,"posts per month"))return false;
+ if(action==="scheduled"){
+  var week=S.posts.filter(function(p){return (p.status==="scheduled"||p.status==="ready")&&excl.indexOf(p.id)===-1;}).length;
+  if(!checkCap("perWeek",week,drafts.length,"posts per week"))return false;
+ }
+ if(action==="scheduled"||action==="published"){
+  for(var day=0;day<7;day++){
+   var group=drafts.filter(function(d){return d.day===day;}).length;
+   if(!group)continue;
+   var thatDay=S.posts.filter(function(p){
+    return p.day===day&&excl.indexOf(p.id)===-1
+     &&(p.status==="scheduled"||p.status==="ready"||(action==="published"&&p.status==="published"));
+   }).length;
+   if(!checkCap("perDay",thatDay,group,"posts per day"))return false;
+  }
+ }
+ return true;
+}
+function applyDraft(draft,action){
+ var ready=!S.connected[draft.channel];
+ var status=action==="draft"?"draft":action==="scheduled"?"scheduled":(ready?"ready":"published");
+ var fields={title:(draft.caption||"").split("\n")[0].slice(0,60)||draft.title||"Untitled post",
+  caption:draft.caption,tags:draft.tags||"",firstComment:draft.firstComment||"",link:draft.link||"",
+  campaign:draft.campaign||"",niche:draft.niche||S.niche||"",channel:draft.channel,day:draft.day,
+  time:draft.time,status:status,media:draft.media,mediaType:draft.mediaType||"picture",
+  delivery:ready?"ready":"auto"};
+ if(draft._id){
+  var p=S.posts.filter(function(x){return x.id===draft._id;})[0];
+  if(p){for(var k in fields)p[k]=fields[k];return p;}
+ }
+ fields.id=S.nextId++;S.posts.push(fields);return fields;
+}
+function commitPreview(action){
+ if(!previewState)return;
+ var st=previewState,drafts=st.drafts;
+ if(action!=="draft"){
+  var errs=[];
+  drafts.forEach(function(d){postChecks(d).errors.forEach(function(e){errs.push(chan(d.channel).name+": "+e);});});
+  if(errs.length){toast("Fix these first — "+errs[0]);return;}
+  if(!capsAllowCommit(drafts,action,st.existingIds))return;
+ }else if(!st.existingIds&&!checkCap("perMonth",S.posts.length,drafts.length,"posts per month"))return;
+ var applied=drafts.map(function(d){return applyDraft(d,action);});
+ (st.surplusIds||[]).forEach(function(id){
+  var p=S.posts.filter(function(x){return x.id===id;})[0];if(p)p.status="draft";
+ });
+ S.checklist.post=true;
+ if(st.source==="fill")S.checklist.fill=true;
+ if(st.source==="autopilot"){
+  S.checklist.autopilot=true;
+  S.autoLog.unshift("Just now — Autopilot drafted "+drafts.length+" post(s); you previewed and confirmed them.");
+ }
+ editingIds=null;
+ closePreview();persist();renderAll();
+ var readyCount=applied.filter(function(p){return p.delivery==="ready"&&action!=="draft";}).length;
+ var when=drafts.length===1?(" for "+scheduledText(drafts[0])):"";
+ if(action==="draft"){
+  toast("Saved as draft"+(drafts.length>1?"s ("+drafts.length+")":"")+" — find "+(drafts.length>1?"them":"it")+" on the Campaigns board. Nothing is scheduled yet.");
+  go("campaigns");
+ }else if(action==="scheduled"){
+  toast("Scheduled "+drafts.length+" post"+(drafts.length===1?"":"s")+when+"."
+   +(readyCount?" "+readyCount+" saved ready-to-post (channel not connected).":" See the Calendar."));
+  go("calendar");
+ }else{
+  var live=applied.filter(function(p){return p.status==="published";}).length;
+  toast(live?("Posted now to "+live+" channel"+(live===1?"":"s")+" — exactly as previewed.")
+            :"Saved ready-to-post — connect the channel in Channels to publish automatically.");
+  if(readyCount&&live)toast("Posted now to "+live+" channel(s); "+readyCount+" saved ready-to-post (not connected).");
+  go("campaigns");
+ }
+}
+function openPostPreview(id,intent,source){
+ var p=S.posts.filter(function(x){return x.id===id;})[0];if(!p)return;
+ openPreview([draftFromPost(p)],{source:source||"board",intent:intent||"preview",existingIds:[id],
+  title:"Preview — "+chan(p.channel).name,
+  sub:source==="approvals"
+   ?"Approve only after checking this exact preview. Approve & schedule, Save draft (reject to drafts), or Back to edit."
+   :"Check this exact preview before it is scheduled or posted. Nothing goes out until you confirm below."});
+}
+function openComposerPreview(intent){
+ var cap=document.getElementById("cap").value.trim();
+ if(!cap){toast("Write a caption first — or tap “AI write for me”.");return;}
+ var drafts=composerDrafts();
+ if(!drafts.length){toast("Select at least one channel.");return;}
+ var existing=editingIds&&editingIds.length?editingIds.slice():null,surplus=[];
+ if(existing){
+  drafts.forEach(function(d,i){if(existing[i])d._id=existing[i];});
+  surplus=existing.slice(drafts.length);
+ }
+ openPreview(drafts,{source:"composer",intent:intent,existingIds:existing,surplusIds:surplus,
+  title:"Preview before it goes out",
+  sub:"One exact card per selected channel — profile, caption, hashtags, first comment, media, link, timing, niche/campaign, character counts and warnings."});
+}
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&previewState)closePreview();
+});
 
 /* ---------- create ---------- */
 function renderComposer(){
@@ -1008,25 +1438,23 @@ function renderComposer(){
  }).join("");
  document.getElementById("mediaPick").innerHTML=MEDIA.slice(0,5).map(function(m,i){
   return '<button class="btn small" style="'+(i===selectedMedia?"border-color:var(--brand);color:var(--brand);font-weight:700":"")+'" onclick="pickMedia('+i+')">'+esc(m[0])+'</button>';
- }).join("");
+ }).join("")+'<button class="btn small" style="'+(selectedMedia===-1?"border-color:var(--brand);color:var(--brand);font-weight:700":"")+'" onclick="pickMedia(-1)">No media</button>';
  document.getElementById("schedDay").innerHTML=DAYS.map(function(d,i){return '<option value="'+i+'">'+d+'</option>';}).join("");
 }
 function pickMedia(i){
- if(!checkCap("media",S.mediaUsed,1,"media picks"))return;
- S.mediaUsed++;selectedMedia=i;persist();renderComposer();renderPreviews();
- toast("Media attached: "+MEDIA[i][0]+" (free licence).");
+ if(i>=0&&!checkCap("media",S.mediaUsed,1,"media picks"))return;
+ if(i>=0)S.mediaUsed++;
+ selectedMedia=i;persist();renderComposer();renderPreviews();
+ toast(i>=0?("Media attached: "+MEDIA[i][0]+" (free licence)."):"No media — the preview will warn channels that need a picture or video.");
 }
 function selectedChannels(){
  return Array.prototype.slice.call(document.querySelectorAll(".chanCheck:checked")).map(function(el){return el.value;});
 }
 function renderPreviews(){
- var cap=document.getElementById("cap").value||"Your caption will appear here…";
- var tags=document.getElementById("tags").value;
- var chans=selectedChannels();
- document.getElementById("previews").innerHTML=chans.length?chans.map(function(id){
-  var c=chan(id);
-  return '<div class="preview"><div class="ph"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="min-width:0"><b style="font-size:14px">'+identityHTML(c)+'</b><div class="small-note">'+(c.kind==="pageUrl"?"Facebook Page preview":c.name+' preview')+'</div></div></div><div class="media-thumb mb" style="background:'+MEDIA[selectedMedia][1]+';height:90px">'+esc(MEDIA[selectedMedia][0])+'</div><p>'+esc(cap)+(tags?'\n<span class="tags">'+esc(tags)+'</span>':"")+'</p></div>';
- }).join(""):'<div class="empty">Select at least one channel to see previews.</div>';
+ var drafts=composerDrafts();
+ document.getElementById("previews").innerHTML=drafts.length
+  ?drafts.map(previewCardHTML).join("")
+  :'<div class="empty">Select at least one channel to see previews.</div>';
 }
 function aiWrite(){
  if(!checkCap("ai",S.aiUsed,1,"AI generations"))return;
@@ -1034,31 +1462,25 @@ function aiWrite(){
  var t=currentTopics()[0];
  document.getElementById("cap").value="Stop scrolling. "+t[0]+".\n\nI tested this for 30 days so you don't have to — here are the 3 steps that actually moved the needle 👇\n\nSave this for later and follow @yourbrand for daily growth tips.";
  document.getElementById("tags").value="#growth #creator #socialmediatips #viral";
- renderPreviews();toast("AI draft written. Edit it, pick channels, then schedule.");
+ document.getElementById("firstComment").value="Full breakdown 👇 Which step will you try first?";
+ renderPreviews();toast("AI draft written. Edit it, pick channels — Schedule or Post now opens the full preview first.");
 }
 function savePost(status){
  var cap=document.getElementById("cap").value.trim();
  if(!cap){toast("Write a caption first — or tap “AI write for me”.");return;}
- var chans=selectedChannels();
- if(!chans.length){toast("Select at least one channel.");return;}
- var day=parseInt(document.getElementById("schedDay").value,10);
- var time=document.getElementById("schedTime").value||"09:00";
- if(!checkCap("perMonth",S.posts.length,chans.length,"posts per month"))return;
- if(status==="scheduled"){
-  var thatDay=S.posts.filter(function(p){return p.day===day&&p.status==="scheduled";}).length;
-  if(!checkCap("perDay",thatDay,chans.length,"posts per day"))return;
-  var thatWeek=S.posts.filter(function(p){return p.status==="scheduled";}).length;
-  if(!checkCap("perWeek",thatWeek,chans.length,"posts per week"))return;
- }
- S.checklist.post=true;
- chans.forEach(function(id){
-  S.posts.push({id:S.nextId++,title:cap.split("\n")[0].slice(0,60),caption:cap,tags:document.getElementById("tags").value,channel:id,day:day,time:time,status:status,media:selectedMedia});
- });
+ var drafts=composerDrafts();
+ if(!drafts.length){toast("Select at least one channel.");return;}
+ if(status!=="draft"){openComposerPreview(status);return;}
+ /* Save draft never publishes, so it can save straight away. */
+ var existing=editingIds&&editingIds.length?editingIds.slice():null,surplus=[];
+ if(existing){drafts.forEach(function(d,i){if(existing[i])d._id=existing[i];});surplus=existing.slice(drafts.length);}
+ else if(!checkCap("perMonth",S.posts.length,drafts.length,"posts per month"))return;
+ drafts.forEach(function(d){applyDraft(d,"draft");});
+ surplus.forEach(function(id){var p=S.posts.filter(function(x){return x.id===id;})[0];if(p)p.status="draft";});
+ S.checklist.post=true;editingIds=null;
  persist();renderAll();
- toast(status==="scheduled"?("Scheduled for "+DAYS[day]+" "+time+" on "+chans.length+" channel(s). See it in Calendar."):"Saved as draft — find it on the Campaigns board.");
- if(status==="scheduled")go("calendar");
+ toast("Saved as draft — find it on the Campaigns board. Preview it there before scheduling or posting.");
 }
-
 /* ---------- calendar ---------- */
 function inQuiet(time){
  var s=S.settings;if(s.quietStart===s.quietEnd)return false;
@@ -1068,41 +1490,47 @@ function inQuiet(time){
 function renderCalendar(){
  document.getElementById("calSummary").textContent="This week · "+postingSummary();
  document.getElementById("weekGrid").innerHTML=DAYS.map(function(d,di){
-  var posts=S.posts.filter(function(p){return p.day===di&&(p.status==="scheduled"||p.status==="approval");})
+  var posts=S.posts.filter(function(p){return p.day===di&&(p.status==="scheduled"||p.status==="approval"||p.status==="ready");})
     .sort(function(a,b){return a.time<b.time?-1:1;});
   return '<div class="day"><h4>'+d+'</h4>'+(posts.length?posts.map(function(p){
-   return '<div class="slot '+p.channel+'"><b>'+p.time+' · '+chan(p.channel).name+(p.status==="approval"?" · pending":"")+'</b>'+esc(p.title)+'</div>';
+   return '<div class="slot '+p.channel+'"><b>'+p.time+' · '+chan(p.channel).name+(p.status==="approval"?" · pending approval":p.status==="ready"||p.delivery==="ready"?" · ready-to-post":"")+'</b>'+esc(p.title)+'<br><button class="btn small" onclick="openPostPreview('+p.id+',\'preview\',\'calendar\')">Preview</button></div>';
   }).join(""):'<p class="small-note">No posts</p>')+'</div>';
  }).join("");
 }
 function fillWeek(){
- var s=S.settings,added=0,topicIdx=0;
- var existing=S.posts.filter(function(p){return p.status==="scheduled";}).length;
+ var s=S.settings,topicIdx=0,queued=[];
+ var existing=S.posts.filter(function(p){return p.status==="scheduled"||p.status==="ready";}).length;
  var effPerDay=Math.min(s.perDay,capFor("perDay"));
  var target=Math.min(s.perWeek,capFor("perWeek"),Math.max(existing,capFor("perMonth")-(S.posts.length-existing)),effPerDay*7);
  if(s.perDay>capFor("perDay")||s.perWeek>capFor("perWeek"))
   toast("Your plan limits posting to "+capFor("perDay")+"/day and "+capFor("perWeek")+"/week — filling to your limit. Upgrade in Plans for more.");
  var chanIds=CHANNELS.map(function(c){return c.id;});
- for(var day=0;day<7&&existing+added<target;day++){
+ for(var day=0;day<7&&existing+queued.length<target;day++){
   if(!s.weekends&&day>=5)continue;
-  var perDayCount=S.posts.filter(function(p){return p.day===day&&p.status==="scheduled";}).length;
-  for(var slot=perDayCount;slot<effPerDay&&existing+added<target;slot++){
+  var perDayCount=S.posts.filter(function(p){return p.day===day&&(p.status==="scheduled"||p.status==="ready");}).length;
+  for(var slot=perDayCount;slot<effPerDay&&existing+queued.length<target;slot++){
    var ch=chanIds[(day*effPerDay+slot)%chanIds.length];
    var times=s.times[ch].split(",").map(function(x){return x.trim();}).filter(Boolean);
    var time=times[slot%times.length]||"09:00";
    if(inQuiet(time))continue;
    var t=TOPIC_POOL[topicIdx++%TOPIC_POOL.length];
-   S.posts.push({id:S.nextId++,title:t[0],caption:t[0],tags:"#growth #creator",channel:ch,day:day,time:time,status:"scheduled",media:added%MEDIA.length});
-   added++;
+   queued.push({title:t[0],caption:t[0]+"\n\nHere is exactly how to do it, step by step 👇",
+    tags:"#growth #creator #tips",firstComment:"",link:"",campaign:"Fill my week",niche:S.niche||"",
+    channel:ch,day:day,time:time,media:queued.length%MEDIA.length,
+    mediaType:(ch==="tt"||ch==="yt")?"video":"picture"});
   }
  }
- S.checklist.fill=true;persist();renderAll();
- toast(added?("Filled your week: "+added+" post(s) scheduled from viral topics, respecting quiet hours "+s.quietStart+"–"+s.quietEnd+"."):"Your week already matches your posting settings — nothing to add.");
- go("calendar");
+ if(!queued.length){
+  toast("Your week already matches your posting settings — nothing to add. Preview any slot in the calendar before it goes out.");
+  go("calendar");return;
+ }
+ openPreview(queued,{source:"fill",intent:"scheduled",batch:true,
+  title:"Preview — Fill my week ("+queued.length+" queued posts)",
+  sub:"Every queued post is previewed exactly as it will go out, respecting quiet hours "+s.quietStart+"–"+s.quietEnd+" ("+s.tz+"). Nothing is scheduled until you confirm Schedule below — Back to edit discards this queue."});
 }
 function clearWeek(){
  var before=S.posts.length;
- S.posts=S.posts.filter(function(p){return p.status!=="scheduled";});
+ S.posts=S.posts.filter(function(p){return p.status!=="scheduled"&&p.status!=="ready";});
  persist();renderAll();toast("Cleared "+(before-S.posts.length)+" scheduled post(s) from this week.");
 }
 
@@ -1110,17 +1538,27 @@ function clearWeek(){
 var STAGES=[["idea","Ideas"],["draft","Drafts"],["scheduled","Scheduled"],["published","Published"]];
 function renderBoard(){
  document.getElementById("board").innerHTML=STAGES.map(function(st,si){
-  var cards=S.posts.filter(function(p){return p.status===st[0];});
+  var cards=S.posts.filter(function(p){return p.status===st[0]||(st[0]==="scheduled"&&p.status==="ready");});
   return '<div class="col"><h4>'+st[1]+' · '+cards.length+'</h4>'+(cards.length?cards.map(function(p){
-   return '<div class="item mb" style="margin-bottom:10px"><span class="tag grey">'+chan(p.channel).name+' · '+DAYS[p.day].slice(0,3)+' '+p.time+'</span><b style="display:block;margin-top:7px">'+esc(p.title)+'</b><p>'+esc(p.caption.slice(0,90))+'</p>'+(si<3?'<button class="btn small mt" onclick="movePost('+p.id+')">Move to '+STAGES[si+1][1]+' →</button>':'<span class="tag green mt" style="margin-top:8px">Live</span>')+'</div>';
+   var moveLabel=si<3?STAGES[si+1][1]:"";
+   return '<div class="item mb" style="margin-bottom:10px"><span class="tag grey">'+chan(p.channel).name+' · '+DAYS[p.day].slice(0,3)+' '+p.time+'</span>'
+    +(p.status==="ready"||(p.status==="scheduled"&&p.delivery==="ready")?' <span class="tag amber">Ready-to-post</span>':"")
+    +'<b style="display:block;margin-top:7px">'+esc(p.title)+'</b><p>'+esc(p.caption.slice(0,90))+'</p>'
+    +'<div class="row mt"><button class="btn small" onclick="openPostPreview('+p.id+',\'preview\',\'board\')">Preview</button>'
+    +(si<3?'<button class="btn small primary" onclick="movePost('+p.id+')">Move to '+moveLabel+' →</button>':'<span class="tag green">Live</span>')
+    +'</div></div>';
   }).join(""):'<p class="small-note">Nothing here yet.</p>')+'</div>';
  }).join("");
 }
 function movePost(id){
  var order=["idea","draft","scheduled","published"];
  var p=S.posts.filter(function(x){return x.id===id;})[0];if(!p)return;
- p.status=order[Math.min(order.indexOf(p.status)+1,3)];
- persist();renderAll();toast("“"+p.title+"” moved to "+p.status+".");
+ var next=order[Math.min(order.indexOf(p.status==="ready"?"scheduled":p.status)+1,3)];
+ if(next==="scheduled"||next==="published"){
+  /* No card moves to Scheduled/Published without the preview confirmation. */
+  openPostPreview(id,next,"board");return;
+ }
+ p.status=next;persist();renderAll();toast("“"+p.title+"” moved to "+p.status+". Preview it before scheduling or posting.");
 }
 function newCampaign(){
  if(!checkCap("perMonth",S.posts.length,1,"posts per month"))return;
@@ -1137,13 +1575,14 @@ function newCampaign(){
 function renderApprovals(){
  var list=S.posts.filter(function(p){return p.status==="approval";});
  document.getElementById("approvalList").innerHTML=list.length?list.map(function(p){
-  return '<div class="item"><div class="row between"><b>'+esc(p.title)+'</b><span class="tag amber">Pending</span></div><p>'+esc(p.caption)+'</p><p>'+chan(p.channel).name+' · '+DAYS[p.day]+' '+p.time+' · '+esc(p.tags)+'</p><div class="row mt"><button class="btn small primary" onclick="approvePost('+p.id+',true)">Approve &amp; schedule</button><button class="btn small danger" onclick="approvePost('+p.id+',false)">Reject</button></div></div>';
+  return '<div class="item"><div class="row between"><b>'+esc(p.title)+'</b><span class="tag amber">Pending</span></div><p>'+esc(p.caption)+'</p><p>'+chan(p.channel).name+' · '+DAYS[p.day]+' '+p.time+' · '+esc(p.tags)+'</p><div class="row mt"><button class="btn small primary" onclick="openPostPreview('+p.id+',\'scheduled\',\'approvals\')">Preview &amp; approve</button><button class="btn small danger" onclick="approvePost('+p.id+',false)">Reject</button></div></div>';
  }).join(""):'<div class="empty">No drafts waiting. Run autopilot to generate fresh posts for approval.<br><button class="btn small primary mt" onclick="runAutopilot()">Run autopilot</button></div>';
 }
 function approvePost(id,ok){
  var p=S.posts.filter(function(x){return x.id===id;})[0];if(!p)return;
- p.status=ok?"scheduled":"draft";persist();renderAll();
- toast(ok?("Approved — scheduled for "+DAYS[p.day]+" "+p.time+" on "+chan(p.channel).name+"."):"Rejected — moved back to drafts on the board.");
+ if(ok){openPostPreview(id,"scheduled","approvals");return;} /* approval always previews first */
+ p.status="draft";persist();renderAll();
+ toast("Rejected — moved back to drafts on the board. Preview it there before scheduling or posting.");
 }
 
 /* ---------- automation ---------- */
@@ -1162,21 +1601,20 @@ function toggleRule(i,el){S.rules[i].on=el.checked;persist();toast("Rule "+(el.c
 function runAutopilot(){
  if(!checkCap("ai",S.aiUsed,1,"AI generations"))return;
  if(!checkCap("perMonth",S.posts.length,3,"posts per month"))return;
- S.aiUsed++;S.checklist.autopilot=true;
- var needApproval=S.rules[1]&&S.rules[1].on;
- var made=[];
+ var queued=[];
  for(var i=0;i<3;i++){
   var t=currentTopics()[i%6];var ch=CHANNELS[i%CHANNELS.length].id;
   var times=S.settings.times[ch].split(",").map(function(x){return x.trim();});
-  var p={id:S.nextId++,title:t[0],caption:t[0]+"\n\nFull breakdown in the comments 👇 Follow @yourbrand for more.",tags:"#growth #creator #viral",channel:ch,day:(i+1)%7,time:times[0]||"09:00",status:needApproval?"approval":"scheduled",media:i};
-  S.posts.push(p);made.push(p);
+  queued.push({title:t[0],caption:t[0]+"\n\nFull breakdown in the comments 👇 Follow @yourbrand for more.",
+   tags:"#growth #creator #viral",firstComment:"Full breakdown 👇 Ask me anything in the replies.",
+   link:"",campaign:"Autopilot",niche:S.niche||"",channel:ch,day:(i+1)%7,time:times[0]||"09:00",
+   media:i,mediaType:(ch==="tt"||ch==="yt")?"video":"picture"});
  }
- S.autoLog.unshift("Just now — Autopilot drafted 3 posts from viral topics, sent to "+(needApproval?"Approvals.":"the calendar."));
- persist();renderAll();
- toast("Autopilot created 3 posts — "+(needApproval?"waiting in Approvals for your review.":"scheduled in your calendar."));
- go(needApproval?"approvals":"calendar");
+ S.aiUsed++;persist();
+ openPreview(queued,{source:"autopilot",intent:"scheduled",batch:true,
+  title:"Preview — autopilot queue (3 posts)",
+  sub:"Autopilot drafted these from viral topics. Preview every post exactly as it will go out — confirming Schedule is your approval. Nothing is queued, scheduled or posted until you confirm; Back to edit discards this queue."});
 }
-
 /* ---------- channels ---------- */
 function renderChannels(){
  document.getElementById("channelGrid").innerHTML=CHANNELS.map(function(c){
