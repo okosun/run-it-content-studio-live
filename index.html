@@ -191,6 +191,31 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 .confirm-bar.open{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .confirm-bar .spacer{flex:1;min-width:180px}
 .slot button{margin-top:7px}
+/* Media picker: free stock + Pinterest */
+.picker{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fbfcff}
+.picker .seg{flex-wrap:wrap}
+.picker .seg button{min-height:38px;padding:8px 11px}
+.picker-search{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.picker-search input[type=text]{flex:1;min-width:170px}
+.picker-search select{width:auto;min-width:128px}
+.media-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,260px));gap:11px;margin-top:12px}
+.mcard{border:1px solid var(--line);border-radius:13px;background:#fff;padding:9px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mcard.sel{border-color:var(--brand);box-shadow:0 0 0 2px #d9d3fb}
+.mcard .media-thumb{height:86px;font-size:12.5px;padding:9px;position:relative}
+.mcard .media-thumb .play{font-size:21px;display:block;line-height:1.15}
+.mcard b{font-size:13.5px;line-height:1.35;word-break:break-word}
+.mcard .meta{font-size:12px;color:var(--mut);line-height:1.5;word-break:break-word}
+.mcard .row{gap:6px;margin-top:auto}
+.mcard .btn{padding:6px 9px;font-size:12.5px;min-height:36px}
+.src-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:#e2f6e8;color:#15803d}
+.src-badge.pin{background:#fde8ee;color:#b3001b}
+.src-badge .pdot{width:15px;height:15px;border-radius:50%;background:#e60023;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
+.rights-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:#fef3d8;color:#a16207}
+.rights-tag.ok{background:#e2f6e8;color:#15803d}
+.attached-box{border:1px solid #c9d2e8;background:#eef0ff;border-radius:12px;padding:10px 12px;margin-top:11px;font-size:13px;line-height:1.55}
+.attached-box.pin{background:#fff7e8;border-color:#f3dfae}
+.pin-note{border:1px solid #f3dfae;background:#fff7e8;color:#854d0e;border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.55;margin-top:11px}
+@media(max-width:480px){.media-results{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-search select{flex:1}}
 </style>
 </head>
 <body>
@@ -216,7 +241,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
   <section class="tab" id="tab-dashboard">
     <div id="dashAccount"></div>
     <div class="card mb"><h3>How Run-It grows your following</h3>
-      <div class="flow mt"><span class="step">1 · Pick a niche</span><span class="arr">→</span><span class="step">2 · Viral topics</span><span class="arr">→</span><span class="step">3 · AI post + free media</span><span class="arr">→</span><span class="step">4 · Auto-schedule</span><span class="arr">→</span><span class="step">5 · Publish</span><span class="arr">→</span><span class="step">6 · Grow</span></div>
+      <div class="flow mt"><span class="step">1 · Pick a niche</span><span class="arr">→</span><span class="step">2 · Viral topics</span><span class="arr">→</span><span class="step">3 · AI post + free media &amp; Pinterest</span><span class="arr">→</span><span class="step">4 · Auto-schedule</span><span class="arr">→</span><span class="step">5 · Publish</span><span class="arr">→</span><span class="step">6 · Grow</span></div>
     </div>
     <div class="grid g4" id="dashStats"></div>
     <div class="grid g2 mt">
@@ -242,9 +267,28 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 
   <!-- TOPICS -->
   <section class="tab" id="tab-topics">
-    <div class="row between mb"><p class="hint" style="margin:0;color:var(--mut);font-size:14px">Trending angles for <b id="topicNiche"></b>, scored for viral potential.</p>
+    <div class="row between mb"><p class="hint" style="margin:0;color:var(--mut);font-size:14px">Trending angles for <b id="topicNiche"></b>, scored for viral potential — plus Pinterest trends, pins and clips as an idea source.</p>
     <button class="btn" onclick="refreshTopics()">Refresh topics</button></div>
+    <div class="card mb"><div class="row between">
+      <div class="seg" role="group" aria-label="Idea source">
+        <button id="topic-src-all" onclick="setTopicSource('all')">All ideas</button>
+        <button id="topic-src-topics" onclick="setTopicSource('topics')">Viral topics</button>
+        <button id="topic-src-pinterest" onclick="setTopicSource('pinterest')">Pinterest ideas</button>
+      </div>
+      <span class="small-note" id="topicPinStatus"></span></div>
+      <div class="picker-search">
+        <input type="text" id="topicPinQuery" placeholder="Search Pinterest trends, pins &amp; clips by niche or keyword…" aria-label="Search Pinterest ideas by niche or keyword"
+          oninput="topicQuery=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPinTopics();}">
+        <button class="btn primary" onclick="searchPinTopics()">Search Pinterest ideas</button>
+        <button class="btn" onclick="searchPinTopicsNiche()">Use my niche</button>
+      </div>
+      <p class="small-note" style="margin:9px 0 0">Pinterest ideas show thumbnail, engagement signal, creator, rights and viral score. Pins are <b>not automatically free to reuse</b> — Create post only attaches a pin marked free/licensed or after you confirm rights; otherwise save it to Inspiration and post the free-stock alternative. Turn Pinterest on/off in Settings.</p>
+    </div>
     <div class="grid g3" id="topicGrid"></div>
+    <div id="pinTopicSection" class="mt">
+      <div class="row between mb"><h3 style="margin:0;font-size:17px">Pinterest ideas</h3><span id="pinTopicLinks"></span></div>
+      <div class="grid g3" id="pinTopicGrid"></div>
+    </div>
     <div class="card mt"><h3>Add your own topic</h3><p class="hint mb">Your idea, your words — turn it straight into a post, even from an empty workspace.</p>
       <div class="row"><input type="text" id="customTopic" placeholder="e.g. How I grew my bakery page to 10K followers" style="flex:1;min-width:220px">
       <button class="btn" onclick="addCustomTopic(false)">Add topic</button>
@@ -262,7 +306,9 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
         <div class="grid g2"><div class="field"><label class="f" for="postLink">Link (optional)</label><input type="url" id="postLink" oninput="renderPreviews()" placeholder="https://your-site.com/offer"></div>
         <div class="field"><label class="f" for="campaign">Campaign (optional)</label><input type="text" id="campaign" oninput="renderPreviews()" placeholder="e.g. Summer launch"></div></div>
         <div class="field"><label class="f">Channels</label><div class="row" id="chanChecks"></div></div>
-        <div class="field"><label class="f">Media (free library)</label><div class="row" id="mediaPick"></div></div>
+        <div class="field"><label class="f">Media — free graphics &amp; video</label>
+          <p class="small-note" style="margin:0 0 9px">Pick from free-licence stock, or search Pinterest clips &amp; graphics by niche/keyword. Pinterest pins are <b>not automatically free to reuse</b> — check rights before posting.</p>
+          <div id="mediaPickerCreate"></div></div>
         <div class="grid g3"><div class="field"><label class="f" for="mediaType">Media type</label><select id="mediaType" onchange="renderPreviews()"><option value="picture">Picture</option><option value="video">Video</option></select></div>
         <div class="field"><label class="f" for="schedDay">Day</label><select id="schedDay" onchange="renderPreviews()"></select></div>
         <div class="field"><label class="f" for="schedTime">Time</label><input type="time" id="schedTime" value="09:00" onchange="renderPreviews()"></div></div>
@@ -330,9 +376,12 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 
   <!-- MEDIA -->
   <section class="tab" id="tab-media">
-    <p style="color:var(--mut);font-size:14px;margin-top:0">Free-to-use photos, video and graphics for your posts. Sample tiles below stand in for the live library.</p>
-    <div class="grid g3" id="mediaGrid"></div>
-    <div class="card mt"><h3>Licence note</h3><p class="hint">In the full version, media comes from free-licence libraries (such as Pexels, Pixabay and Unsplash). Always check each item's licence before commercial use, and keep attribution where the licence asks for it. Your own uploads are supported too.</p></div>
+    <p style="color:var(--mut);font-size:14px;margin-top:0">Free graphics &amp; video from free-licence stock, plus Pinterest clips and graphics to search by niche or keyword. Sample tiles stand in for the live libraries — <b>Open on Pinterest</b> takes you to live pins.</p>
+    <div class="card"><h3>Find media</h3><p class="hint mb">Search both sources, attach free stock straight away, and save Pinterest finds to Inspiration until their rights are clear.</p>
+    <div id="mediaPickerMedia"></div></div>
+    <div class="card mt"><h3>Saved media &amp; Inspiration</h3><p class="hint mb">Pins and stock you saved for later. A saved Pinterest pin is inspiration only until it is marked free/licensed or you confirm you have the rights to post it.</p>
+    <div id="inspirationGrid"></div></div>
+    <div class="card mt"><h3>Licence &amp; rights note</h3><p class="hint">Free stock comes from free-licence libraries (such as Pexels, Pixabay and Unsplash) — still check each item's licence before commercial use and keep attribution where asked. <b>Pinterest is different:</b> a public pin is not automatically free to reuse. Every pin here is labelled “Check rights before posting” unless the creator marked it free/licensed. Only attach a pin for publishing when it is marked free/licensed or you confirm you have the rights; otherwise keep it as inspiration and use the free-stock alternative. Your own uploads are supported too.</p></div>
   </section>
 
   <!-- INBOX -->
@@ -409,6 +458,26 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 
     <div class="card mb"><h3>Social accounts</h3><p class="hint mb">Facebook Page URL for Facebook, handles for Instagram, X and TikTok, and a channel URL or handle for YouTube — plus connection mode per channel. OAuth connect is simulated in this workspace.</p><div class="list" id="socialSettings"></div></div>
 
+    <div class="card mb"><h3>Pinterest — clips &amp; graphics</h3>
+      <p class="hint mb">Show Pinterest alongside free stock in the Create and Media pickers, and as an idea source in Viral Topics. Pins are <b>not automatically free to reuse</b>: they stay inspiration-only until marked free/licensed or you confirm the rights.</p>
+      <div class="row between"><div><b style="font-size:14.5px">Pinterest source</b><p class="hint" id="pinStatus"></p></div>
+        <label class="switch"><input type="checkbox" id="pinEnabled" onchange="togglePinterest(this)"><i></i></label></div>
+      <div class="grid g2 mt">
+        <div class="field" style="margin:0"><label class="f" for="pinBoard">Pinterest board link (optional)</label>
+          <input type="url" id="pinBoard" inputmode="url" autocomplete="url" placeholder="https://www.pinterest.com/yourname/your-board/">
+          <p class="small-note" style="margin:6px 0 0">Your inspiration board — open it from here or from the picker. Saving pins to your real board happens on Pinterest.</p></div>
+        <div class="field" style="margin:0"><label class="f" for="pinRightsMode">Rights confirmation</label>
+          <select id="pinRightsMode" onchange="savePinterestRightsMode(this)">
+            <option value="confirm-each">Ask me to confirm rights for each pin before attaching</option>
+            <option value="free-only">Only attach pins marked free / licensed (strict)</option>
+          </select>
+          <p class="small-note" style="margin:6px 0 0">Either way, the post preview always shows the media source and a rights warning for Pinterest media.</p></div>
+      </div>
+      <div class="row mt"><button class="btn primary" onclick="savePinterestSettings()">Save Pinterest settings</button>
+      <button class="btn" onclick="openPinterestBoard()">Open my board</button>
+      <button class="btn" onclick="go('media')">Saved Inspiration</button></div>
+    </div>
+
     <div class="card mb"><h3>AI providers</h3><p class="hint mb">Bring your own API key, or use the built-in Muse. Keys are masked and, in the full version, stored server-side — never in the public page. Free and paid models per provider.</p>
       <div class="list" id="aiSettings"></div>
       <div class="grid g2 mt"><div class="field"><label class="f" for="aiTopics">Provider for viral topics</label><select id="aiTopics"></select></div>
@@ -475,6 +544,17 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
     </div>
   </div>
 </div>
+<div class="modal-wrap" id="rightsWrap" onclick="if(event.target===this)closeRights()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rightsTitle">
+    <h3 id="rightsTitle">Check rights before posting</h3><p id="rightsBody"></p>
+    <div class="list">
+      <button class="btn primary" id="rightsConfirmBtn" onclick="confirmRightsAttach()">I have the rights — attach for publishing</button>
+      <button class="btn" onclick="rightsSaveInspiration()">Save to Inspiration instead</button>
+      <button class="btn teal" onclick="rightsFreeAlternative()">Use a free-stock alternative</button>
+      <button class="btn ghost" onclick="closeRights()">Cancel</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -507,7 +587,7 @@ var ICONS={
 var TABS=[
  ["dashboard","Dashboard","Your growth at a glance across every channel."],
  ["niches","Niches","Pick who you want to reach — everything else follows."],
- ["topics","Viral Topics","Trending angles scored for viral potential."],
+ ["topics","Viral Topics","Trending angles and Pinterest ideas, scored for viral potential."],
  ["create","Create","Compose once, preview everywhere, schedule in seconds."],
  ["calendar","Calendar","Your week of scheduled posts."],
  ["campaigns","Campaigns","Pipeline board from idea to published."],
@@ -649,10 +729,88 @@ var MEDIA=[
  ["Neon night street","linear-gradient(135deg,#1e1b4b,#db2777)"],["Mountain trail","linear-gradient(135deg,#14532d,#4ade80)"],
  ["Abstract gradient","linear-gradient(135deg,#7c3aed,#06b6d4)"]
 ];
+/* Media items carry their source + rights everywhere (picker, saved
+   inspiration, composer, preview, scheduled post). Free stock is free to
+   use; a Pinterest pin is NOT automatically free to reuse. */
+var FREE_STOCK_META=[
+ {sourceName:"Pexels",type:"photo"},{sourceName:"Pexels",type:"clip"},
+ {sourceName:"Unsplash",type:"photo"},{sourceName:"Pixabay",type:"photo"},
+ {sourceName:"Pexels",type:"clip"},{sourceName:"Unsplash",type:"photo"},
+ {sourceName:"Pixabay",type:"photo"},{sourceName:"Pexels",type:"photo"},
+ {sourceName:"Pixabay",type:"graphic"}
+];
+function freeStockUrl(sourceName,title){
+ var q=encodeURIComponent(title.toLowerCase());
+ if(sourceName==="Pexels")return "https://www.pexels.com/search/"+q+"/";
+ if(sourceName==="Unsplash")return "https://unsplash.com/s/photos/"+q;
+ return "https://pixabay.com/images/search/"+q+"/";
+}
+function freeStockItem(i){
+ if(typeof i!=="number"||i<0||!MEDIA[i])return null;
+ var meta=FREE_STOCK_META[i]||{sourceName:"Free stock",type:"photo"};
+ return {key:"free-"+i,freeIndex:i,title:MEDIA[i][0],gradient:MEDIA[i][1],
+  source:"Free stock",sourceName:meta.sourceName,creator:"Sample creator · "+meta.sourceName,
+  rights:"free",rightsLabel:"Free licence — free to use",type:meta.type,
+  sourceUrl:freeStockUrl(meta.sourceName,MEDIA[i][0])};
+}
+function pinSearchUrl(q){return "https://www.pinterest.com/search/pins/?q="+encodeURIComponent(q);}
+var PIN_GRADIENTS=["linear-gradient(135deg,#e60023,#f59e0b)","linear-gradient(135deg,#7c3aed,#e8507a)",
+ "linear-gradient(135deg,#0ea5a4,#312e81)","linear-gradient(135deg,#db2777,#f59e0b)",
+ "linear-gradient(135deg,#0369a1,#7c3aed)","linear-gradient(135deg,#b3001b,#5b4be0)"];
+function pinterestItems(query,type){
+ var q=String(query||"").trim()||"content ideas";
+ var cap=q.charAt(0).toUpperCase()+q.slice(1);
+ var templates=[
+  {title:cap+" — 15-second clip idea",type:"clip",creator:"@clip.maker",rights:"unknown",detail:"Video pin · 0:15",score:92,engagement:"High saves & replays"},
+  {title:cap+" infographic (save-worthy)",type:"graphic",creator:"@daily.graphics",rights:"licensed",detail:"Graphic pin · creator marked free to reuse",score:89,engagement:"Very high saves"},
+  {title:cap+" before / after graphic",type:"graphic",creator:"@brand.board",rights:"unknown",detail:"Graphic pin",score:86,engagement:"High shares"},
+  {title:cap+" tutorial clip, step by step",type:"clip",creator:"@studio.creator",rights:"unknown",detail:"Video pin · 0:42",score:84,engagement:"Strong comments"},
+  {title:cap+" checklist pin",type:"graphic",creator:"@niche.tips",rights:"licensed",detail:"Graphic pin · creator marked free to reuse",score:81,engagement:"High saves"},
+  {title:cap+" quote graphic for shares",type:"graphic",creator:"@creator.lab",rights:"unknown",detail:"Graphic pin",score:76,engagement:"Steady shares"}
+ ];
+ return templates.map(function(t,i){
+  return {key:"pin-"+i+"-"+q.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40),
+   title:t.title,gradient:PIN_GRADIENTS[i%PIN_GRADIENTS.length],
+   source:"Pinterest",sourceName:"Pinterest",creator:t.creator+" (sample creator)",
+   rights:t.rights,
+   rightsLabel:t.rights==="licensed"?"Marked free / licensed by creator":"Check rights before posting",
+   type:t.type,detail:t.detail,query:q,score:t.score,engagement:t.engagement,
+   sourceUrl:pinSearchUrl(t.title)};
+ }).filter(function(it){return !type||type==="all"||it.type===type;});
+}
+function cloneMediaItem(it){if(!it)return null;var o={};for(var k in it)o[k]=it[k];return o;}
+function mediaTypeLabel(it){
+ if(!it)return "Media";
+ return it.type==="clip"?"Clip":it.type==="graphic"?"Graphic":it.type==="photo"?"Photo":"Media";
+}
+function draftMediaItem(draft){
+ if(draft&&draft.mediaItem&&draft.mediaItem.title)return draft.mediaItem;
+ if(draft&&typeof draft.media==="number"&&draft.media>=0)return freeStockItem(draft.media);
+ return null;
+}
+function pinterestSettings(){
+ if(!S.pinterest||typeof S.pinterest!=="object")
+  S.pinterest={enabled:true,boardUrl:"",rightsMode:"confirm-each"};
+ return S.pinterest;
+}
+function normalizePinterestBoardUrl(raw){
+ var v=String(raw==null?"":raw).trim();
+ if(!v)return "";
+ if(!/^https?:\/\//i.test(v)){
+  if(/^([a-z0-9-]+\.)?pinterest\.[a-z.]+(\/|$)/i.test(v))v="https://"+v;
+  else return null;
+ }
+ var u;try{u=new URL(v);}catch(e){return null;}
+ if(!/(^|\.)pinterest\.[a-z.]+$/i.test(u.hostname))return null;
+ var segs=u.pathname.split("/").filter(Boolean);
+ if(!segs.length||["search","login","pin"].indexOf(segs[0].toLowerCase())!==-1)return null;
+ return "https://www.pinterest.com/"+segs.map(function(seg){return encodeURIComponent(seg);}).join("/")+"/";
+}
 function seed(){
  return {
   accounts:[],activeAccountId:null,nextAccountId:1,sampleData:true,customTopics:[],
   aiUsed:0,mediaUsed:0,nichePicked:false,
+  pinterest:{enabled:true,boardUrl:"",rightsMode:"confirm-each"},inspiration:[],
   checklist:{posting:false,post:false,fill:false,autopilot:false},
   niche:"Small business marketing",
   niches:[
@@ -720,6 +878,12 @@ catch(e){S=seed();}
  delete S.demoData;
  if(S.aiUsed===undefined)S.aiUsed=0;
  if(S.mediaUsed===undefined)S.mediaUsed=0;
+ if(!S.pinterest||typeof S.pinterest!=="object")S.pinterest={enabled:true,boardUrl:"",rightsMode:"confirm-each"};
+ if(typeof S.pinterest.enabled!=="boolean")S.pinterest.enabled=true;
+ if(typeof S.pinterest.boardUrl!=="string")S.pinterest.boardUrl="";
+ if(["confirm-each","free-only"].indexOf(S.pinterest.rightsMode)===-1)S.pinterest.rightsMode="confirm-each";
+ if(!Array.isArray(S.inspiration))S.inspiration=[];
+ S.inspiration=S.inspiration.filter(function(it){return it&&typeof it.title==="string"&&it.title;});
  if(S.nichePicked===undefined)S.nichePicked=false;
  if(!S.checklist)S.checklist=d.checklist;
  if(!S.settings)S.settings=d.settings;
@@ -758,6 +922,7 @@ catch(e){S=seed();}
   if(typeof p.niche!=="string")p.niche=S.niche||"";
   if(p.mediaType!=="video"&&p.mediaType!=="picture")p.mediaType=(p.channel==="tt"||p.channel==="yt")?"video":"picture";
   if(typeof p.media!=="number")p.media=0;
+  if(!p.mediaItem||typeof p.mediaItem.title!=="string")delete p.mediaItem;
   if(p.delivery!=="ready"&&p.delivery!=="auto")p.delivery=S.connected[p.channel]?"auto":"ready";
  });
  var act=null;S.accounts.forEach(function(a){if(a.id===S.activeAccountId)act=a;});
@@ -765,6 +930,10 @@ catch(e){S=seed();}
 })();
 function persist(){try{localStorage.setItem("runit-content-studio-v1",JSON.stringify(S));localStorage.removeItem("runit-demo-v1");}catch(e){}}
 var currentTab="dashboard", billing="monthly", range=7, replyIndex=-1, selectedMedia=0, editingIds=null;
+var selectedMediaItem=null, pendingPin=null, pendingPinCtx="create";
+var picker={source:"all",query:"",type:"all"};
+var topicSource="all", topicQuery="";
+var MEDIA_REGISTRY={};
 
 var toastTimer;
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3400);}
@@ -950,6 +1119,7 @@ function doClearSample(){
  S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
  S.identities=defaultIdentities(true);
  S.checklist.post=false;S.checklist.fill=false;S.checklist.autopilot=false;
+ selectedMedia=-1;selectedMediaItem=null;
  replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
  toast("Sample data cleared. Now create your own content — custom niche, topic, post, Fill week or autopilot all work from empty.");
 }
@@ -961,18 +1131,23 @@ function doClearEverything(){
  S.identities=defaultIdentities(true);
  S.settings=d.settings;S.rules=d.rules;S.autopilot=true;clampPosting();
  S.aiUsed=0;S.mediaUsed=0;S.topicOffset=0;
+ S.pinterest={enabled:true,boardUrl:"",rightsMode:"confirm-each"};S.inspiration=[];
+ selectedMedia=-1;selectedMediaItem=null;picker={source:"all",query:"",type:"all"};
  S.checklist={posting:false,post:false,fill:false,autopilot:false};
  replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
  toast("Empty workspace ready. Start with the checklist: pick or add a niche, set posting settings, create your first post.");
 }
 function doReloadSample(){
  var accounts=S.accounts,activeId=S.activeAccountId,nextAcct=S.nextAccountId;
+ var pinCfg=S.pinterest,savedInspiration=S.inspiration;
  S=seed();S.accounts=accounts;S.activeAccountId=activeId;S.nextAccountId=nextAcct;
+ if(pinCfg)S.pinterest=pinCfg;
+ if(Array.isArray(savedInspiration))S.inspiration=savedInspiration;
  var a=activeAccount();if(a&&a.niche){S.niche=a.niche;S.nichePicked=true;}
  document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
  document.getElementById("tags").value="#marketing #growth #smallbusiness";
  ["firstComment","postLink","campaign"].forEach(function(id){document.getElementById(id).value="";});
- selectedMedia=0;editingIds=null;replyIndex=-1;renderComposer();renderPreviews();persist();renderAll();go("dashboard");
+ selectedMedia=0;selectedMediaItem=freeStockItem(0);editingIds=null;replyIndex=-1;renderComposer();renderPreviews();persist();renderAll();go("dashboard");
  toast("Sample data reloaded — starter content is back, your accounts were kept.");
 }
 function addCustomTopic(toPost){
@@ -1072,6 +1247,89 @@ function renderTopics(){
  document.getElementById("topicGrid").innerHTML=currentTopics().map(function(t,i){
   return '<div class="card"><div class="row between"><span class="tag">'+esc(t[2])+'</span><div style="text-align:right"><div class="score">'+(t[1]===null?"—":t[1])+'</div><div class="small-note">'+(t[1]===null?"your idea":"viral score")+'</div></div></div><h3 class="mt">'+esc(t[0])+'</h3><div class="bar"><i style="width:'+(t[1]===null?100:t[1])+'%"></i></div><div class="row mt"><button class="btn small primary" onclick="topicToPost('+i+')">Create post</button><button class="btn small" onclick="topicPreview('+i+')">Preview post</button></div></div>';
  }).join("");
+ renderPinTopics();
+}
+function setTopicSource(src){topicSource=src;renderTopics();}
+function searchPinTopics(){
+ var el=document.getElementById("topicPinQuery");
+ topicQuery=(el?el.value:"").trim()||S.niche||"content ideas";
+ if(topicSource==="topics")topicSource="all";
+ renderTopics();
+ toast(pinterestSettings().enabled
+  ?"Pinterest ideas for \u201c"+topicQuery+"\u201d — check rights before posting any pin."
+  :"Pinterest is off in Settings — turn it on to search Pinterest ideas.");
+}
+function searchPinTopicsNiche(){
+ topicQuery=S.niche||topicQuery;
+ if(topicSource==="topics")topicSource="all";
+ renderTopics();
+ toast("Searching Pinterest ideas for your niche: "+topicQuery);
+}
+function pinIdeaCaption(it){
+ return {caption:it.title+"\n\nHere is exactly how to do it, step by step \uD83D\uDC47",
+  tags:"#"+((S.niche||"creator").split(" ")[0].toLowerCase())+" #growth #creator #tips"};
+}
+function pinIdeaToPost(key){
+ var it=MEDIA_REGISTRY[key];if(!it)return;
+ pendingCaption=pinIdeaCaption(it);
+ attachMediaItem(cloneMediaItem(it),"topics");
+}
+function pinIdeaFreeAlternative(key){
+ var it=MEDIA_REGISTRY[key];if(!it)return;
+ pendingCaption=pinIdeaCaption(it);
+ useFreeAlternativeByKey(key,"topics");
+}
+function pinIdeaCardHTML(it){
+ MEDIA_REGISTRY[it.key]=it;
+ var saved=isSavedInspiration(it.key);
+ var rightsCls=it.rights==="licensed"||it.rights==="confirmed"?"rights-tag ok":"rights-tag";
+ return '<div class="card" style="padding:13px;display:flex;flex-direction:column;gap:8px">'
+  +'<div class="media-thumb" style="background:'+esc(it.gradient)+';height:104px"><span>'
+  +(it.type==="clip"?'<span class="play" aria-hidden="true" style="font-size:23px;display:block">\u25B6</span>':"")
+  +esc(mediaTypeLabel(it))+' \u00B7 '+esc(it.title)+'</span></div>'
+  +'<div class="row between" style="margin:0"><span class="src-badge pin"><span class="pdot" aria-hidden="true">P</span>Pinterest idea</span>'
+  +'<div style="text-align:right"><div class="score">'+(it.score||"\u2014")+'</div><div class="small-note">viral score</div></div></div>'
+  +'<h3 style="margin:0">'+esc(it.title)+'</h3>'
+  +'<div class="meta" style="font-size:12.5px;color:var(--mut);line-height:1.6">'
+  +'Engagement: '+esc(it.engagement||"Rising")+' (sample signal)<br>'
+  +'Source: Pinterest \u00B7 Creator: '+esc(it.creator)+'<br>'
+  +esc(it.detail||"")+'</div>'
+  +'<div><span class="'+rightsCls+'">'+esc(it.rightsLabel)+'</span></div>'
+  +'<div class="row" style="margin-top:auto">'
+  +'<button class="btn small primary" onclick="pinIdeaToPost(\''+it.key+'\')">Create post</button>'
+  +'<button class="btn small" onclick="saveInspirationByKey(\''+it.key+'\',\'topics\')">'+(saved?"Saved \u2713":"Save to Inspiration")+'</button>'
+  +'<a class="btn small" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(it.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open on Pinterest</a>'
+  +(it.rights==="unknown"?'<button class="btn small teal" onclick="pinIdeaFreeAlternative(\''+it.key+'\')">Free-stock alternative</button>':"")
+  +'</div></div>';
+}
+function renderPinTopics(){
+ var grid=document.getElementById("pinTopicGrid");if(!grid)return;
+ if(!topicQuery)topicQuery=S.niche||"content ideas";
+ ["all","topics","pinterest"].forEach(function(src){
+  var b=document.getElementById("topic-src-"+src);
+  if(b)b.classList.toggle("on",topicSource===src);
+ });
+ var input=document.getElementById("topicPinQuery");
+ if(input&&document.activeElement!==input)input.value=topicQuery;
+ var cfg=pinterestSettings();
+ document.getElementById("topicPinStatus").textContent=cfg.enabled
+  ?"Pinterest source: on (Settings to turn off)"
+  :"Pinterest source: off in Settings";
+ var topicGrid=document.getElementById("topicGrid");
+ if(topicGrid)topicGrid.style.display=topicSource==="pinterest"?"none":"";
+ var section=document.getElementById("pinTopicSection");
+ if(section)section.style.display=topicSource==="topics"?"none":"";
+ document.getElementById("pinTopicLinks").innerHTML=cfg.enabled
+  ?'<a class="btn small" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(pinSearchUrl(topicQuery))+'" target="_blank" rel="noopener noreferrer">Open Pinterest search for \u201c'+esc(topicQuery)+'\u201d</a>'
+   +(cfg.boardUrl?' <a class="btn small" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(cfg.boardUrl)+'" target="_blank" rel="noopener noreferrer">My board</a>':"")
+  :"";
+ if(!cfg.enabled){
+  grid.innerHTML='<div class="empty" style="grid-column:1/-1">Pinterest ideas are turned off in Settings.<br>'
+   +'<button class="btn small primary mt" onclick="go(\'settings\')">Turn Pinterest on in Settings</button></div>';
+  return;
+ }
+ var ideas=pinterestItems(topicQuery,"all");
+ grid.innerHTML=ideas.map(pinIdeaCardHTML).join("");
 }
 function refreshTopics(){
  if(!checkCap("ai",S.aiUsed,1,"AI generations"))return;
@@ -1098,7 +1356,8 @@ function topicPreview(i){
  var drafts=chans.map(function(id){
   return {title:tc.caption.split("\n")[0].slice(0,60),caption:tc.caption,tags:tc.tags,firstComment:"",
    link:"",campaign:"",niche:S.niche||"",channel:id,day:parseInt(dayEl.value,10)||0,
-   time:timeEl.value||"09:00",media:selectedMedia,mediaType:document.getElementById("mediaType").value};
+   time:timeEl.value||"09:00",media:selectedMedia,mediaType:document.getElementById("mediaType").value,
+   mediaItem:cloneMediaItem(selectedMediaItem)};
  });
  openPreview(drafts,{source:"topics",intent:"preview",
   title:"Preview — viral topic post",
@@ -1159,7 +1418,14 @@ function postChecks(draft){
  }
  if(c.id==="ig"&&hc>30)errors.push("Instagram allows at most 30 hashtags — this post has "+hc+".");
  if(link&&!validLink(link))errors.push("The link doesn't look like a valid URL — use a full https:// address, or remove it.");
- var hasMedia=typeof draft.media==="number"&&draft.media>=0&&MEDIA[draft.media];
+ var mi=draftMediaItem(draft);
+ var hasMedia=!!mi;
+ if(mi&&mi.source==="Pinterest"){
+  if(mi.rights==="unknown")
+   errors.push("Pinterest rights not confirmed: \u201c"+mi.title+"\u201d is labelled Check rights before posting. Confirm you have the rights, pick a pin marked free/licensed, save it as inspiration, or use a free-stock alternative before scheduling/posting.");
+  else
+   warnings.push("Pinterest source \u2014 rights "+(mi.rights==="licensed"?"marked free/licensed by the creator":"confirmed by you")+". Keep the creator credit ("+(mi.creator||"Pinterest creator")+") and source link with the post.");
+ }
  if(!hasMedia){
   if(c.id==="ig"||c.id==="tt"||c.id==="yt")errors.push("Missing media: "+c.name+" posts need "+(c.id==="ig"?"a picture or video":"a video")+" attached.");
   else warnings.push("No media attached — "+c.name+" posts with a picture or video usually reach further.");
@@ -1182,12 +1448,13 @@ function postChecks(draft){
 }
 function previewCardHTML(draft){
  var c=chan(draft.channel),chk=postChecks(draft);
- var hasMedia=typeof draft.media==="number"&&draft.media>=0&&MEDIA[draft.media];
+ var mi=draftMediaItem(draft);
+ var hasMedia=!!mi;
  var identityLine=c.id==="fb"
   ?identityHTML(c)
   :esc(identityIsValid(c)?identityText(c):c.identityLabel+" not set");
  var mediaHTML=hasMedia
-  ?'<div class="media-thumb" style="background:'+MEDIA[draft.media][1]+'"><span>'+(draft.mediaType==="video"?'<span class="play" aria-hidden="true">▶</span>Video · ':'Picture · ')+esc(MEDIA[draft.media][0])+'</span></div>'
+  ?'<div class="media-thumb" style="background:'+esc(mi.gradient||"linear-gradient(135deg,#5b4be0,#0ea5a4)")+'"><span>'+(draft.mediaType==="video"||mi.type==="clip"?'<span class="play" aria-hidden="true">▶</span>':'')+esc(mediaTypeLabel(mi))+' · '+esc(mi.title)+'</span></div>'
   :'<div class="no-media">No media attached</div>';
  var warnHTML=chk.errors.map(function(w){return '<div class="warn err" role="alert">⛔ '+esc(w)+'</div>';}).join("")
   +chk.warnings.map(function(w){return '<div class="warn amber">⚠ '+esc(w)+'</div>';}).join("")
@@ -1211,14 +1478,17 @@ function previewCardHTML(draft){
   +'<div><span>Campaign</span>'+esc((draft.campaign||"").trim()||"—")+'</div>'
   +'<div><span>Hashtags</span>'+chk.hashtags+'</div>'
   +'<div><span>First comment</span>'+((draft.firstComment||"").trim()?fmt(draft.firstComment.trim().length)+" characters":"—")+'</div>'
-  +'<div><span>Media</span>'+(hasMedia?(draft.mediaType==="video"?"Video":"Picture")+" · "+esc(MEDIA[draft.media][0]):"None")+'</div>'
+  +'<div><span>Media</span>'+(hasMedia?esc(mediaTypeLabel(mi))+" · "+esc(mi.title):"None")+'</div>'
+  +'<div><span>Media source</span>'+(hasMedia?esc(mi.source+(mi.sourceName&&mi.sourceName!==mi.source?" · "+mi.sourceName:"")+(mi.creator?" · "+mi.creator:""))+(mi.sourceUrl?' · <a href="'+esc(mi.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(mi.source==="Pinterest"?"Open on Pinterest":"Open source")+'</a>':""):"—")+'</div>'
+  +'<div><span>Media rights</span>'+(hasMedia?esc(mi.source==="Pinterest"?(mi.rights==="licensed"?"Marked free / licensed by creator":mi.rights==="confirmed"?"Rights confirmed by you":"Check rights before posting — not confirmed"):(mi.rightsLabel||"Free licence")):"—")+'</div>'
   +'<div><span>Link</span>'+esc((draft.link||"").trim()||"—")+'</div>'
   +'</div>'+warnHTML+'</article>';
 }
 function draftFromPost(p){
  return {_id:p.id,title:p.title,caption:p.caption,tags:p.tags||"",firstComment:p.firstComment||"",
   link:p.link||"",campaign:p.campaign||"",niche:p.niche||S.niche||"",channel:p.channel,
-  day:p.day,time:p.time,media:(typeof p.media==="number"?p.media:0),mediaType:p.mediaType||"picture"};
+  day:p.day,time:p.time,media:(typeof p.media==="number"?p.media:0),mediaType:p.mediaType||"picture",
+  mediaItem:p.mediaItem?cloneMediaItem(p.mediaItem):null};
 }
 function composerDrafts(){
  var cap=document.getElementById("cap").value.trim();
@@ -1226,7 +1496,8 @@ function composerDrafts(){
   firstComment:document.getElementById("firstComment").value.trim(),link:document.getElementById("postLink").value.trim(),
   campaign:document.getElementById("campaign").value.trim(),niche:S.niche||"",
   day:parseInt(document.getElementById("schedDay").value,10)||0,time:document.getElementById("schedTime").value||"09:00",
-  media:selectedMedia,mediaType:document.getElementById("mediaType").value};
+  media:selectedMedia,mediaType:document.getElementById("mediaType").value,
+  mediaItem:cloneMediaItem(selectedMediaItem)};
  return selectedChannels().map(function(id){
   var d={};for(var k in base)d[k]=base[k];d.channel=id;return d;
  });
@@ -1303,6 +1574,7 @@ function loadDraftIntoComposer(drafts,existingIds){
  document.getElementById("postLink").value=d.link||"";
  document.getElementById("campaign").value=d.campaign||"";
  selectedMedia=(typeof d.media==="number"?d.media:0);
+ selectedMediaItem=d.mediaItem?cloneMediaItem(d.mediaItem):(selectedMedia>=0?freeStockItem(selectedMedia):null);
  document.getElementById("mediaType").value=d.mediaType||"picture";
  var chans=drafts.map(function(x){return x.channel;});
  Array.prototype.forEach.call(document.querySelectorAll(".chanCheck"),function(el){el.checked=chans.indexOf(el.value)!==-1;});
@@ -1360,6 +1632,7 @@ function applyDraft(draft,action){
   caption:draft.caption,tags:draft.tags||"",firstComment:draft.firstComment||"",link:draft.link||"",
   campaign:draft.campaign||"",niche:draft.niche||S.niche||"",channel:draft.channel,day:draft.day,
   time:draft.time,status:status,media:draft.media,mediaType:draft.mediaType||"picture",
+   mediaItem:draft.mediaItem?cloneMediaItem(draft.mediaItem):null,
   delivery:ready?"ready":"auto"};
  if(draft._id){
   var p=S.posts.filter(function(x){return x.id===draft._id;})[0];
@@ -1428,7 +1701,8 @@ function openComposerPreview(intent){
   sub:"One exact card per selected channel — profile, caption, hashtags, first comment, media, link, timing, niche/campaign, character counts and warnings."});
 }
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"&&previewState)closePreview();
+ if(e.key==="Escape"&&pendingPin)closeRights();
+ else if(e.key==="Escape"&&previewState)closePreview();
 });
 
 /* ---------- create ---------- */
@@ -1436,16 +1710,13 @@ function renderComposer(){
  document.getElementById("chanChecks").innerHTML=CHANNELS.map(function(c){
   return '<label class="check"><input type="checkbox" class="chanCheck" value="'+c.id+'" '+(c.id==="ig"||c.id==="tt"?"checked":"")+' onchange="renderPreviews()"> '+(c.kind==="pageUrl"?c.name+" Page":c.name)+'</label>';
  }).join("");
- document.getElementById("mediaPick").innerHTML=MEDIA.slice(0,5).map(function(m,i){
-  return '<button class="btn small" style="'+(i===selectedMedia?"border-color:var(--brand);color:var(--brand);font-weight:700":"")+'" onclick="pickMedia('+i+')">'+esc(m[0])+'</button>';
- }).join("")+'<button class="btn small" style="'+(selectedMedia===-1?"border-color:var(--brand);color:var(--brand);font-weight:700":"")+'" onclick="pickMedia(-1)">No media</button>';
+ renderMediaPickers();
  document.getElementById("schedDay").innerHTML=DAYS.map(function(d,i){return '<option value="'+i+'">'+d+'</option>';}).join("");
 }
 function pickMedia(i){
- if(i>=0&&!checkCap("media",S.mediaUsed,1,"media picks"))return;
- if(i>=0)S.mediaUsed++;
- selectedMedia=i;persist();renderComposer();renderPreviews();
- toast(i>=0?("Media attached: "+MEDIA[i][0]+" (free licence)."):"No media — the preview will warn channels that need a picture or video.");
+ if(i<0){selectedMedia=-1;selectedMediaItem=null;renderMediaPickers();renderPreviews();
+  toast("No media — the preview will warn channels that need a picture or video.");return;}
+ attachMediaItem(freeStockItem(i),"create");
 }
 function selectedChannels(){
  return Array.prototype.slice.call(document.querySelectorAll(".chanCheck:checked")).map(function(el){return el.value;});
@@ -1516,7 +1787,7 @@ function fillWeek(){
    var t=TOPIC_POOL[topicIdx++%TOPIC_POOL.length];
    queued.push({title:t[0],caption:t[0]+"\n\nHere is exactly how to do it, step by step 👇",
     tags:"#growth #creator #tips",firstComment:"",link:"",campaign:"Fill my week",niche:S.niche||"",
-    channel:ch,day:day,time:time,media:queued.length%MEDIA.length,
+    channel:ch,day:day,time:time,media:queued.length%MEDIA.length,mediaItem:freeStockItem(queued.length%MEDIA.length),
     mediaType:(ch==="tt"||ch==="yt")?"video":"picture"});
   }
  }
@@ -1566,7 +1837,7 @@ function newCampaign(){
  var name=nameEl?nameEl.value.trim():"";
  var t=currentTopics()[Math.floor(Math.random()*currentTopics().length)];
  var title=name||t[0];
- S.posts.push({id:S.nextId++,title:title,caption:title,tags:"#campaign",channel:"ig",day:0,time:"09:00",status:"idea",media:0});
+ S.posts.push({id:S.nextId++,title:title,caption:title,tags:"#campaign",channel:"ig",day:0,time:"09:00",status:"idea",media:0,mediaItem:freeStockItem(0)});
  if(nameEl)nameEl.value="";
  persist();renderAll();toast(name?("Campaign “"+name+"” added to Ideas — move it forward as it progresses."):"New campaign idea added from viral topics.");
 }
@@ -1608,7 +1879,7 @@ function runAutopilot(){
   queued.push({title:t[0],caption:t[0]+"\n\nFull breakdown in the comments 👇 Follow @yourbrand for more.",
    tags:"#growth #creator #viral",firstComment:"Full breakdown 👇 Ask me anything in the replies.",
    link:"",campaign:"Autopilot",niche:S.niche||"",channel:ch,day:(i+1)%7,time:times[0]||"09:00",
-   media:i,mediaType:(ch==="tt"||ch==="yt")?"video":"picture"});
+   media:i,mediaItem:freeStockItem(i),mediaType:(ch==="tt"||ch==="yt")?"video":"picture"});
  }
  S.aiUsed++;persist();
  openPreview(queued,{source:"autopilot",intent:"scheduled",batch:true,
@@ -1670,16 +1941,303 @@ function renderAnalytics(){
  }).join(""):'<div class="empty">No published posts yet. Create and schedule your first post, and your winners will appear here.</div>';
 }
 
-/* ---------- media ---------- */
-function renderMedia(){
- document.getElementById("mediaGrid").innerHTML=MEDIA.map(function(m,i){
-  return '<div class="card" style="padding:12px"><div class="media-thumb" style="background:'+m[1]+'">'+esc(m[0])+'</div><div class="row between mt"><div><b style="font-size:14px">'+esc(m[0])+'</b><div class="small-note">Free licence · sample tile</div></div><button class="btn small primary" onclick="useMedia('+i+')">Use in post</button></div></div>';
- }).join("");
+/* ---------- media picker: free stock + Pinterest ---------- */
+var pendingCaption=null;
+function freeStockResults(query,type){
+ var items=MEDIA.map(function(m,i){return freeStockItem(i);})
+  .filter(function(it){return !type||type==="all"||it.type===type;});
+ var q=String(query||"").trim().toLowerCase();
+ if(!q)return {items:items,exact:true};
+ var tokens=q.split(/\s+/).filter(function(t){return t.length>2;});
+ var matches=items.filter(function(it){
+  var hay=(it.title+" "+it.sourceName+" "+it.type).toLowerCase();
+  return tokens.some(function(t){return hay.indexOf(t)!==-1;});
+ });
+ return matches.length?{items:matches,exact:true}:{items:items,exact:false};
 }
-function useMedia(i){
- if(!checkCap("media",S.mediaUsed,1,"media picks"))return;
- S.mediaUsed++;selectedMedia=i;persist();renderComposer();renderPreviews();go("create");
- toast("“"+MEDIA[i][0]+"” attached in the composer.");
+function isSavedInspiration(key){
+ return S.inspiration.some(function(it){return it.key===key;});
+}
+function mediaCardHTML(it,ctx){
+ MEDIA_REGISTRY[it.key]=it;
+ var pin=it.source==="Pinterest";
+ var pinOff=pin&&!pinterestSettings().enabled;
+ var saved=isSavedInspiration(it.key);
+ var sel=selectedMediaItem&&selectedMediaItem.key===it.key;
+ var rightsCls=(it.rights==="free"||it.rights==="licensed"||it.rights==="confirmed")?"rights-tag ok":"rights-tag";
+ var attachBtn;
+ if(pinOff)attachBtn='<button class="btn" disabled title="Turn Pinterest on in Settings">Pinterest is off</button>';
+ else if(pin&&it.rights==="unknown")
+  attachBtn='<button class="btn primary" onclick="attachMediaByKey(\''+it.key+'\',\''+ctx+'\')">Attach — confirm rights</button>';
+ else attachBtn='<button class="btn primary" onclick="attachMediaByKey(\''+it.key+'\',\''+ctx+'\')">'+(sel?"Attached ✓":"Attach for publishing")+'</button>';
+ return '<div class="mcard'+(sel?" sel":"")+'">'
+  +'<div class="media-thumb" style="background:'+esc(it.gradient)+'"><span>'
+  +(it.type==="clip"?'<span class="play" aria-hidden="true">▶</span>':"")
+  +esc(mediaTypeLabel(it))+' · '+esc(it.title)+'</span></div>'
+  +'<div class="row" style="margin:0"><span class="src-badge'+(pin?" pin":"")+'">'
+  +(pin?'<span class="pdot" aria-hidden="true">P</span>Pinterest':esc(it.sourceName)+" · free stock")+'</span>'
+  +'<span class="'+rightsCls+'">'+esc(it.rightsLabel)+'</span></div>'
+  +'<b>'+esc(it.title)+'</b>'
+  +'<div class="meta">by '+esc(it.creator)+(it.detail?"<br>"+esc(it.detail):"")
+  +(pin&&it.engagement?"<br>Engagement signal: "+esc(it.engagement)+" (sample)":"")
+  +'<br>Licence/rights: '+esc(pin?(it.rights==="licensed"?"Marked free / licensed by creator":it.rights==="confirmed"?"Rights confirmed by you":"Unknown — check rights before posting"):"Free licence")
+  +'</div>'
+  +'<div class="row">'+attachBtn
+  +(ctx==="inspiration"
+    ?'<button class="btn" onclick="removeInspiration(\''+it.key+'\')">Remove</button>'
+    :'<button class="btn" onclick="saveInspirationByKey(\''+it.key+'\',\''+ctx+'\')">'+(saved?"Saved ✓":"Save to Inspiration")+'</button>')
+  +(it.sourceUrl?'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(it.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(pin?"Open on Pinterest":"Open source")+'</a>':"")
+  +(pin&&it.rights==="unknown"?'<button class="btn teal" onclick="useFreeAlternativeByKey(\''+it.key+'\',\''+ctx+'\')">Free-stock alternative</button>':"")
+  +'</div></div>';
+}
+function attachedBoxHTML(){
+ if(!selectedMediaItem)
+  return '<div class="attached-box">No media attached yet — pick free stock above, or a Pinterest pin with clear rights.</div>';
+ var it=selectedMediaItem,pin=it.source==="Pinterest";
+ return '<div class="attached-box'+(pin?" pin":"")+'"><b>Attached:</b> '+esc(mediaTypeLabel(it))+' · '+esc(it.title)
+  +'<br>Source: '+esc(it.source+(it.sourceName&&it.sourceName!==it.source?" · "+it.sourceName:""))+' · '+esc(it.creator)
+  +'<br>Rights: '+esc(pin?(it.rights==="licensed"?"Marked free / licensed by creator":it.rights==="confirmed"?"Confirmed by you — keep creator credit":"Check rights before posting — not confirmed, preview will block scheduling/posting"):"Free licence — free to use")
+  +(it.sourceUrl?' · <a href="'+esc(it.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+(pin?"Open on Pinterest":"Open source")+'</a>':"")
+  +' <button class="btn small" onclick="pickMedia(-1)">Remove media</button></div>';
+}
+function pickerHTML(ctx){
+ if(!picker.query)picker.query=S.niche||"content ideas";
+ var cfg=pinterestSettings();
+ var free=freeStockResults(picker.query,picker.type);
+ var pins=pinterestItems(picker.query,picker.type);
+ var seg=[["all","All sources"],["free","Free stock"],["pinterest","Pinterest"+(cfg.enabled?"":" (off)")]].map(function(o){
+  return '<button class="'+(picker.source===o[0]?"on":"")+'" onclick="setPickerSource(\''+o[0]+'\')">'+o[1]+'</button>';
+ }).join("");
+ var html='<div class="picker"><div class="seg" role="group" aria-label="Media source">'+seg+'</div>'
+  +'<div class="picker-search"><input type="text" id="picker-q-'+ctx+'" value="'+esc(picker.query)+'" '
+  +'placeholder="Search by niche or keyword — e.g. '+esc(S.niche||"fitness tips")+'" aria-label="Search media by niche or keyword" '
+  +'oninput="picker.query=this.value" onkeydown="if(event.key===\'Enter\'){event.preventDefault();searchMedia(\''+ctx+'\');}">'
+  +'<select id="picker-type-'+ctx+'" aria-label="Media type" onchange="setPickerType(\''+ctx+'\')">'
+  +[["all","All types"],["clip","Clips / video"],["graphic","Graphics"],["photo","Photos"]].map(function(o){
+    return '<option value="'+o[0]+'"'+(picker.type===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
+  +'</select><button class="btn primary" onclick="searchMedia(\''+ctx+'\')">Search</button>'
+  +(S.niche?'<button class="btn" onclick="searchMyNiche(\''+ctx+'\')">Use my niche</button>':"")
+  +'</div>'+attachedBoxHTML();
+ if(picker.source!=="pinterest"){
+  html+='<h4 style="margin:14px 0 0;font-size:14px">Free stock — free graphics &amp; video</h4>'
+   +(free.exact?"":'<p class="small-note" style="margin:5px 0 0">No exact free-stock match for “'+esc(picker.query)+'” — showing free alternatives you can post straight away.</p>')
+   +'<div class="media-results">'+free.items.map(function(it){return mediaCardHTML(it,ctx);}).join("")+'</div>';
+ }
+ if(picker.source!=="free"){
+  html+='<h4 style="margin:16px 0 0;font-size:14px">Pinterest — clips &amp; graphics</h4>';
+  if(!cfg.enabled){
+   html+='<div class="empty" style="margin-top:10px">Pinterest is turned off in Settings, so pins are hidden here and in Viral Topics.<br>'
+    +'<button class="btn small primary mt" onclick="go(\'settings\')">Turn Pinterest on in Settings</button></div>';
+  }else{
+   html+='<div class="pin-note"><b>Check rights before posting:</b> a public Pinterest pin is not automatically free to reuse. '
+    +'Sample pins for “'+esc(picker.query)+'” are shown here — open Pinterest for live results. '
+    +'Attach only pins marked free/licensed, or confirm you have the rights; otherwise save to Inspiration and use a free-stock alternative.</div>'
+    +'<div class="row mt"><a class="btn small" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(pinSearchUrl(picker.query))+'" target="_blank" rel="noopener noreferrer">Open Pinterest search for “'+esc(picker.query)+'”</a>'
+    +(cfg.boardUrl?'<a class="btn small" style="text-decoration:none;display:inline-flex;align-items:center" href="'+esc(cfg.boardUrl)+'" target="_blank" rel="noopener noreferrer">Open my Pinterest board</a>':"")
+    +'</div>'
+    +(pins.length?'<div class="media-results">'+pins.map(function(it){return mediaCardHTML(it,ctx);}).join("")+'</div>'
+      :'<div class="empty" style="margin-top:10px">No Pinterest '+esc(picker.type)+'s in this sample set — try All types, or open the live Pinterest search above.</div>');
+  }
+ }
+ return html+'</div>';
+}
+function renderMediaPickers(){
+ ["create","media"].forEach(function(ctx){
+  var el=document.getElementById(ctx==="create"?"mediaPickerCreate":"mediaPickerMedia");
+  if(el)el.innerHTML=pickerHTML(ctx);
+ });
+}
+function setPickerSource(src){picker.source=src;renderMediaPickers();}
+function setPickerType(ctx){
+ var el=document.getElementById("picker-type-"+ctx);
+ if(el)picker.type=el.value;
+ renderMediaPickers();
+}
+function searchMedia(ctx){
+ var el=document.getElementById("picker-q-"+ctx);
+ picker.query=(el?el.value:"").trim()||S.niche||"content ideas";
+ renderMediaPickers();
+ toast("Showing free stock"+(pinterestSettings().enabled?" and Pinterest clips/graphics":"")+" for “"+picker.query+"”.");
+}
+function searchMyNiche(ctx){
+ picker.query=S.niche||picker.query;
+ renderMediaPickers();
+ toast("Searching media for your niche: "+picker.query);
+}
+function applyPendingCaption(){
+ if(!pendingCaption)return;
+ document.getElementById("cap").value=pendingCaption.caption;
+ document.getElementById("tags").value=pendingCaption.tags;
+ ["firstComment","postLink","campaign"].forEach(function(id){document.getElementById(id).value="";});
+ editingIds=null;pendingCaption=null;
+}
+function attachMediaByKey(key,ctx){
+ var it=MEDIA_REGISTRY[key];if(!it)return;
+ attachMediaItem(cloneMediaItem(it),ctx);
+}
+function attachMediaItem(it,ctx){
+ if(!it)return false;
+ if(it.source==="Pinterest"&&it.rights==="unknown"){openRights(it,ctx);return false;}
+ if(it.source==="Pinterest"&&!pinterestSettings().enabled){
+  toast("Pinterest is off in Settings — turn it on to attach pins. Saved pins stay in Inspiration.");return false;
+ }
+ if(!checkCap("media",S.mediaUsed,1,"media picks"))return false;
+ S.mediaUsed++;
+ selectedMediaItem=cloneMediaItem(it);
+ selectedMedia=(typeof it.freeIndex==="number"?it.freeIndex:-2);
+ var mt=document.getElementById("mediaType");
+ if(mt)mt.value=it.type==="clip"?"video":"picture";
+ persist();renderMediaPickers();renderInspiration();renderPreviews();
+ toast("Attached: "+it.title+" — "+(it.source==="Pinterest"
+   ?(it.rights==="licensed"?"Pinterest, marked free/licensed. Preview will show the source and rights.":"Pinterest, rights confirmed by you. Preview will show the source and rights warning.")
+   :"free stock ("+it.sourceName+"), free licence."));
+ if(ctx==="topics"){applyPendingCaption();renderPreviews();go("create");}
+ else if(ctx==="media"||ctx==="inspiration")go("create");
+ return true;
+}
+function saveInspirationByKey(key,ctx){
+ var it=MEDIA_REGISTRY[key];if(!it)return;
+ saveInspirationItem(cloneMediaItem(it));
+}
+function saveInspirationItem(it){
+ if(isSavedInspiration(it.key)){toast("Already saved in Media → Saved media & Inspiration.");return false;}
+ if(!checkCap("media",S.mediaUsed,1,"media picks"))return false;
+ S.mediaUsed++;
+ S.inspiration.unshift(cloneMediaItem(it));
+ persist();renderInspiration();renderMediaPickers();renderPinterestSettings();
+ toast("Saved to Inspiration: "+it.title+(it.source==="Pinterest"&&it.rights==="unknown"
+   ?" — inspiration only until rights are confirmed or you use a free-stock alternative.":""));
+ return true;
+}
+function removeInspiration(key){
+ S.inspiration=S.inspiration.filter(function(it){return it.key!==key;});
+ persist();renderInspiration();renderMediaPickers();renderPinterestSettings();
+ toast("Removed from Saved media & Inspiration.");
+}
+function freeAlternativeFor(it){
+ if(it&&it.type==="clip")return freeStockItem(1);
+ if(it&&it.type==="graphic")return freeStockItem(8);
+ return freeStockItem(0);
+}
+function useFreeAlternativeByKey(key,ctx){
+ var it=MEDIA_REGISTRY[key];
+ var alt=freeAlternativeFor(it);
+ if(attachMediaItem(alt,ctx))
+  toast("Free-stock alternative attached instead of the Pinterest pin: "+alt.title+" ("+alt.sourceName+", free licence). The pin stays inspiration-only unless its rights are confirmed.");
+}
+function openRights(it,ctx){
+ pendingPin=cloneMediaItem(it);pendingPinCtx=ctx||"create";
+ var strict=pinterestSettings().rightsMode==="free-only";
+ document.getElementById("rightsTitle").textContent="Check rights before posting";
+ document.getElementById("rightsBody").innerHTML=
+  "“"+esc(it.title)+"” by "+esc(it.creator)+" on Pinterest is <b>not marked free/licensed</b>, and a public pin is not automatically free to reuse. "
+  +(strict
+    ?"Your Settings allow only pins marked free/licensed for publishing, so this pin can only be saved as inspiration — or use the free-stock alternative. You can change this in Settings → Pinterest → Rights confirmation."
+    :"Only attach it for publishing if you created it, bought a licence, or otherwise have the creator's permission. Otherwise save it as inspiration and post the free-stock alternative instead.")
+  +(it.sourceUrl?' <a href="'+esc(it.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open on Pinterest</a> to check the original pin and creator.':"");
+ var btn=document.getElementById("rightsConfirmBtn");
+ btn.disabled=strict;
+ btn.textContent=strict?"Attach blocked — free/licensed pins only (Settings)"
+  :(ctx==="topics"?"I have the rights — attach & create post":"I have the rights — attach for publishing");
+ document.getElementById("rightsWrap").classList.add("open");
+ btn.focus();
+}
+function closeRights(){
+ document.getElementById("rightsWrap").classList.remove("open");
+ pendingPin=null;pendingCaption=null;
+}
+function confirmRightsAttach(){
+ if(!pendingPin)return;
+ var it=pendingPin,ctx=pendingPinCtx;
+ it.rights="confirmed";it.rightsLabel="Rights confirmed by you";
+ S.inspiration.forEach(function(saved){
+  if(saved.key===it.key){saved.rights="confirmed";saved.rightsLabel=it.rightsLabel;}
+ });
+ document.getElementById("rightsWrap").classList.remove("open");
+ pendingPin=null;
+ attachMediaItem(it,ctx);
+}
+function rightsSaveInspiration(){
+ if(!pendingPin)return;
+ var it=pendingPin;
+ document.getElementById("rightsWrap").classList.remove("open");
+ pendingPin=null;pendingCaption=null;
+ saveInspirationItem(it);
+}
+function rightsFreeAlternative(){
+ if(!pendingPin)return;
+ var it=pendingPin,ctx=pendingPinCtx;
+ document.getElementById("rightsWrap").classList.remove("open");
+ pendingPin=null;
+ if(attachMediaItem(freeAlternativeFor(it),ctx))
+  toast("Free-stock alternative attached: "+freeAlternativeFor(it).title+" (free licence). Save the Pinterest pin as inspiration if you still want the idea.");
+}
+function renderInspiration(){
+ var el=document.getElementById("inspirationGrid");if(!el)return;
+ el.innerHTML=S.inspiration.length
+  ?'<div class="media-results" style="margin-top:0">'+S.inspiration.map(function(it){return mediaCardHTML(it,"inspiration");}).join("")+'</div>'
+  :'<div class="empty">Nothing saved yet. Search Pinterest or free stock above and tap “Save to Inspiration” — saved pins wait here until their rights are clear.</div>';
+}
+function renderMedia(){
+ renderMediaPickers();
+ renderInspiration();
+}
+function useMedia(i){attachMediaItem(freeStockItem(i),"media");}
+
+/* ---------- Pinterest settings ---------- */
+function renderPinterestSettings(){
+ var cfg=pinterestSettings();
+ var t=document.getElementById("pinEnabled");if(!t)return;
+ t.checked=cfg.enabled;
+ var board=document.getElementById("pinBoard");
+ if(board&&document.activeElement!==board)board.value=cfg.boardUrl||"";
+ var mode=document.getElementById("pinRightsMode");
+ if(mode)mode.value=cfg.rightsMode;
+ document.getElementById("pinStatus").textContent=cfg.enabled
+  ?"On — Pinterest appears in Create, Media and Viral Topics. "+S.inspiration.length+" saved in Inspiration."
+  :"Off — Pinterest is hidden from Create, Media and Viral Topics. Saved Inspiration is kept.";
+}
+function togglePinterest(el){
+ pinterestSettings().enabled=el.checked;
+ persist();renderMediaPickers();renderTopics();renderPinterestSettings();
+ toast(el.checked
+  ?"Pinterest on — search clips & graphics in Create, Media and Viral Topics. Check rights before posting."
+  :"Pinterest off — free stock only in the pickers and Viral Topics. Saved Inspiration is kept.");
+}
+function savePinterestRightsMode(el){
+ pinterestSettings().rightsMode=el.value;
+ persist();
+ toast(el.value==="free-only"
+  ?"Rights confirmation: only pins marked free/licensed can be attached for publishing. Others stay inspiration-only."
+  :"Rights confirmation: you will be asked to confirm rights for each pin before attaching it.");
+}
+function savePinterestSettings(){
+ var boardEl=document.getElementById("pinBoard");
+ var board=normalizePinterestBoardUrl(boardEl.value);
+ if(board===null){
+  boardEl.setAttribute("aria-invalid","true");boardEl.focus();boardEl.select();
+  toast("Enter a valid Pinterest board link, like https://www.pinterest.com/yourname/your-board/ — or leave it blank.");
+  return;
+ }
+ boardEl.removeAttribute("aria-invalid");
+ var cfg=pinterestSettings();
+ cfg.boardUrl=board;
+ cfg.enabled=document.getElementById("pinEnabled").checked;
+ cfg.rightsMode=document.getElementById("pinRightsMode").value;
+ persist();renderAll();
+ toast("Pinterest settings saved: "+(cfg.enabled?"on":"off")
+  +(board?", board "+board.replace("https://www.",""):"")
+  +", rights: "+(cfg.rightsMode==="free-only"?"free/licensed pins only":"confirm rights for each pin")+".");
+}
+function openPinterestBoard(){
+ var boardEl=document.getElementById("pinBoard");
+ var board=normalizePinterestBoardUrl(boardEl?boardEl.value:"")||pinterestSettings().boardUrl;
+ if(!board){
+  toast("Add your Pinterest board link first — https://www.pinterest.com/yourname/your-board/");
+  if(boardEl)boardEl.focus();
+  return;
+ }
+ window.open(board,"_blank","noopener");
 }
 
 /* ---------- inbox ---------- */
@@ -1749,7 +2307,7 @@ function renderSettings(){
   return '<div class="field"><label class="f" for="time-'+c.id+'">'+c.name+' posting times</label><input type="text" id="time-'+c.id+'" value="'+esc(s.times[c.id])+'" placeholder="09:00, 13:00, 19:00"></div>';
  }).join("")+'</div>';
  document.getElementById("postingSummary").textContent="Current plan: "+postingSummary();
- renderSocialSettings();renderAI();renderPlanEditor();
+ renderSocialSettings();renderPinterestSettings();renderAI();renderPlanEditor();
 }
 function renderSocialSettings(){
  document.getElementById("socialSettings").innerHTML=CHANNELS.map(function(c){
@@ -1807,6 +2365,8 @@ function renderAll(){
  renderApprovals();renderAutomation();renderChannels();renderAnalytics();renderMedia();
  renderInbox();renderPlans();renderSettings();renderPreviews();
 }
+selectedMediaItem=S.sampleData?freeStockItem(0):null;
+if(!S.sampleData)selectedMedia=-1;
 renderComposer();
 if(S.sampleData){
  document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
