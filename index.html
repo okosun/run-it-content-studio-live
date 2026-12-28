@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Run-It Content Studio App — Public Demo</title>
+<title>Run-It Content Studio App</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 :root{--bg:#f4f6fb;--card:#fff;--ink:#17203a;--mut:#64708c;--line:#e3e8f3;--brand:#5b4be0;--brand2:#0ea5a4;--pink:#e8507a;--amber:#f59e0b;--green:#16a34a;--red:#dc2626;--nav:#141b34;--radius:16px;--shadow:0 6px 24px rgba(23,32,58,.07)}
@@ -157,18 +157,18 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 </style>
 </head>
 <body>
-<div class="banner"><b>Public demo hosted on GitHub Pages</b> — demo data, direct auto-posting/AI/payments connect in full version via official APIs.</div>
+<div class="banner"><b>Sample workspace</b> — direct auto-posting, AI and payments connect via official APIs.</div>
 <div class="layout">
 <aside class="side">
-  <div class="logo"><div class="logo-mark">R</div><div><h1>Run-It Content Studio</h1><p>by Okosonic Enterprises · Demo</p></div></div>
+  <div class="logo"><div class="logo-mark">R</div><div><h1>Run-It Content Studio App</h1><p>by Okosonic Enterprises</p></div></div>
   <nav class="nav" id="sideNav" aria-label="Studio sections"></nav>
-  <div class="side-foot" id="sideFoot"><b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. Demo only — no payment is taken here.</div>
+  <div class="side-foot" id="sideFoot"><b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. No payment is taken here.</div>
 </aside>
 <main class="main">
   <div class="topbar">
     <div><h2 id="pageTitle">Dashboard</h2><p class="sub" id="pageSub"></p></div>
     <div class="actions">
-      <span id="accountBadge" class="tag grey" style="align-self:center">Demo workspace</span>
+      <span id="accountBadge" class="tag grey" style="align-self:center">Sample workspace</span>
       <button class="btn" id="signupBtn" onclick="openSignup()">Sign up</button>
       <button class="btn" onclick="runAutopilot()">Run autopilot</button>
       <button class="btn primary" onclick="go('create')">+ Create post</button>
@@ -271,7 +271,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 
   <!-- CHANNELS -->
   <section class="tab" id="tab-channels">
-    <p style="color:var(--mut);font-size:14px;margin-top:0">Connect each account with the platform's official OAuth sign-in. Facebook asks for your <b>Facebook Page URL</b> (the full page link, not a @handle); Instagram, X and TikTok use handles, and YouTube takes a channel URL or handle. This demo simulates the connection — no real sign-in happens here.</p>
+    <p style="color:var(--mut);font-size:14px;margin-top:0">Connect each account with the platform's official OAuth sign-in. Facebook asks for your <b>Facebook Page URL</b> (the full page link, not a @handle); Instagram, X and TikTok use handles, and YouTube takes a channel URL or handle. Connections are simulated here — no real sign-in happens in this workspace.</p>
     <div class="grid g2" id="channelGrid"></div>
   </section>
 
@@ -279,7 +279,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
   <section class="tab" id="tab-analytics">
     <div class="row between mb"><div class="seg" id="rangeSeg">
       <button class="on" onclick="setRange(7,this)">7 days</button><button onclick="setRange(30,this)">30 days</button><button onclick="setRange(90,this)">90 days</button></div>
-      <span class="tag teal">Demo analytics</span></div>
+      <span class="tag teal">Sample analytics</span></div>
     <div class="grid g4 mb" id="anaStats"></div>
     <div class="card"><h3>New followers</h3><p class="hint">Across all connected channels.</p><div class="chart" id="chart"></div></div>
     <div class="card mt"><h3>Top performing posts</h3><div class="list mt" id="topPosts"></div></div>
@@ -287,7 +287,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
 
   <!-- MEDIA -->
   <section class="tab" id="tab-media">
-    <p style="color:var(--mut);font-size:14px;margin-top:0">Free-to-use photos, video and graphics for your posts. Demo tiles below stand in for the live library.</p>
+    <p style="color:var(--mut);font-size:14px;margin-top:0">Free-to-use photos, video and graphics for your posts. Sample tiles below stand in for the live library.</p>
     <div class="grid g3" id="mediaGrid"></div>
     <div class="card mt"><h3>Licence note</h3><p class="hint">In the full version, media comes from free-licence libraries (such as Pexels, Pixabay and Unsplash). Always check each item's licence before commercial use, and keep attribution where the licence asks for it. Your own uploads are supported too.</p></div>
   </section>
@@ -295,7 +295,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
   <!-- INBOX -->
   <section class="tab" id="tab-inbox">
     <div class="grid g2">
-      <div class="card"><h3>Messages</h3><p class="hint mb">Demo inbox across your channels.</p><div class="list" id="inboxList"></div></div>
+      <div class="card"><h3>Messages</h3><p class="hint mb">Sample inbox across your channels.</p><div class="list" id="inboxList"></div></div>
       <div class="card"><h3>Reply</h3><p class="hint mb" id="replyTo">Pick a message to reply to.</p>
         <div class="field"><label class="f">Quick templates</label><div class="row" id="templates"></div></div>
         <div class="field"><label class="f" for="replyBox">Your reply</label><textarea id="replyBox" placeholder="Thanks for reaching out…"></textarea></div>
@@ -310,7 +310,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
     <div class="row between mb"><p style="margin:0;color:var(--mut);font-size:14px">Start free. Upgrade when your following takes off.</p>
       <div class="seg"><button class="on" id="billMonthly" onclick="setBilling('monthly')">Monthly</button><button id="billYearly" onclick="setBilling('yearly')">Yearly · save ~17%</button></div></div>
     <div class="grid g3" id="planGrid"></div>
-    <div class="card mt"><h3>7-day free trial</h3><p class="hint">Creator and Agency start with a 7-day free trial. You won't be charged during the trial, and you can cancel any time before it ends to avoid payment. After the trial, the plan renews at the price shown until cancelled. This public demo takes no payments — checkout connects in the full version via Stripe and app-store billing (RevenueCat).</p></div>
+    <div class="card mt"><h3>7-day free trial</h3><p class="hint">Creator and Agency start with a 7-day free trial. You won't be charged during the trial, and you can cancel any time before it ends to avoid payment. After the trial, the plan renews at the price shown until cancelled. No payments are taken here — checkout connects via Stripe and app-store billing (RevenueCat).</p></div>
   </section>
 
   <!-- SETTINGS -->
@@ -320,8 +320,8 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
       <div class="grid g2">
         <div class="field"><label class="f" for="acctName">Your name</label><input type="text" id="acctName" placeholder="e.g. Alex Creator" autocomplete="name"></div>
         <div class="field"><label class="f" for="acctEmail">Email</label><input type="email" id="acctEmail" placeholder="you@example.com" autocomplete="email"></div>
-        <div class="field"><label class="f" for="acctPass">Password</label><input type="password" id="acctPass" placeholder="Choose a demo password" autocomplete="new-password">
-          <p class="small-note" style="margin:6px 0 0">Demo only: your password is hashed and stored <b>only in this browser</b> (localStorage) — it is never sent anywhere. Don't reuse a real password here.</p></div>
+        <div class="field"><label class="f" for="acctPass">Password</label><input type="password" id="acctPass" placeholder="Choose a password" autocomplete="new-password">
+          <p class="small-note" style="margin:6px 0 0">Stored locally: your password is hashed and kept <b>only in this browser</b> (localStorage) — it is never sent anywhere. Don't reuse a real password here.</p></div>
         <div class="field"><label class="f" for="acctWorkspace">Workspace name</label><input type="text" id="acctWorkspace" placeholder="e.g. My Brand Studio"></div>
         <div class="field"><label class="f" for="acctNiche">Niche</label><input type="text" id="acctNiche" list="nicheOptions" placeholder="Pick or type your own niche"><datalist id="nicheOptions"></datalist></div>
         <div class="grid g2">
@@ -332,18 +332,18 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
       <button class="btn primary" onclick="createAccount()">Create account</button>
       <div id="capsNote"></div>
       <h3 class="mt">Your accounts</h3>
-      <p class="hint mb">Switch the active account, sign out, or delete an account. Demo switching needs no password check.</p>
+      <p class="hint mb">Switch the active account, sign out, or delete an account. Switching accounts here needs no password check.</p>
       <div class="list" id="accountList"></div>
     </div>
 
     <div class="card mb"><h3>Start fresh — test run from scratch</h3>
       <p class="hint mb">Clear the sample content and create your own. Your accounts are always kept, with their role and plan limits.</p>
       <div class="row">
-        <button class="btn" onclick="confirmStartFresh('demo')">Clear demo data</button>
+        <button class="btn" onclick="confirmStartFresh('sample')">Clear sample data</button>
         <button class="btn danger" onclick="confirmStartFresh('empty')">Clear everything — empty workspace</button>
-        <button class="btn" onclick="confirmStartFresh('reload')">Reload demo data</button>
+        <button class="btn" onclick="confirmStartFresh('reload')">Reload sample data</button>
       </div>
-      <p class="small-note mt"><b>Clear demo data</b> removes sample posts, inbox and demo users; keeps your account, niches, settings and plans. <b>Clear everything</b> also empties niches, topics and connected channels and resets posting settings. <b>Reload demo</b> brings the sample content back.</p>
+      <p class="small-note mt"><b>Clear sample data</b> removes sample posts and inbox messages and disconnects the sample channels; it keeps your account, niches, settings and plans. <b>Clear everything</b> also empties niches, topics and connected channels and resets posting settings. <b>Reload sample data</b> brings the starter content back.</p>
     </div>
 
     <div class="card mb"><h3>First-run checklist</h3><div id="settingsChecklist"></div></div>
@@ -364,7 +364,7 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
       <p class="small-note mt" id="postingSummary"></p>
     </div>
 
-    <div class="card mb"><h3>Social accounts</h3><p class="hint mb">Facebook Page URL for Facebook, handles for Instagram, X and TikTok, and a channel URL or handle for YouTube — plus connection mode per channel. OAuth connect is simulated in this demo.</p><div class="list" id="socialSettings"></div></div>
+    <div class="card mb"><h3>Social accounts</h3><p class="hint mb">Facebook Page URL for Facebook, handles for Instagram, X and TikTok, and a channel URL or handle for YouTube — plus connection mode per channel. OAuth connect is simulated in this workspace.</p><div class="list" id="socialSettings"></div></div>
 
     <div class="card mb"><h3>AI providers</h3><p class="hint mb">Bring your own API key, or use the built-in Muse. Keys are masked and, in the full version, stored server-side — never in the public page. Free and paid models per provider.</p>
       <div class="list" id="aiSettings"></div>
@@ -373,20 +373,20 @@ input[aria-invalid="true"]{border-color:var(--red);outline:2px solid #f3c2c2}
       <button class="btn primary" onclick="saveAI()">Save AI settings</button>
     </div>
 
-    <div class="card mb"><h3>Payments &amp; subscriptions</h3><p class="hint mb">Configure checkout for your customers. Demo fields only — nothing is charged or stored on a server here.</p>
+    <div class="card mb"><h3>Payments &amp; subscriptions</h3><p class="hint mb">Configure checkout for your customers. Configuration fields only — nothing is charged or stored on a server here.</p>
       <div class="grid g2">
-        <div class="field"><label class="f" for="stripeKey">Stripe publishable key</label><input type="password" id="stripeKey" placeholder="pk_live_… (demo)"></div>
-        <div class="field"><label class="f" for="stripeHook">Stripe webhook secret</label><input type="password" id="stripeHook" placeholder="whsec_… (demo)"></div>
-        <div class="field"><label class="f" for="rcKey">RevenueCat API key</label><input type="password" id="rcKey" placeholder="appl_… / goog_… (demo)"></div>
+        <div class="field"><label class="f" for="stripeKey">Stripe publishable key</label><input type="password" id="stripeKey" placeholder="pk_live_…"></div>
+        <div class="field"><label class="f" for="stripeHook">Stripe webhook secret</label><input type="password" id="stripeHook" placeholder="whsec_…"></div>
+        <div class="field"><label class="f" for="rcKey">RevenueCat API key</label><input type="password" id="rcKey" placeholder="appl_… / goog_…"></div>
         <div class="field"><label class="f" for="payCurrency">Currency</label><select id="payCurrency"><option>EUR (€)</option><option>USD ($)</option><option>GBP (£)</option><option>PLN (zł)</option></select></div>
       </div>
-      <button class="btn" onclick="toast('Demo: payment settings saved locally. Live keys connect in the full version.')">Save payment settings</button>
+      <button class="btn" onclick="toast('Payment settings saved locally. Live keys connect via Stripe and RevenueCat.')">Save payment settings</button>
       <h3 class="mt">Editable plans</h3><p class="hint mb">Change prices and trial length — the Plans tab updates instantly.</p>
       <div id="planEditor"></div>
       <button class="btn primary" onclick="savePlans()">Save plans</button>
     </div>
 
-    <div class="card"><h3>Your data in this demo</h3><p class="hint">Accounts, posts and settings are kept in this browser only (localStorage) and never sent anywhere. Use <b>Start fresh</b> above to clear demo data, empty the workspace, or reload the sample content.</p></div>
+    <div class="card"><h3>Your data in this workspace</h3><p class="hint">Accounts, posts and settings are kept in this browser only (localStorage) and never sent anywhere. Use <b>Start fresh</b> above to clear sample data, empty the workspace, or reload the starter content.</p></div>
   </section>
 
 </main>
@@ -581,7 +581,7 @@ var MEDIA=[
 ];
 function seed(){
  return {
-  accounts:[],activeAccountId:null,nextAccountId:1,demoData:true,customTopics:[],
+  accounts:[],activeAccountId:null,nextAccountId:1,sampleData:true,customTopics:[],
   aiUsed:0,mediaUsed:0,nichePicked:false,
   checklist:{posting:false,post:false,fill:false,autopilot:false},
   niche:"Small business marketing",
@@ -637,14 +637,17 @@ function seed(){
  };
 }
 var S, migratedAccount=false;
-try{var saved=localStorage.getItem("runit-demo-v1");S=saved?JSON.parse(saved):seed();if(!S||!S.posts)S=seed();}
+try{var saved=localStorage.getItem("runit-content-studio-v1")||localStorage.getItem("runit-demo-v1");S=saved?JSON.parse(saved):seed();if(!S||!S.posts)S=seed();}
 catch(e){S=seed();}
 (function normalize(){
  var d=seed();
  ["accounts","customTopics"].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[];});
  if(S.activeAccountId===undefined)S.activeAccountId=null;
  if(!S.nextAccountId)S.nextAccountId=S.accounts.length+1;
- if(S.demoData===undefined)S.demoData=true;
+ /* Internal migration only: carry the old saved flag/key over to the new
+    sample-data names so existing accounts and workspaces survive the rename. */
+ if(S.sampleData===undefined)S.sampleData=S.demoData!==false;
+ delete S.demoData;
  if(S.aiUsed===undefined)S.aiUsed=0;
  if(S.mediaUsed===undefined)S.mediaUsed=0;
  if(S.nichePicked===undefined)S.nichePicked=false;
@@ -655,18 +658,18 @@ catch(e){S=seed();}
  if(!S.connected)S.connected=d.connected;
  /* Channel identity: Facebook is a Page URL, never a handle. Migrate any
     handle-like Facebook value saved by an older version into a Page URL. */
- if(!S.identities||typeof S.identities!=="object")S.identities=defaultIdentities(!S.demoData);
+ if(!S.identities||typeof S.identities!=="object")S.identities=defaultIdentities(!S.sampleData);
  CHANNELS.forEach(function(c){
-  if(typeof S.identities[c.id]!=="string")S.identities[c.id]=S.demoData?c.defaultIdentity:"";
+  if(typeof S.identities[c.id]!=="string")S.identities[c.id]=S.sampleData?c.defaultIdentity:"";
   var v=S.identities[c.id].trim();
   if(c.kind==="pageUrl"&&/^@?[A-Za-z0-9.]+$/.test(v)&&v)
    v="https://www.facebook.com/"+v.replace(/^@+/,"");
   var n=v?normalizeIdentity(c,v):null;
-  S.identities[c.id]=n||(S.demoData?c.defaultIdentity:"");
+  S.identities[c.id]=n||(S.sampleData?c.defaultIdentity:"");
   if(S.connected[c.id]&&!identityIsValid(c))S.connected[c.id]=false;
  });
- /* Public/sale version: customer roles and plans only. Any account saved by an
-    earlier demo with a non-customer role is downgraded to the Creator role on
+ /* Customer version: customer roles and plans only. Any account saved by an
+    earlier version with a non-customer role is downgraded to the Creator role on
     the Creator plan, so plan caps apply and no privileged account remains. */
  delete S.users;delete S.flags;
  S.accounts.forEach(function(a){
@@ -680,7 +683,7 @@ catch(e){S=seed();}
  var act=null;S.accounts.forEach(function(a){if(a.id===S.activeAccountId)act=a;});
  if(act)S.currentPlan=act.plan+(act.plan==="Free"?"":" (trial)");
 })();
-function persist(){try{localStorage.setItem("runit-demo-v1",JSON.stringify(S));}catch(e){}}
+function persist(){try{localStorage.setItem("runit-content-studio-v1",JSON.stringify(S));localStorage.removeItem("runit-demo-v1");}catch(e){}}
 var currentTab="dashboard", billing="monthly", range=7, replyIndex=-1, selectedMedia=0;
 
 var toastTimer;
@@ -699,7 +702,7 @@ function activeAccount(){
 }
 function capFor(kind){
  var a=activeAccount();
- /* No account yet: browsing the demo on the Creator trial limits.
+ /* No account yet: browsing the sample workspace on the Creator trial limits.
     With an account: that account's Free/Creator/Agency plan caps. No bypass. */
  var caps=PLAN_CAPS[a?a.plan:"Creator"]||PLAN_CAPS.Creator;
  return caps[kind];
@@ -721,7 +724,7 @@ function checkCap(kind,current,adding,label){
 }
 function hashPass(pw){
  var h=5381;for(var i=0;i<pw.length;i++){h=((h<<5)+h+pw.charCodeAt(i))>>>0;}
- return "demo-hash-"+h.toString(16);
+ return "local-hash-"+h.toString(16);
 }
 function openSignup(){
  go("settings");
@@ -741,7 +744,7 @@ function createAccount(){
  var role=document.getElementById("acctRole").value;
  if(!name){toast("Add your name to create the account.");return;}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a valid email address.");return;}
- if(pw.length<4){toast("Choose a demo password of at least 4 characters.");return;}
+ if(pw.length<4){toast("Choose a password of at least 4 characters.");return;}
  if(S.accounts.some(function(a){return a.email.toLowerCase()===email.toLowerCase();})){
   toast("An account with that email already exists below — switch to it instead.");return;
  }
@@ -755,7 +758,7 @@ function createAccount(){
   else if(S.niches.length<capFor("niches")){
    S.niches.push({name:niche,desc:"Your niche — goal: grow followers.",audience:"Custom audience"});
    S.niche=niche;S.nichePicked=true;
-  }else nicheNote=" Your "+plan+" plan niche limit ("+capFor("niches")+") is already used by the demo niches — use Start fresh to empty the workspace, or upgrade in Plans.";
+  }else nicheNote=" Your "+plan+" plan niche limit ("+capFor("niches")+") is already used by the starter niches — use Start fresh to empty the workspace, or upgrade in Plans.";
  }
  clampPosting();
  ["acctName","acctEmail","acctPass","acctWorkspace","acctNiche"].forEach(function(id){document.getElementById(id).value="";});
@@ -812,7 +815,7 @@ function checklistHTML(){
 }
 function capsHTML(){
  var a=activeAccount();
- if(!a)return '<p class="small-note mt">No account yet — you are browsing the public demo on Creator trial limits. Create an account above and choose Free, Creator or Agency; your plan limits then apply.</p>';
+ if(!a)return '<p class="small-note mt">No account yet — you are browsing the sample workspace on Creator trial limits. Create an account above and choose Free, Creator or Agency; your plan limits then apply.</p>';
  var rows=[["Niches","niches"],["Channels","channels"],["Posts / day","perDay"],["Posts / week","perWeek"],["Posts / month","perMonth"],["AI generations","ai"],["Media picks","media"]];
  return '<div class="caps-grid">'+rows.map(function(r){
   return '<div class="cap-box"><b>'+capLabel(r[1])+'</b><span>'+r[0]+'</span></div>';
@@ -822,16 +825,16 @@ function renderAccountUI(){
  var a=activeAccount();
  var badge=document.getElementById("accountBadge");
  if(a){badge.className="tag teal";badge.style.alignSelf="center";badge.textContent=a.plan+" · "+a.role;}
- else{badge.className="tag grey";badge.style.alignSelf="center";badge.textContent="Demo workspace";}
+ else{badge.className="tag grey";badge.style.alignSelf="center";badge.textContent="Sample workspace";}
  document.getElementById("signupBtn").textContent=S.accounts.length?"+ New account":"Sign up";
  document.getElementById("sideFoot").innerHTML=a
-  ?("<b>"+esc(a.workspace)+"</b><br>"+esc(a.name)+" · "+esc(a.plan)+" plan · "+esc(a.role)+"<br>Demo only — no payment is taken here.")
-  :"<b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. Demo only — no payment is taken here.";
+  ?("<b>"+esc(a.workspace)+"</b><br>"+esc(a.name)+" · "+esc(a.plan)+" plan · "+esc(a.role)+"<br>No payment is taken here.")
+  :"<b>Creator plan · trial</b><br>7-day free trial, then €14.99/month or €149/year. No payment is taken here.";
  var done=checklistItems().filter(function(i){return i.done;}).length;
  document.getElementById("dashAccount").innerHTML=
   '<div class="card mb"><div class="row between"><div><h3>'+(a?("Welcome, "+esc(a.name)):"Test run from scratch")+'</h3>'+
   '<p class="hint">'+(a?(esc(a.workspace)+" · "+esc(a.email)+" · "+esc(a.plan)+" plan · "+esc(a.role))
-    :"Create your own account, clear the demo data, and create your own content from an empty workspace — within your plan limits.")+'</p></div>'+
+    :"Create your own account, clear the sample data, and create your own content from an empty workspace — within your plan limits.")+'</p></div>'+
   '<button class="btn primary" onclick="openSignup()">'+(a?"+ New account":"Sign up — create account")+'</button>'+
   '</div><p class="small-note mt" style="margin-bottom:0"><b>First-run checklist</b> · '+done+' of '+checklistItems().length+' done</p>'+checklistHTML()+'</div>';
  document.getElementById("settingsChecklist").innerHTML=checklistHTML();
@@ -851,27 +854,27 @@ function clearComposer(){
 function confirmStartFresh(kind){
  var a=activeAccount();
  var keep=a?(" Your account ("+a.name+", "+a.role+" on the "+a.plan+" plan) is kept."):" Accounts are kept.";
- if(kind==="demo")openConfirm("Clear demo data?",
-  "Remove the sample posts and inbox messages, and disconnect the demo channels? Your account, niches, posting settings and plans stay, ready for your own content."+keep,
-  "Clear demo data",function(){doClearDemo();});
+ if(kind==="sample")openConfirm("Clear sample data?",
+  "Remove the sample posts and inbox messages, and disconnect the sample channels? Your account, niches, posting settings and plans stay, ready for your own content."+keep,
+  "Clear sample data",function(){doClearSample();});
  else if(kind==="empty")openConfirm("Clear everything?",
   "Empty the whole workspace: posts, niches, custom topics, inbox and connected channels are removed and posting settings reset to defaults. You then create everything yourself from scratch."+keep,
   "Clear everything",function(){doClearEverything();});
- else openConfirm("Reload demo data?",
+ else openConfirm("Reload sample data?",
   "Bring back the original sample posts, niches and inbox? Your own posts in this browser will be replaced."+keep,
-  "Reload demo",function(){doReloadDemo();});
+  "Reload sample data",function(){doReloadSample();});
 }
-function doClearDemo(){
- S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.demoData=false;
+function doClearSample(){
+ S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.sampleData=false;
  S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
  S.identities=defaultIdentities(true);
  S.checklist.post=false;S.checklist.fill=false;S.checklist.autopilot=false;
  replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
- toast("Demo data cleared. Now create your own content — custom niche, topic, post, Fill week or autopilot all work from empty.");
+ toast("Sample data cleared. Now create your own content — custom niche, topic, post, Fill week or autopilot all work from empty.");
 }
 function doClearEverything(){
  var d=seed();
- S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.demoData=false;
+ S.posts=[];S.inbox=[];S.sent=[];S.autoLog=[];S.sampleData=false;
  S.niches=[];S.customTopics=[];S.niche="";S.nichePicked=false;
  S.connected={fb:false,ig:false,x:false,tt:false,yt:false};
  S.identities=defaultIdentities(true);
@@ -881,14 +884,14 @@ function doClearEverything(){
  replyIndex=-1;clearComposer();persist();renderAll();go("dashboard");
  toast("Empty workspace ready. Start with the checklist: pick or add a niche, set posting settings, create your first post.");
 }
-function doReloadDemo(){
+function doReloadSample(){
  var accounts=S.accounts,activeId=S.activeAccountId,nextAcct=S.nextAccountId;
  S=seed();S.accounts=accounts;S.activeAccountId=activeId;S.nextAccountId=nextAcct;
  var a=activeAccount();if(a&&a.niche){S.niche=a.niche;S.nichePicked=true;}
  document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
  document.getElementById("tags").value="#marketing #growth #smallbusiness";
  selectedMedia=0;replyIndex=-1;renderComposer();renderPreviews();persist();renderAll();go("dashboard");
- toast("Demo data reloaded — sample content is back, your accounts were kept.");
+ toast("Sample data reloaded — starter content is back, your accounts were kept.");
 }
 function addCustomTopic(toPost){
  var input=document.getElementById("customTopic");
@@ -901,7 +904,7 @@ function addCustomTopic(toPost){
   renderPreviews();go("create");toast("Your topic is in the composer — pick channels and schedule it.");
  }else toast("Custom topic added at the top of Viral Topics.");
 }
-function followerCount(c){return S.demoData?c.followers:0;}
+function followerCount(c){return S.sampleData?c.followers:0;}
 
 /* ---------- navigation ---------- */
 function buildNav(){
@@ -939,7 +942,7 @@ function renderDashboard(){
  var approvals=S.posts.filter(function(p){return p.status==="approval";}).length;
  var stats=[
   ["Total followers",fmt(total),'<span class="delta up">▲ 11.8% this month</span>'],
-  ["New followers (7d)",S.demoData?"+3,284":"+0",S.demoData?'<span class="delta up">▲ 18% vs last week</span>':'<span class="delta">Connect channels to start growing</span>'],
+  ["New followers (7d)",S.sampleData?"+3,284":"+0",S.sampleData?'<span class="delta up">▲ 18% vs last week</span>':'<span class="delta">Connect channels to start growing</span>'],
   ["Posts scheduled",scheduled,'<span class="delta">'+S.settings.perWeek+' planned this week</span>'],
   ["Awaiting approval",approvals,approvals?'<span class="delta" style="color:var(--amber)">Needs your review</span>':'<span class="delta up">All clear</span>']
  ];
@@ -948,7 +951,7 @@ function renderDashboard(){
  }).join("");
  document.getElementById("dashChannels").innerHTML=CHANNELS.map(function(c){
   var pct=Math.round(followerCount(c)/450);
-  return '<div class="item"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+fmt(followerCount(c))+' followers'+(S.connected[c.id]?"":" · not connected")+'</span></div><span class="delta up">'+(S.demoData?c.growth:"—")+'</span></div><div class="bar"><i style="width:'+Math.min(pct,100)+'%"></i></div></div>';
+  return '<div class="item"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+fmt(followerCount(c))+' followers'+(S.connected[c.id]?"":" · not connected")+'</span></div><span class="delta up">'+(S.sampleData?c.growth:"—")+'</span></div><div class="bar"><i style="width:'+Math.min(pct,100)+'%"></i></div></div>';
  }).join("");
  document.getElementById("dashPlan").textContent=postingSummary();
  var up=S.posts.filter(function(p){return p.status==="scheduled";}).slice(0,4);
@@ -1031,7 +1034,7 @@ function aiWrite(){
  var t=currentTopics()[0];
  document.getElementById("cap").value="Stop scrolling. "+t[0]+".\n\nI tested this for 30 days so you don't have to — here are the 3 steps that actually moved the needle 👇\n\nSave this for later and follow @yourbrand for daily growth tips.";
  document.getElementById("tags").value="#growth #creator #socialmediatips #viral";
- renderPreviews();toast("Demo AI draft written. Edit it, pick channels, then schedule.");
+ renderPreviews();toast("AI draft written. Edit it, pick channels, then schedule.");
 }
 function savePost(status){
  var cap=document.getElementById("cap").value.trim();
@@ -1109,7 +1112,7 @@ function renderBoard(){
  document.getElementById("board").innerHTML=STAGES.map(function(st,si){
   var cards=S.posts.filter(function(p){return p.status===st[0];});
   return '<div class="col"><h4>'+st[1]+' · '+cards.length+'</h4>'+(cards.length?cards.map(function(p){
-   return '<div class="item mb" style="margin-bottom:10px"><span class="tag grey">'+chan(p.channel).name+' · '+DAYS[p.day].slice(0,3)+' '+p.time+'</span><b style="display:block;margin-top:7px">'+esc(p.title)+'</b><p>'+esc(p.caption.slice(0,90))+'</p>'+(si<3?'<button class="btn small mt" onclick="movePost('+p.id+')">Move to '+STAGES[si+1][1]+' →</button>':'<span class="tag green mt" style="margin-top:8px">Live (demo)</span>')+'</div>';
+   return '<div class="item mb" style="margin-bottom:10px"><span class="tag grey">'+chan(p.channel).name+' · '+DAYS[p.day].slice(0,3)+' '+p.time+'</span><b style="display:block;margin-top:7px">'+esc(p.title)+'</b><p>'+esc(p.caption.slice(0,90))+'</p>'+(si<3?'<button class="btn small mt" onclick="movePost('+p.id+')">Move to '+STAGES[si+1][1]+' →</button>':'<span class="tag green mt" style="margin-top:8px">Live</span>')+'</div>';
   }).join(""):'<p class="small-note">Nothing here yet.</p>')+'</div>';
  }).join("");
 }
@@ -1178,7 +1181,7 @@ function runAutopilot(){
 function renderChannels(){
  document.getElementById("channelGrid").innerHTML=CHANNELS.map(function(c){
   var on=S.connected[c.id];
-  return '<div class="card"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1;min-width:0"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+fmt(followerCount(c))+' followers</span></div>'+(on?'<span class="tag green">Connected</span>':'<span class="tag grey">Not connected</span>')+'</div><div class="field mt" style="margin-bottom:0">'+identityFieldHTML(c,"chan-id")+'</div><p class="hint mt">'+(on?"Auto-posting ready (demo). Posts publish at your configured times: "+S.settings.times[c.id]+".":"Connect with official "+c.name+" OAuth to enable direct auto-posting in the full version.")+'</p><div class="row mt"><button class="btn small" onclick="saveChannelIdentity(\''+c.id+'\',\'chan-id-'+c.id+'\')">Save '+(c.kind==="pageUrl"?"Page URL":c.kind==="channel"?"channel":"handle")+'</button><button class="btn small '+(on?"":"primary")+'" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect with "+c.name)+'</button></div></div>';
+  return '<div class="card"><div class="chan"><div class="avatar" style="background:'+c.color+'">'+c.short+'</div><div style="flex:1;min-width:0"><b>'+c.name+'</b><span>'+identityHTML(c)+' · '+fmt(followerCount(c))+' followers</span></div>'+(on?'<span class="tag green">Connected</span>':'<span class="tag grey">Not connected</span>')+'</div><div class="field mt" style="margin-bottom:0">'+identityFieldHTML(c,"chan-id")+'</div><p class="hint mt">'+(on?"Auto-posting ready (simulated). Posts publish at your configured times: "+S.settings.times[c.id]+".":"Connect with official "+c.name+" OAuth to enable direct auto-posting in the full version.")+'</p><div class="row mt"><button class="btn small" onclick="saveChannelIdentity(\''+c.id+'\',\'chan-id-'+c.id+'\')">Save '+(c.kind==="pageUrl"?"Page URL":c.kind==="channel"?"channel":"handle")+'</button><button class="btn small '+(on?"":"primary")+'" onclick="toggleChannel(\''+c.id+'\')">'+(on?"Disconnect":"Connect with "+c.name)+'</button></div></div>';
  }).join("");
 }
 function toggleChannel(id){
@@ -1202,7 +1205,7 @@ function toggleChannel(id){
   if(!checkCap("channels",connectedCount,1,"connected channels"))return;
  }
  S.connected[id]=!S.connected[id];persist();renderAll();
- toast(S.connected[id]?("Demo: "+c.name+" connected as "+identityText(c)+" via simulated OAuth."):c.name+" disconnected (demo).");
+ toast(S.connected[id]?(c.name+" connected as "+identityText(c)+" via simulated OAuth."):c.name+" disconnected.");
 }
 
 /* ---------- analytics ---------- */
@@ -1211,28 +1214,28 @@ function setRange(r,el){
  range=r;
  Array.prototype.forEach.call(document.querySelectorAll("#rangeSeg button"),function(b){b.classList.remove("on");});
  el.classList.add("on");renderAnalytics();
- toast("Showing last "+r+" days (demo data).");
+ toast("Showing last "+r+" days (sample data).");
 }
 function renderAnalytics(){
- var mult=S.demoData?(range===7?1:(range===30?4.1:11.5)):0;
- var stats=[["New followers","+"+fmt(Math.round(3284*mult))],["Reach",fmt(Math.round(184000*mult))],["Engagement",S.demoData?"6.8%":"—"],["Best channel",S.demoData?"TikTok":"—"]];
+ var mult=S.sampleData?(range===7?1:(range===30?4.1:11.5)):0;
+ var stats=[["New followers","+"+fmt(Math.round(3284*mult))],["Reach",fmt(Math.round(184000*mult))],["Engagement",S.sampleData?"6.8%":"—"],["Best channel",S.sampleData?"TikTok":"—"]];
  document.getElementById("anaStats").innerHTML=stats.map(function(s){
   return '<div class="card stat"><div class="lbl">'+s[0]+'</div><div class="num" style="font-size:24px">'+s[1]+'</div><span class="delta up">▲ vs previous period</span></div>';
  }).join("");
- var data=S.demoData?ANA[range]:[0,0,0,0,0,0,0],max=Math.max.apply(null,data)||1,labels=range===7?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["W1","W2","W3","W4","W5","W6","W7"];
+ var data=S.sampleData?ANA[range]:[0,0,0,0,0,0,0],max=Math.max.apply(null,data)||1,labels=range===7?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["W1","W2","W3","W4","W5","W6","W7"];
  document.getElementById("chart").innerHTML=data.map(function(v,i){
   return '<div class="cb"><span style="font-weight:700;color:var(--ink)">'+fmt(v*(range===7?1:range===30?4:12))+'</span><i style="height:'+Math.round(v/max*68)+'%"></i><span>'+labels[i]+'</span></div>';
  }).join("");
  var top=[["30-day posting challenge results","TikTok · 48.2K views · 3,910 likes"],["5 mistakes killing your reach","Instagram · 31.7K reach · 2,204 saves"],["The 10-second hook formula","YouTube · 19.4K views · 812 new subs"]];
- document.getElementById("topPosts").innerHTML=S.demoData?top.map(function(t){
-  return '<div class="item"><b>'+t[0]+'</b><p>'+t[1]+'</p><button class="btn small mt" onclick="toast(\'Demo: winner queued to recycle in 30 days with a fresh caption.\')">Recycle this winner</button></div>';
+ document.getElementById("topPosts").innerHTML=S.sampleData?top.map(function(t){
+  return '<div class="item"><b>'+t[0]+'</b><p>'+t[1]+'</p><button class="btn small mt" onclick="toast(\'Winner queued to recycle in 30 days with a fresh caption.\')">Recycle this winner</button></div>';
  }).join(""):'<div class="empty">No published posts yet. Create and schedule your first post, and your winners will appear here.</div>';
 }
 
 /* ---------- media ---------- */
 function renderMedia(){
  document.getElementById("mediaGrid").innerHTML=MEDIA.map(function(m,i){
-  return '<div class="card" style="padding:12px"><div class="media-thumb" style="background:'+m[1]+'">'+esc(m[0])+'</div><div class="row between mt"><div><b style="font-size:14px">'+esc(m[0])+'</b><div class="small-note">Free licence · demo tile</div></div><button class="btn small primary" onclick="useMedia('+i+')">Use in post</button></div></div>';
+  return '<div class="card" style="padding:12px"><div class="media-thumb" style="background:'+m[1]+'">'+esc(m[0])+'</div><div class="row between mt"><div><b style="font-size:14px">'+esc(m[0])+'</b><div class="small-note">Free licence · sample tile</div></div><button class="btn small primary" onclick="useMedia('+i+')">Use in post</button></div></div>';
  }).join("");
 }
 function useMedia(i){
@@ -1251,7 +1254,7 @@ function renderInbox(){
   return '<button class="btn small" onclick="useTemplate('+i+')">'+esc(t.slice(0,34))+'…</button>';
  }).join("");
  document.getElementById("sentList").innerHTML=S.sent.map(function(s){
-  return '<div class="item"><span class="tag teal">Sent (demo)</span><p style="color:var(--ink)">'+esc(s)+'</p></div>';
+  return '<div class="item"><span class="tag teal">Sent</span><p style="color:var(--ink)">'+esc(s)+'</p></div>';
  }).join("");
 }
 function pickMessage(i){replyIndex=i;S.inbox[i].read=true;persist();renderInbox();document.getElementById("replyTo").textContent="Replying to "+S.inbox[i].from+" on "+chan(S.inbox[i].channel).name+".";document.getElementById("replyBox").focus();}
@@ -1260,7 +1263,7 @@ function sendReply(){
  var txt=document.getElementById("replyBox").value.trim();
  if(!txt){toast("Write a reply first — templates above can start it for you.");return;}
  S.sent.unshift(txt);document.getElementById("replyBox").value="";persist();renderInbox();
- toast("Reply sent (demo)"+(replyIndex>=0?" to "+S.inbox[replyIndex].from:"")+".");
+ toast("Reply sent"+(replyIndex>=0?" to "+S.inbox[replyIndex].from:"")+".");
 }
 
 /* ---------- plans ---------- */
@@ -1283,7 +1286,7 @@ function choosePlan(i){
  var p=S.plans[i];S.currentPlan=p.name+(p.trial?" (trial)":"");
  var a=activeAccount();if(a)a.plan=p.name;
  persist();renderAll();
- toast(p.monthly===0?"You are on the Free plan (demo).":("Demo checkout: "+p.name+" "+p.trial+"-day free trial started — no card charged. Live checkout connects via Stripe/RevenueCat in the full version."));
+ toast(p.monthly===0?"You are on the Free plan.":("Checkout preview: "+p.name+" "+p.trial+"-day free trial started — no card charged. Live checkout connects via Stripe/RevenueCat."));
 }
 
 /* ---------- settings ---------- */
@@ -1318,13 +1321,13 @@ function renderSocialSettings(){
 }
 function renderAI(){
  document.getElementById("aiSettings").innerHTML=AI_PROVIDERS.map(function(p,i){
-  return '<div class="item"><div class="row between"><b>'+p.name+'</b><span class="tag '+(i===0?"teal":"grey")+'">'+(i===0?"Built-in":"Bring your own key")+'</span></div><p>'+p.note+'</p><div class="grid g2 mt"><div class="field" style="margin:0"><label class="f">API key</label><input type="password" placeholder="'+(p.key?"Paste key (demo, masked)":"Not needed")+'" '+(p.key?"":"disabled")+'></div><div class="field" style="margin:0"><label class="f">Model</label><select>'+p.models.map(function(m){return '<option>'+m+'</option>';}).join("")+'</select></div></div><button class="btn small mt" onclick="toast(\'Demo: '+p.name+' connection test passed (simulated).\')">Test connection</button></div>';
+  return '<div class="item"><div class="row between"><b>'+p.name+'</b><span class="tag '+(i===0?"teal":"grey")+'">'+(i===0?"Built-in":"Bring your own key")+'</span></div><p>'+p.note+'</p><div class="grid g2 mt"><div class="field" style="margin:0"><label class="f">API key</label><input type="password" placeholder="'+(p.key?"Paste key (masked)":"Not needed")+'" '+(p.key?"":"disabled")+'></div><div class="field" style="margin:0"><label class="f">Model</label><select>'+p.models.map(function(m){return '<option>'+m+'</option>';}).join("")+'</select></div></div><button class="btn small mt" onclick="toast(\''+p.name+' connection test passed (simulated).\')">Test connection</button></div>';
  }).join("");
  var opts=AI_PROVIDERS.map(function(p){return '<option>'+p.name+'</option>';}).join("");
  document.getElementById("aiTopics").innerHTML=opts;
  document.getElementById("aiCaptions").innerHTML=opts;
 }
-function saveAI(){toast("AI settings saved (demo). Keys stay masked and connect server-side in the full version.");}
+function saveAI(){toast("AI settings saved. Keys stay masked and connect server-side.");}
 function renderPlanEditor(){
  document.getElementById("planEditor").innerHTML=S.plans.map(function(p,i){
   return '<div class="item mb"><b>'+esc(p.name)+'</b><div class="grid g3 mt"><div class="field" style="margin:0"><label class="f">Monthly (€)</label><input type="number" step="0.01" min="0" id="plan-m-'+i+'" value="'+p.monthly+'"></div><div class="field" style="margin:0"><label class="f">Yearly (€)</label><input type="number" step="0.01" min="0" id="plan-y-'+i+'" value="'+p.yearly+'"></div><div class="field" style="margin:0"><label class="f">Trial days</label><input type="number" min="0" max="60" id="plan-t-'+i+'" value="'+p.trial+'"></div></div></div>';
@@ -1358,7 +1361,7 @@ function savePosting(){
  toast(capped?("Saved at your plan limit: "+postingSummary()+". Upgrade in Plans to post more often.")
              :("Posting settings saved: "+postingSummary()));
 }
-function resetDemo(){confirmStartFresh("reload");}
+function resetSample(){confirmStartFresh("reload");}
 
 /* ---------- init ---------- */
 function renderAll(){
@@ -1367,14 +1370,14 @@ function renderAll(){
  renderInbox();renderPlans();renderSettings();renderPreviews();
 }
 renderComposer();
-if(S.demoData){
+if(S.sampleData){
  document.getElementById("cap").value="5 mistakes killing your reach (fix #3 today) 👇\n\nSave this and follow @yourbrand for daily growth tips.";
  document.getElementById("tags").value="#marketing #growth #smallbusiness";
 }
 renderPreviews();
 renderAll();
 go("dashboard");
-if(migratedAccount){persist();toast("An account from an earlier demo version was moved to the Creator role on the Creator plan, so plan limits now apply. Use Start fresh in Settings if you would rather reset the workspace.");}
+if(migratedAccount){persist();toast("An account from an earlier version was moved to the Creator role on the Creator plan, so plan limits now apply. Use Start fresh in Settings if you would rather reset the workspace.");}
 </script>
 </body>
 </html>
